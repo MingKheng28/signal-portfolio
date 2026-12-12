@@ -1,0 +1,121 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signal-api
+  labels: { app: signal, component: api }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: signal, component: api }
+  template:
+    metadata:
+      labels: { app: signal, component: api }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+      containers:
+        - name: api
+          image: ghcr.io/mingkheng28/signal-api:latest
+          ports: [{ containerPort: 4000 }]
+          envFrom:
+            - secretRef: { name: signal-secrets }
+            - configMapRef: { name: signal-config }
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: 700m, memory: 512Mi }
+          readinessProbe:
+            httpGet: { path: /api/v1/health, port: 4000 }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/v1/health, port: 4000 }
+            initialDelaySeconds: 25
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: signal-api
+spec:
+  selector: { app: signal, component: api }
+  ports: [{ port: 4000, targetPort: 4000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signal-web
+  labels: { app: signal, component: web }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: signal, component: web }
+  template:
+    metadata:
+      labels: { app: signal, component: web }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+      containers:
+        - name: web
+          image: ghcr.io/mingkheng28/signal-web:latest
+          ports: [{ containerPort: 3000 }]
+          envFrom:
+            - configMapRef: { name: signal-config }
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: 700m, memory: 512Mi }
+          readinessProbe:
+            httpGet: { path: /, port: 3000 }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: signal-web
+spec:
+  selector: { app: signal, component: web }
+  ports: [{ port: 3000, targetPort: 3000 }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signal-config
+data:
+  NODE_ENV: production
+  PORT: '4000'
+  API_PREFIX: /api/v1
+  TRUST_PROXY: 'true'
+  GITHUB_USERNAME: MingKheng28
+  GITHUB_SYNC_CRON: '0 */6 * * *'
+  NEXT_PUBLIC_SITE_URL: https://your-domain.com
+  NEXT_PUBLIC_API_BASE_URL: https://api.your-domain.com/api/v1
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: signal
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+spec:
+  rules:
+    - host: your-domain.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: signal-web
+                port: { number: 3000 }
+    - host: api.your-domain.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: signal-api
+                port: { number: 4000 }

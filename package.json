@@ -1,0 +1,47 @@
+{
+  "name": "signal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIGNAL — a production-grade personal portfolio, ATS resume engine and GitHub career-intelligence platform for software engineers.",
+  "license": "MIT",
+  "author": "MingKheng28",
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "npm run dev --workspace frontend",
+    "dev:api": "npm run dev --workspace backend",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "build:web": "npm run build --workspace frontend",
+    "start": "concurrently -n api,web -c cyan,magenta \"npm:start:api\" \"npm:start:web\"",
+    "start:web": "npm run start --workspace frontend",
+    "start:api": "npm run start --workspace backend",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css,yml,yaml}\"",
+    "db:generate": "npm run db:generate --workspace backend",
+    "db:push": "npm run db:push --workspace backend",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend",
+    "db:studio": "npm run db:studio --workspace backend",
+    "cv:pdf": "node scripts/generate-cv-pdf.mjs",
+    "cv:json": "node scripts/export-json-resume.mjs",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run build",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d --build",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.11"
+  }
+}

@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1
+# SIGNAL API — Express 5 + Prisma 6
+FROM node:20.18-alpine AS base
+RUN apk add --no-cache libc6-compat openssl
+WORKDIR /app
+
+FROM base AS deps
+COPY package.json package-lock.json* ./
+COPY backend/package.json ./backend/
+COPY frontend/package.json ./frontend/
+RUN npm ci --no-audit --no-fund
+
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/backend/node_modules ./backend/node_modules
+COPY . .
+WORKDIR /app/backend
+RUN npx prisma generate && npx tsc -p tsconfig.build.json
+
+FROM base AS runner
+ENV NODE_ENV=production
+ENV PORT=4000
+RUN addgroup -g 1001 -S nodejs && adduser -S signal -u 1001
+WORKDIR /app
+
+COPY --from=builder --chown=signal:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=signal:nodejs /app/backend/node_modules ./backend/node_modules
+COPY --from=builder --chown=signal:nodejs /app/backend/dist ./backend/dist
+COPY --from=builder --chown=signal:nodejs /app/backend/prisma ./backend/prisma
+COPY --from=builder --chown=signal:nodejs /app/backend/package.json ./backend/package.json
+COPY --from=builder --chown=signal:nodejs /app/database/seed ./database/seed
+COPY --from=builder --chown=signal:nodejs /app/package.json ./package.json
+
+USER signal
+EXPOSE 4000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:4000/api/v1/health >/dev/null 2>&1 || exit 1
+CMD ["node", "backend/dist/server.js"]

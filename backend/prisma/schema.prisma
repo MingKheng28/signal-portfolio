@@ -1,0 +1,638 @@
+// SIGNAL — data model
+// PostgreSQL 16 · Prisma 6
+// Docs: docs/database-schema.md · ERD: database/ERD.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+// ─────────────────────────────── Enums ───────────────────────────────────────
+
+enum Role {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum AuthProvider {
+  CREDENTIALS
+  CLERK
+  GITHUB
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+  INTERNSHIP
+  EDUCATION
+}
+
+enum SkillCategory {
+  LANGUAGE
+  BACKEND
+  FRONTEND
+  DATABASE
+  DEVOPS
+  TESTING
+  SECURITY
+  ARCHITECTURE
+  TOOLING
+  SOFT
+}
+
+enum SkillLevel {
+  LEARNING
+  WORKING
+  ADVANCED
+  EXPERT
+}
+
+enum ProjectStatus {
+  SHIPPED
+  IN_PROGRESS
+  ARCHIVED
+  CONCEPT
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum RoadmapStatus {
+  PLANNED
+  IN_PROGRESS
+  DONE
+  PAUSED
+}
+
+enum GoalHorizon {
+  SHORT_TERM
+  MID_TERM
+  LONG_TERM
+}
+
+enum ContributionKind {
+  PULL_REQUEST
+  ISSUE
+  REVIEW
+  DOCUMENTATION
+  MAINTAINER
+  TRANSLATION
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+  SPAM
+}
+
+enum MatchVerdict {
+  STRONG
+  GOOD
+  PARTIAL
+  WEAK
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  PUBLISH
+  SYNC
+  EXPORT
+}
+
+// ─────────────────────────── Identity & access ───────────────────────────────
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String?
+  role         Role         @default(OWNER)
+  provider     AuthProvider @default(CREDENTIALS)
+  externalId   String?      @unique
+  avatarUrl    String?
+  lastLoginAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  refreshTokens RefreshToken[]
+  auditLogs     AuditLog[]
+  posts         Post[]
+  matchReports  MatchReport[]
+
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userAgent String?
+  ip        String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  userId     String?
+  user       User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     AuditAction
+  entity     String
+  entityId   String?
+  summary    String
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime    @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// ─────────────────────────────── Profile ─────────────────────────────────────
+
+model Profile {
+  id            String   @id @default("singleton")
+  fullName      String
+  headline      String
+  tagline       String
+  summary       String
+  longBio       String
+  role          String
+  yearsOfExp    Int      @default(0)
+  location      String
+  timezone      String   @default("Asia/Ho_Chi_Minh")
+  email         String
+  phone         String?
+  avatarUrl     String?
+  resumeUrl     String?
+  cvUrl         String?
+  availability  String   @default("Open to opportunities")
+  hourlyRate    String?
+  languages     Json     @default("[]")
+  interests     Json     @default("[]")
+  values        Json     @default("[]")
+  funFacts      Json     @default("[]")
+  nowItems      Json     @default("[]")
+  githubHandle  String
+  siteUrl       String?
+  seoTitle      String?
+  seoDescription String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  socials SocialLink[]
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  profileId String   @default("singleton")
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  platform  String
+  label     String
+  url       String
+  icon      String
+  order     Int      @default(0)
+  visible   Boolean  @default(true)
+
+  @@index([profileId, order])
+}
+
+// ─────────────────────────── Experience & education ──────────────────────────
+
+model Experience {
+  id          String         @id @default(cuid())
+  company     String
+  companyUrl  String?
+  companyLogo String?
+  role        String
+  employment  EmploymentType @default(FULL_TIME)
+  location    String
+  remote      Boolean        @default(false)
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean        @default(false)
+  summary     String
+  highlights  Json           @default("[]")
+  metrics     Json           @default("[]")
+  stack       Json           @default("[]")
+  order       Int            @default(0)
+  published   Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([startDate])
+  @@index([published, order])
+}
+
+model Education {
+  id           String   @id @default(cuid())
+  institution  String
+  degree       String
+  field        String
+  location     String?
+  startDate    DateTime
+  endDate      DateTime?
+  grade        String?
+  highlights   Json     @default("[]")
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ─────────────────────────────── Skills ──────────────────────────────────────
+
+model Skill {
+  id         String        @id @default(cuid())
+  name       String        @unique
+  slug       String        @unique
+  category   SkillCategory
+  level      SkillLevel    @default(WORKING)
+  proficiency Int          @default(70)
+  years      Float         @default(1)
+  icon       String?
+  color      String?
+  blurb      String?
+  evidence   Json          @default("[]")
+  featured   Boolean       @default(false)
+  order      Int           @default(0)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([category, order])
+  @@index([featured])
+}
+
+// ─────────────────────────────── Projects ────────────────────────────────────
+
+model Project {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  tagline       String
+  description   String
+  problem       String?
+  solution      String?
+  impact        String?
+  role          String
+  status        ProjectStatus @default(SHIPPED)
+  featured      Boolean       @default(false)
+  repoUrl       String?
+  liveUrl       String?
+  caseStudyUrl  String?
+  coverImage    String?
+  gallery       Json          @default("[]")
+  stack         Json          @default("[]")
+  tags          Json          @default("[]")
+  metrics       Json          @default("[]")
+  highlights    Json          @default("[]")
+  architecture  Json          @default("[]")
+  startDate     DateTime?
+  endDate       DateTime?
+  stars         Int           @default(0)
+  forks         Int           @default(0)
+  language      String?
+  order         Int           @default(0)
+  published     Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([featured, order])
+  @@index([status])
+}
+
+// ─────────────────────────────── Blog / CMS ──────────────────────────────────
+
+model Post {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  excerpt       String
+  content       String
+  coverImage    String?
+  tags          Json          @default("[]")
+  category      String        @default("Engineering")
+  status        ContentStatus @default(PUBLISHED)
+  readingMinutes Int          @default(5)
+  views         Int           @default(0)
+  likes         Int           @default(0)
+  canonicalUrl  String?
+  seoTitle      String?
+  seoDescription String?
+  authorId      String?
+  author        User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([category])
+}
+
+model Series {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// ─────────────────────────── Credentials & growth ────────────────────────────
+
+model Certification {
+  id          String    @id @default(cuid())
+  name        String
+  issuer      String
+  issuerUrl   String?
+  credentialId String?
+  credentialUrl String?
+  badgeUrl    String?
+  issuedAt    DateTime
+  expiresAt   DateTime?
+  skills      Json      @default("[]")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([issuedAt])
+}
+
+model RoadmapItem {
+  id          String        @id @default(cuid())
+  title       String
+  description String
+  quarter     String
+  status      RoadmapStatus @default(PLANNED)
+  progress    Int           @default(0)
+  category    String        @default("Engineering")
+  skills      Json          @default("[]")
+  resources   Json          @default("[]")
+  outcomes    Json          @default("[]")
+  startDate   DateTime?
+  targetDate  DateTime?
+  completedAt DateTime?
+  order       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([quarter, order])
+  @@index([status])
+}
+
+model CareerGoal {
+  id          String      @id @default(cuid())
+  title       String
+  description String
+  horizon     GoalHorizon @default(SHORT_TERM)
+  status      RoadmapStatus @default(PLANNED)
+  progress    Int         @default(0)
+  targetDate  DateTime?
+  why         String?
+  milestones  Json        @default("[]")
+  metrics     Json        @default("[]")
+  order       Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([horizon, order])
+}
+
+model OpenSourceContribution {
+  id          String           @id @default(cuid())
+  repo        String
+  repoUrl     String
+  title       String
+  description String?
+  kind        ContributionKind @default(PULL_REQUEST)
+  url         String?
+  state       String           @default("merged")
+  number      Int?
+  additions   Int              @default(0)
+  deletions   Int              @default(0)
+  language    String?
+  mergedAt    DateTime?
+  createdAt   DateTime         @default(now())
+
+  @@index([repo])
+  @@index([mergedAt])
+}
+
+// ─────────────────────────── GitHub intelligence ─────────────────────────────
+
+model GithubSnapshot {
+  id            String   @id @default(cuid())
+  username      String
+  followers     Int      @default(0)
+  following     Int      @default(0)
+  publicRepos   Int      @default(0)
+  totalStars    Int      @default(0)
+  totalForks    Int      @default(0)
+  totalCommits  Int      @default(0)
+  contributions Int      @default(0)
+  languages     Json     @default("[]")
+  topics        Json     @default("[]")
+  specializations Json   @default("[]")
+  activity      Json     @default("[]")
+  streak        Json     @default("{}")
+  score         Json     @default("{}")
+  raw           Json?
+  capturedAt    DateTime @default(now())
+
+  @@index([username, capturedAt])
+}
+
+model GithubRepo {
+  id            String    @id @default(cuid())
+  githubId      BigInt    @unique
+  name          String
+  fullName      String
+  description   String?
+  url           String
+  homepage      String?
+  language      String?
+  topics        Json      @default("[]")
+  stars         Int       @default(0)
+  forks         Int       @default(0)
+  watchers      Int       @default(0)
+  openIssues    Int       @default(0)
+  sizeKb        Int       @default(0)
+  isFork        Boolean   @default(false)
+  isArchived    Boolean   @default(false)
+  hasReadme     Boolean   @default(false)
+  hasCi         Boolean   @default(false)
+  hasTests      Boolean   @default(false)
+  license       String?
+  qualityScore  Int       @default(0)
+  pushedAt      DateTime?
+  githubCreatedAt DateTime?
+  syncedAt      DateTime  @default(now())
+
+  @@index([stars])
+  @@index([language])
+}
+
+// ─────────────────────────── Career match engine ─────────────────────────────
+
+model JobTarget {
+  id          String        @id @default(cuid())
+  company     String
+  role        String
+  location    String?
+  url         String?
+  source      String?
+  salaryRange String?
+  description String
+  requirements Json         @default("[]")
+  keywords    Json          @default("[]")
+  seniority   String?
+  status      ContentStatus @default(DRAFT)
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  matchReports MatchReport[]
+
+  @@index([company])
+}
+
+model MatchReport {
+  id            String       @id @default(cuid())
+  jobTargetId   String?
+  jobTarget     JobTarget?   @relation(fields: [jobTargetId], references: [id], onDelete: Cascade)
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  label         String
+  score         Int
+  verdict       MatchVerdict
+  matched       Json         @default("[]")
+  gaps          Json         @default("[]")
+  strengths     Json         @default("[]")
+  suggestions   Json         @default("[]")
+  tailoredBullets Json       @default("[]")
+  coverLetter   String?
+  atsChecks     Json         @default("[]")
+  engine        String       @default("local-tfidf")
+  createdAt     DateTime     @default(now())
+
+  @@index([score])
+  @@index([createdAt])
+}
+
+model ResumeVariant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  targetRole String
+  summary   String
+  sections  Json     @default("[]")
+  keywords  Json     @default("[]")
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────── Engagement & ops ────────────────────────────────
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  subject   String
+  message   String
+  budget    String?
+  timeline  String?
+  intent    String        @default("opportunity")
+  status    MessageStatus @default(NEW)
+  ip        String?
+  userAgent String?
+  referrer  String?
+  repliedAt DateTime?
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  source    String?
+  confirmed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String
+  path      String
+  sessionId String
+  visitorId String
+  referrer  String?
+  country   String?
+  device    String?
+  browser   String?
+  duration  Int      @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@index([path])
+  @@index([sessionId])
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  author    String
+  role      String
+  company   String?
+  avatarUrl String?
+  quote     String
+  relation  String?
+  url       String?
+  featured  Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String
+  sizeBytes Int
+  alt       String?
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+}
