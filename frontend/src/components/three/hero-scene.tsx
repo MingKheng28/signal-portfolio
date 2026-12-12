@@ -7,7 +7,7 @@ import { Camera, Dices, Gauge, RotateCcw, SlidersHorizontal, Sparkles } from 'lu
 import { Button } from '@/components/ui/button';
 import { Select, Slider, Toggle } from '@/components/ui/controls';
 import { CLUSTER_NAMES, PALETTES, type PaletteName, type SceneParams } from './constellation';
-import { seededRandom } from '@/lib/utils';
+import { seededRandom, cn } from '@/lib/utils';
 import { useLocale } from '@/lib/i18n';
 
 const Constellation = dynamic(() => import('./constellation').then((m) => m.Constellation), { ssr: false });
@@ -180,8 +180,8 @@ export function HeroScene() {
   const palette = PALETTES[params.palette];
 
   return (
-    <div className="relative h-full w-full">
-      <div className="absolute inset-0">
+    <div className="relative flex h-full w-full flex-col">
+      <div className="relative h-[300px] w-full sm:absolute sm:inset-0 sm:h-full">
         {ready && supported && mountScene ? (
           <Canvas
             dpr={[1, params.quality]}
@@ -202,45 +202,46 @@ export function HeroScene() {
         ) : (
           <Poster palette={params.palette} seed={params.seed} />
         )}
-      </div>
 
-      {/* Cluster legend — always readable over the scene */}
-      <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-1.5 sm:top-6 sm:left-6">
-        {CLUSTER_NAMES.map((name, i) => (
-          <span
-            key={name}
-            className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm"
-          >
+        {/* Cluster legend — always readable over the scene */}
+        <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-1.5 sm:top-6 sm:left-6">
+          {CLUSTER_NAMES.map((name, i) => (
             <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ background: palette.clusters[i], boxShadow: `0 0 8px ${palette.clusters[i]}` }}
-            />
-            {name}
+              key={name}
+              className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm"
+            >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: palette.clusters[i], boxShadow: `0 0 8px ${palette.clusters[i]}` }}
+              />
+              {name}
+            </span>
+          ))}
+        </div>
+
+        <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 sm:bottom-6 sm:left-6">
+          <span className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm">
+            <Gauge className="h-3 w-3 text-[var(--color-verify-400)]" />
+            {supported ? `${fps} fps` : 'static poster'}
           </span>
-        ))}
+          <span className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm">
+            <Sparkles className="h-3 w-3 text-[var(--color-forge-400)]" />
+            {params.nodes} nodes
+          </span>
+          <span className="chip hidden !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm sm:inline-flex">
+            drag to orbit · wheel to zoom
+          </span>
+        </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 sm:bottom-6 sm:left-6">
-        <span className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm">
-          <Gauge className="h-3 w-3 text-[var(--color-verify-400)]" />
-          {supported ? `${fps} fps` : 'static poster'}
-        </span>
-        <span className="chip !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm">
-          <Sparkles className="h-3 w-3 text-[var(--color-forge-400)]" />
-          {params.nodes} nodes
-        </span>
-        <span className="chip hidden !bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-sm sm:inline-flex">
-          drag to orbit · wheel to zoom
-        </span>
-      </div>
-
-      {/* Permanent control console */}
+      {/* Permanent control console — overlays the scene on desktop, sits below it on mobile */}
       <div
-        className={`absolute top-3 right-3 z-20 w-[248px] max-w-[calc(100%-1.5rem)] transition-all duration-300 sm:top-5 sm:right-5 ${
-          panelOpen ? '' : 'w-auto'
-        }`}
+        className={cn(
+          'relative z-20 w-full shrink-0 border-t border-[var(--line-strong)] sm:absolute sm:top-5 sm:right-5 sm:w-[248px] sm:border-t-0',
+          !panelOpen && 'sm:w-auto',
+        )}
       >
-        <div className="overflow-hidden rounded-[11px] border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--bg-elevated)_88%,transparent)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+        <div className="overflow-hidden bg-[color-mix(in_srgb,var(--bg-elevated)_94%,transparent)] sm:rounded-[11px] sm:border sm:border-[var(--line-strong)] sm:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:backdrop-blur-xl">
           <button
             type="button"
             onClick={() => setPanelOpen((v) => !v)}
@@ -255,7 +256,7 @@ export function HeroScene() {
           </button>
 
           {panelOpen ? (
-            <div className="max-h-[min(58dvh,460px)] space-y-3 overflow-y-auto px-3 py-3">
+            <div className="max-h-[240px] space-y-3 overflow-y-auto px-3 py-3 sm:max-h-[min(58dvh,460px)]">
               <Slider
                 label="Nodes"
                 value={params.nodes}

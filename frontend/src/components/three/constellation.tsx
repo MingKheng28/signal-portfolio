@@ -167,7 +167,7 @@ function buildGraph(params: SceneParams): Graph {
   return { positions, colors, scales, cluster, edges, edgePositions, edgeColors };
 }
 
-function Nodes({ graph, wireframe }: { graph: Graph; wireframe: boolean }) {
+function Nodes({ graph, wireframe, emissive }: { graph: Graph; wireframe: boolean; emissive: string }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const count = graph.scales.length;
@@ -208,11 +208,12 @@ function Nodes({ graph, wireframe }: { graph: Graph; wireframe: boolean }) {
       <icosahedronGeometry args={[1, 2]} />
       <meshStandardMaterial
         wireframe={wireframe}
-        roughness={0.22}
-        metalness={0.65}
-        emissiveIntensity={0.55}
+        roughness={0.16}
+        metalness={0.88}
+        emissive={emissive}
+        emissiveIntensity={0.42}
         toneMapped={false}
-        envMapIntensity={1.1}
+        envMapIntensity={1.6}
       />
     </instancedMesh>
   );
@@ -375,7 +376,7 @@ export function Constellation({ params }: { params: SceneParams }) {
       </Environment>
 
       <group ref={group}>
-        <Nodes graph={graph} wireframe={params.wireframe} />
+        <Nodes graph={graph} wireframe={params.wireframe} emissive={palette.clusters[0]!} />
         <Edges graph={graph} />
         <Packets graph={graph} speed={params.packetSpeed} palette={params.palette} />
       </group>

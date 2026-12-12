@@ -141,7 +141,7 @@ export function Hero({ profile, stats }: { profile: Profile; stats: Stat[] }) {
             transition={{ delay: 0.2, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            <div className="relative h-[380px] overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--color-ink-950)] shadow-[0_40px_120px_-50px_var(--glow)] sm:h-[460px] lg:h-[560px]">
+            <div className="relative h-auto overflow-hidden rounded-[14px] border border-[var(--line-strong)] bg-[var(--color-ink-950)] shadow-[0_40px_120px_-50px_var(--glow)] sm:h-[460px] lg:h-[560px]">
               <HeroScene />
             </div>
             <div className="mt-3 flex items-center justify-between gap-3 font-mono text-[10.5px] tracking-[0.14em] text-[var(--text-faint)] uppercase">
