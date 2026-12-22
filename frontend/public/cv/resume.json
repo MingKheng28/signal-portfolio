@@ -519,6 +519,72 @@
       "type": "SHIPPED"
     },
     {
+      "name": "Coffee Shop Builder",
+      "description": "Design a 3D coffee shop in the browser, walk through it, and export it to GLB or a Godot 4 project.",
+      "highlights": [
+        "Undo, autosave and earlier versions, with recovery of damaged projects.",
+        "Each export is read back and compared with the project before it is handed over.",
+        "Unit tests include 3,000 random edits with undo; browser tests drive the real app in Chrome."
+      ],
+      "keywords": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "React Three Fiber",
+        "Next.js",
+        "Zustand",
+        "Playwright"
+      ],
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-17",
+      "url": "",
+      "roles": [
+        "Solo project"
+      ],
+      "type": "SHIPPED"
+    },
+    {
+      "name": "Mặt B của cơn mưa",
+      "description": "A Vietnamese first-person psychological horror game built with Godot 4.4.1.",
+      "highlights": [
+        "Keys can be rebound; look, text size, volume and scare level can be adjusted.",
+        "Eight archive pieces, each with its own narration and question.",
+        "Voices were generated offline with Piper, and concept art with an image model; both are credited in the repository."
+      ],
+      "keywords": [
+        "Godot 4.4",
+        "GDScript"
+      ],
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-08",
+      "url": "https://github.com/MingKheng28/mat-b-cua-con-mua",
+      "roles": [
+        "Solo project"
+      ],
+      "type": "SHIPPED"
+    },
+    {
+      "name": "TurboTenant Landing Rebuild",
+      "description": "A practice rebuild of a rental-management marketing site: ten static pages with their own build and test scripts.",
+      "highlights": [
+        "Header, footer and menus live in shared partials, so a change reaches every page.",
+        "The test script opens the pages in headless Chrome at three viewports."
+      ],
+      "keywords": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js"
+      ],
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "url": "https://github.com/MingKheng28/TurboTenant_landing",
+      "roles": [
+        "Solo practice project"
+      ],
+      "type": "SHIPPED"
+    },
+    {
       "name": "Personal Portfolio",
       "description": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
       "highlights": [
@@ -593,6 +659,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema",
     "version": "v1.0.0",
-    "lastModified": "2026-12-22T09:36:14.000Z"
+    "lastModified": "2026-12-22T10:34:16.208Z"
   }
 }
