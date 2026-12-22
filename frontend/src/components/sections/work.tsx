@@ -25,6 +25,36 @@ export function Stage({ status, className }: { status: Project['status']; classN
   );
 }
 
+/** Stands in for a project that has no screenshot. */
+function PlantJar({ project, index, large }: { project: Project; index: number; large: boolean }) {
+  return (
+    <>
+      {large ? (
+        <>
+          <PlantPhoto name="calathea-2" className="jar-plant bottom-[14%] left-[-7%] w-[46%]" />
+          <PlantPhoto name="anthurium-3" className="jar-plant right-[-9%] bottom-[13%] w-[60%]" />
+        </>
+      ) : null}
+      <PlantPhoto
+        name={plantFor(project.order)}
+        className={cn(
+          'jar-plant jar-lead inset-x-0 mx-auto object-bottom',
+          large ? 'bottom-[10%] h-[80%] w-[78%]' : 'bottom-[13%] h-[78%] w-[86%]',
+        )}
+      />
+      <Image
+        src="/garden/ledges/moss.webp"
+        alt=""
+        width={2400}
+        height={800}
+        sizes={large ? '1100px' : '760px'}
+        className="jar-moss"
+        style={{ left: `${-(((index * 37) % 60) + (large ? 10 : 20))}%` }}
+      />
+    </>
+  );
+}
+
 export function ProjectCard({
   project,
   index = 0,
@@ -51,29 +81,30 @@ export function ProjectCard({
         large && 'sm:col-span-2 lg:row-span-2',
       )}
     >
-      <div className={cn('jar', large ? 'min-h-[250px] flex-1 lg:min-h-[400px]' : 'h-[190px]')}>
-        {large ? (
-          <>
-            <PlantPhoto name="calathea-2" className="jar-plant bottom-[14%] left-[-7%] w-[46%]" />
-            <PlantPhoto name="anthurium-3" className="jar-plant right-[-9%] bottom-[13%] w-[60%]" />
-          </>
-        ) : null}
-        <PlantPhoto
-          name={plantFor(project.order)}
-          className={cn(
-            'jar-plant jar-lead inset-x-0 mx-auto object-bottom',
-            large ? 'bottom-[10%] h-[80%] w-[78%]' : 'bottom-[13%] h-[78%] w-[86%]',
-          )}
-        />
-        <Image
-          src="/garden/ledges/moss.webp"
-          alt=""
-          width={2400}
-          height={800}
-          sizes={large ? '1100px' : '760px'}
-          className="jar-moss"
-          style={{ left: `${-(((index * 37) % 60) + (large ? 10 : 20))}%` }}
-        />
+      <div
+        className={cn(
+          project.coverImage ? 'relative overflow-hidden bg-[var(--plate)]' : 'jar',
+          large ? 'min-h-[250px] flex-1 lg:min-h-[400px]' : 'h-[190px]',
+        )}
+      >
+        {project.coverImage ? (
+          <Image
+            src={project.coverImage}
+            alt=""
+            fill
+            sizes={
+              large
+                ? '(min-width: 1024px) 720px, 100vw'
+                : '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw'
+            }
+            className={cn(
+              'object-cover transition-transform duration-700 ease-out group-focus-within:scale-[1.03] group-hover:scale-[1.03]',
+              large ? 'object-center' : 'object-top',
+            )}
+          />
+        ) : (
+          <PlantJar project={project} index={index} large={large} />
+        )}
       </div>
 
       <div className={cn('flex flex-col p-5', large ? 'sm:p-7' : 'flex-1')}>

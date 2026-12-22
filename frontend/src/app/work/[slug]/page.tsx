@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, Github, Globe } from 'lucide-react';
 import { Card, CardBody, CardHeader, StatTile } from '@/components/ui/card';
@@ -117,9 +118,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </div>
 
-        <div className="flex h-[260px] items-end justify-center overflow-hidden rounded-[28px_28px_28px_6px] bg-[var(--plate)] px-8 pt-8 sm:h-[360px]">
-          <PlantPhoto name={plantFor(project.order)} priority className="h-full w-full object-bottom" />
-        </div>
+        {project.coverImage ? (
+          <div className="relative h-[260px] overflow-hidden rounded-[28px_28px_28px_6px] bg-[var(--plate)] sm:h-[360px]">
+            <Image
+              src={project.coverImage}
+              alt={project.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 540px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div className="flex h-[260px] items-end justify-center overflow-hidden rounded-[28px_28px_28px_6px] bg-[var(--plate)] px-8 pt-8 sm:h-[360px]">
+            <PlantPhoto name={plantFor(project.order)} priority className="h-full w-full object-bottom" />
+          </div>
+        )}
       </header>
 
       {project.metrics.length > 0 ? (
