@@ -29,20 +29,18 @@ pre-built static export.
 2. Vercel → **Add New Project** → import the repo.
 3. **Root Directory: `frontend`**. Framework preset: Next.js (auto-detected).
 4. Build command `npm run build`, output `.next` (defaults are correct).
-   If you deploy from the monorepo root instead, use `infrastructure/vercel/vercel.json`.
+   Keep "Include files outside the root directory" on: the build reads `scripts/` and `database/seed`.
+   `frontend/vercel.json` pins the region and lets only `release/product` deploy.
 5. Environment variables (Project → Settings → Environment Variables):
 
-   | Variable                            | Value                                      |
-   | ----------------------------------- | ------------------------------------------ |
-   | `NEXT_PUBLIC_SITE_URL`              | `https://your-domain.com`                  |
-   | `NEXT_PUBLIC_OWNER_NAME`            | your display name                          |
-   | `NEXT_PUBLIC_OWNER_EMAIL`           | your email                                 |
-   | `NEXT_PUBLIC_GITHUB_URL`            | your profile URL                           |
-   | `NEXT_PUBLIC_API_BASE_URL`          | your API URL, or leave unset for seed mode |
-   | `NEXT_PUBLIC_OFFLINE_MODE`          | `true` for a pure static-feeling deploy    |
-   | `NEXT_PUBLIC_GA_MEASUREMENT_ID`     | optional                                   |
-   | `NEXT_PUBLIC_CLARITY_PROJECT_ID`    | optional                                   |
-   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | optional, enables Clerk sign-in            |
+   | Variable                                                          | Value                                                                                                                                |
+   | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+   | `NEXT_PUBLIC_SITE_URL`                                            | `https://vnminhkhang.cv`                                                                                                             |
+   | `NEXT_PUBLIC_OFFLINE_MODE`                                        | `true` while no API is deployed: nothing calls it, the contact form opens an email, and dashboard sign-in and the newsletter are off |
+   | `NEXT_PUBLIC_API_BASE_URL`                                        | the HTTPS API URL once there is one (then set offline mode to `false`)                                                               |
+   | `NEXT_PUBLIC_ENABLE_ANALYTICS`                                    | `false` until a provider ID is set                                                                                                   |
+   | `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_CLARITY_PROJECT_ID` | optional                                                                                                                             |
+   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`                               | optional, enables Clerk sign-in                                                                                                      |
 
 6. Deploy. Then add your domain and set `NEXT_PUBLIC_SITE_URL` to it so canonical
    URLs, sitemap, robots and OG images are correct.
@@ -101,7 +99,7 @@ Terminate TLS in front of nginx (Caddy, Traefik, or your load balancer) and set
 
 1. Deploy the API to any container host (Fly.io, Railway, Render, a VPS).
 2. Set on the API: `DATABASE_URL`, `DIRECT_DATABASE_URL`, `JWT_ACCESS_SECRET`,
-   `JWT_REFRESH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CORS_ORIGINS=https://your-domain.com`,
+   `JWT_REFRESH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ANALYTICS_SALT`, `CORS_ORIGINS=https://your-domain.com`,
    `TRUST_PROXY=true`, `GITHUB_TOKEN`, and optionally `AI_API_KEY`, `RESEND_API_KEY`.
 3. Run migrations and seed once: `npm run db:migrate && npm run db:seed`.
 4. Set `NEXT_PUBLIC_API_BASE_URL=https://api.your-domain.com/api/v1` on Vercel and redeploy.
@@ -113,7 +111,22 @@ not send them over plain HTTP.
 
 ## 4. CI/CD
 
-`.github/workflows/ci.yml` runs on every push and PR to `main`/`develop`:
+### Branch flow
+
+`feat/task-*` → push → merge into `main` (development) → build passes → merge `main` into
+`release/product`. A push to `release/product` is the only thing that deploys to Vercel production.
+
+```bash
+git switch -c feat/task-name main
+# work, commit, then
+git push -u origin feat/task-name
+git switch main && git merge --no-ff feat/task-name && npm run verify && npm test && git push
+git switch release/product && git merge --no-ff main && git push && git switch main
+```
+
+### Workflows
+
+`.github/workflows/ci.yml` runs on every push and PR to `main`/`release/product`:
 
 1. **quality** — npm ci, prisma generate, prettier check, eslint, tsc, vitest.
 2. **build** — CV exports, API build, web build (offline mode), uploads `.next`.
@@ -140,7 +153,9 @@ values only if you enable that job.
 ## 5. Production checklist
 
 - [ ] `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` replaced with 32+ random characters
-- [ ] `ADMIN_PASSWORD` changed from the seeded default
+- [ ] `ADMIN_PASSWORD` changed from the seeded default, then `npm run admin:password --workspace backend`
+      (the seed hashes the password only when it creates the owner)
+- [ ] `ANALYTICS_SALT` set to 16+ random characters
 - [ ] `NEXT_PUBLIC_SITE_URL` set to the real domain (canonical, sitemap, OG)
 - [ ] `CORS_ORIGINS` restricted to your web origin
 - [ ] `TRUST_PROXY=true` behind any proxy/load balancer
@@ -152,6 +167,10 @@ values only if you enable that job.
 - [ ] `npm run cv:pdf` re-run after editing resume content
 - [ ] Seed content replaced with your real history (dashboard or `database/seed/content.json`)
 - [ ] Lighthouse run on `/` and `/resume`; check mobile and reduced-motion
+
+The API refuses to start with `NODE_ENV=production` while the JWT secrets, `ADMIN_PASSWORD` or
+`ANALYTICS_SALT` still hold an example value, and the example password is rejected at login in
+production.
 
 Generate secrets:
 

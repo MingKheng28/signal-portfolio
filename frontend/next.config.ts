@@ -1,5 +1,6 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
+import { buildCsp } from './src/lib/csp';
 
 const securityHeaders = [
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
@@ -8,14 +9,24 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  {
+    key: 'Content-Security-Policy',
+    value: buildCsp(process.env, { dev: process.env.NODE_ENV !== 'production' }),
+  },
 ];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: {
+    // Inlined at build time, so without Clerk the middleware compiles to a pass-through.
+    CLERK_ENABLED: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? 'true' : '',
+  },
   compress: true,
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
   outputFileTracingRoot: path.join(process.cwd(), '..'),
+  // The PDF route reads the static export at run time, so serverless bundles must carry it.
+  outputFileTracingIncludes: { '/api/resume/pdf': ['./public/cv/*.pdf'] },
   productionBrowserSourceMaps: false,
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: false },
@@ -29,15 +40,26 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion', '@react-three/drei'],
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Plant pictures change rarely; a day fresh, then refreshed in the background.
+      {
+        source: '/garden/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }],
+      },
+    ];
   },
   async redirects() {
     return [
       { source: '/cv', destination: '/resume', permanent: true },
       { source: '/projects', destination: '/work', permanent: true },
+      { source: '/work/signal-portfolio', destination: '/work/personal-portfolio', permanent: true },
+      // Owner-only tools since moving into the dashboard.
+      { source: '/github', destination: '/dashboard?tab=github', permanent: false },
+      { source: '/career-lab', destination: '/dashboard?tab=career', permanent: false },
     ];
   },
   webpack: (config, { isServer }) => {

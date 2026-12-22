@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, release/product]
   pull_request:
-    branches: [main, develop]
+    branches: [main, release/product]
   workflow_dispatch:
 
 concurrency:
@@ -88,6 +88,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci --no-audit --no-fund
+      # The npm scripts load ../.env; the job's own DATABASE_URL wins over the example's.
+      - name: Example environment
+        run: cp .env.example .env
+      - name: Build API
+        run: npm run build --workspace backend
       - name: Validate schema
         run: npx prisma validate --schema backend/prisma/schema.prisma
       - name: Push schema

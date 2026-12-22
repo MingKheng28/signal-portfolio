@@ -1,4 +1,4 @@
-# Contributing to SIGNAL
+# Contributing
 
 Thanks for considering a contribution. This is a personal portfolio platform, but it is
 built like a product: schema first, contracts second, UI third, tests throughout.
@@ -38,8 +38,8 @@ npm run build          # production build of both workspaces
    images, or non-standard section headings.
 4. **Accessibility is not optional.** Labelled controls, visible focus, AA contrast in
    both themes, `prefers-reduced-motion` respected.
-5. **One rAF loop.** The 3D scene must not gain a second animation loop, per-frame
-   geometry rebuilds, or uncapped device pixel ratio.
+5. **The page never waits for the plants.** Text is in the server HTML. The garden must keep its
+   still fallback and its reduced-motion version.
 6. **No new dependency without a reason.** Charts are hand-drawn SVG on purpose.
 7. **Server data stays on the server.** Client islands own interaction state only.
 
@@ -49,9 +49,9 @@ npm run build          # production build of both workspaces
 | ---------------------------------- | ---------------------------------------------------------------------- |
 | Public content                     | `database/seed/content.json` (or the dashboard)                        |
 | A new section                      | `frontend/src/components/sections/` + compose in `app/page.tsx`        |
-| Design tokens                      | `frontend/src/app/globals.css` (`@theme` + `:root` / `html.light`)     |
+| Design tokens                      | `frontend/src/app/globals.css` (`@theme` + `:root` / `html.dark` )     |
 | UI primitive                       | `frontend/src/components/ui/`                                          |
-| 3D scene                           | `frontend/src/components/three/constellation.tsx`                      |
+| Where plants stand on the homepage | `frontend/src/lib/garden/layout.ts`                                    |
 | API endpoint                       | `backend/src/routes/` + service in `backend/src/services/`             |
 | Data model                         | `backend/prisma/schema.prisma` → `npm run db:migrate`                  |
 | Editable resource in the dashboard | `RESOURCES` in `content-manager.tsx` + zod schema in `admin.routes.ts` |
@@ -73,12 +73,17 @@ Conventional commits, imperative mood, scoped:
 
 ```
 feat(career): weight nice-to-have keywords below requirements
-fix(three): dispose edge geometry on palette change
+fix(garden): keep roots below the fold on phones
 docs(deployment): add split Vercel + container runbook
 test(matcher): cover learning-level skills as gaps
 ```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
+
+## Branches
+
+Work on `feat/task-*`, merge into `main`, and release by merging `main` into `release/product`,
+which deploys to production. Commands: [docs/deployment.md](docs/deployment.md#branch-flow).
 
 ## Pull requests
 
