@@ -17,6 +17,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 - New logo: the wordmark MINH KHANG, with the arms of the K drawn as two leaves. The browser icon is MK.
 - The portrait in About sits in a square-cut dark plate with the name below it.
 - The homepage has seven sections. Certifications moved into About, the resume links into Contact.
+- HeyRoom, ANTIRING and NeverMind are introduced on the work page without links, since their source is private.
 - Three projects joined the work page: Coffee Shop Builder, Mặt B của cơn mưa and a practice rebuild of the TurboTenant landing pages.
 - Thi Bằng Lái Xe is described from its own README: an ASP.NET Core website and REST API over SQL Server built as a group, not a static site.
 - The homepage features the three projects with real pictures of the product: SSO VietProDev, Enterprise Dashboard Management and Thi Bằng Lái Xe.

@@ -1337,6 +1337,188 @@
       "order": 14
     },
     {
+      "slug": "heyroom",
+      "title": "HeyRoom",
+      "tagline": "A rental-room marketplace and boarding-house management platform for Vietnam.",
+      "taglineVi": "Nền tảng tìm phòng trọ và quản lý nhà cho thuê tại Việt Nam.",
+      "description": "A team project that joins two things usually kept apart: a public site for finding a room, and the daily work of running a boarding house. Owners, staff, tenants and administrators each have their own workspace. The source is private, so this page is an introduction only.",
+      "problem": "Tenants search in one place while owners keep rooms, contracts and bills in another, so listings and reality drift apart.",
+      "solution": "One system covers listings, rental requests, contracts, monthly bills and payments, with access limited by role and by property. An assistant helps visitors look for a room in plain language.",
+      "impact": "In development, with the public site and all four workspaces built on the same API.",
+      "role": "Team member, group project",
+      "status": "IN_PROGRESS",
+      "featured": false,
+      "repoUrl": "",
+      "liveUrl": "",
+      "caseStudyUrl": "/work/heyroom",
+      "coverImage": "/projects/heyroom.webp",
+      "stack": ["Next.js", "React", "TypeScript", "Express", "PostgreSQL", "Redis", "Sequelize"],
+      "tags": ["Fullstack", "Real estate", "Backend"],
+      "metrics": [
+        {
+          "label": "Workspaces",
+          "value": "4 roles"
+        },
+        {
+          "label": "Languages",
+          "value": "VI, EN"
+        },
+        {
+          "label": "Updates",
+          "value": "Live events"
+        }
+      ],
+      "highlights": [
+        "Permissions are scoped by property and building, not only by role.",
+        "Contracts, monthly bills and payments follow from one rental process.",
+        "Live updates over server-sent events, with web push notifications."
+      ],
+      "architecture": [
+        {
+          "layer": "Web",
+          "detail": "One Next.js app for the public site and every workspace"
+        },
+        {
+          "layer": "API",
+          "detail": "Express routes, domain services and data providers"
+        },
+        {
+          "layer": "Contracts",
+          "detail": "Zod schemas generate the OpenAPI file and the web client"
+        },
+        {
+          "layer": "Data",
+          "detail": "PostgreSQL, Redis and S3-compatible storage"
+        }
+      ],
+      "startDate": "2026-09-04",
+      "endDate": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "order": 15
+    },
+    {
+      "slug": "antiring",
+      "title": "ANTIRING",
+      "tagline": "An online shop and back office for a 925 silver jewellery brand.",
+      "taglineVi": "Cửa hàng trực tuyến và khu quản trị cho thương hiệu trang sức bạc 925.",
+      "description": "A client project: a bilingual storefront with a strong visual identity, and the back office the shop needs behind it, from catalogue and stock to orders, payments, vouchers and warranty. The shop has not opened yet and the source is private, so this page is an introduction only.",
+      "problem": "A small jewellery brand needs a shop that carries its look and also handles stock, bank transfers and after-sales care.",
+      "solution": "A Next.js storefront and admin area share one Express API. Request and response shapes are declared once, and the web client is generated from them.",
+      "impact": "The storefront, the back office and an API of 252 operations are built; the shop is being prepared for opening.",
+      "role": "Fullstack developer, client project",
+      "status": "IN_PROGRESS",
+      "featured": false,
+      "repoUrl": "",
+      "liveUrl": "",
+      "caseStudyUrl": "/work/antiring",
+      "coverImage": "/projects/antiring.webp",
+      "stack": ["Next.js", "React", "TypeScript", "Express", "PostgreSQL", "Sequelize", "Tailwind CSS"],
+      "tags": ["Fullstack", "E-commerce", "Client work"],
+      "metrics": [
+        {
+          "label": "API",
+          "value": "252 operations"
+        },
+        {
+          "label": "Languages",
+          "value": "VI, EN"
+        },
+        {
+          "label": "Product",
+          "value": "925 silver"
+        }
+      ],
+      "highlights": [
+        "Bank-transfer orders are matched automatically through SePay.",
+        "Staff accounts have roles and two-step sign-in.",
+        "Stock, vouchers, membership and warranty live in the same back office."
+      ],
+      "architecture": [
+        {
+          "layer": "Storefront",
+          "detail": "Next.js pages in Vietnamese and English"
+        },
+        {
+          "layer": "Back office",
+          "detail": "Admin area with role-based access"
+        },
+        {
+          "layer": "API",
+          "detail": "Express controllers, services and providers"
+        },
+        {
+          "layer": "Data",
+          "detail": "PostgreSQL with numbered SQL migrations"
+        }
+      ],
+      "startDate": "2026-12-20",
+      "endDate": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "order": 16
+    },
+    {
+      "slug": "nevermind",
+      "title": "NeverMind",
+      "tagline": "A website for a matcha shop in Biên Hòa, with its menu, prices and online ordering in progress.",
+      "taglineVi": "Website cho quán matcha ở Biên Hòa: menu, giá và phần đặt món trực tuyến đang hoàn thiện.",
+      "description": "A client project for a drinks shop. Visitors can browse the menu, see prices change with size, powder, milk and toppings, and find the shop. Ordering, the waiting queue and the counter screen are in progress. The source is private, so this page is an introduction only.",
+      "problem": "Drink prices depend on many options, and a price shown on the website must never differ from the price charged.",
+      "solution": "The API alone decides the price. It also writes a file of worked price cases, and the website’s tests must match every one of them.",
+      "impact": "Menu and shop pages are built; ordering is in development.",
+      "role": "Fullstack developer, client project",
+      "status": "IN_PROGRESS",
+      "featured": false,
+      "repoUrl": "",
+      "liveUrl": "",
+      "caseStudyUrl": "/work/nevermind",
+      "coverImage": "/projects/nevermind.webp",
+      "stack": ["Next.js", "React", "TypeScript", "Express", "PostgreSQL", "Tailwind CSS"],
+      "tags": ["Fullstack", "Food and drink", "Client work"],
+      "metrics": [
+        {
+          "label": "Languages",
+          "value": "VI, EN"
+        },
+        {
+          "label": "Pricing",
+          "value": "Shared test cases"
+        }
+      ],
+      "highlights": [
+        "If the API is down, visitors still see the address and the delivery link.",
+        "Database changes are numbered SQL files, and seeding never overwrites a price the shop has edited.",
+        "The web client is generated from the API contract, so a mismatch fails at compile time."
+      ],
+      "architecture": [
+        {
+          "layer": "Website",
+          "detail": "Next.js, usable even without the API"
+        },
+        {
+          "layer": "API",
+          "detail": "Express with Zod contracts"
+        },
+        {
+          "layer": "Pricing",
+          "detail": "One set of rules, tested on both sides"
+        },
+        {
+          "layer": "Data",
+          "detail": "PostgreSQL"
+        }
+      ],
+      "startDate": "2026-12-19",
+      "endDate": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "order": 17
+    },
+    {
       "slug": "personal-portfolio",
       "title": "Personal Portfolio",
       "tagline": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
@@ -1407,7 +1589,7 @@
       "stars": 0,
       "forks": 0,
       "language": "TypeScript",
-      "order": 15
+      "order": 18
     }
   ],
   "posts": [
