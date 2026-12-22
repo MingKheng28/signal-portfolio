@@ -585,6 +585,80 @@
       "type": "SHIPPED"
     },
     {
+      "name": "HeyRoom",
+      "description": "A rental-room marketplace and boarding-house management platform for Vietnam.",
+      "highlights": [
+        "Permissions are scoped by property and building, not only by role.",
+        "Contracts, monthly bills and payments follow from one rental process.",
+        "Live updates over server-sent events, with web push notifications."
+      ],
+      "keywords": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Redis",
+        "Sequelize"
+      ],
+      "startDate": "2026-09-04",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Team member, group project"
+      ],
+      "type": "IN_PROGRESS"
+    },
+    {
+      "name": "ANTIRING",
+      "description": "An online shop and back office for a 925 silver jewellery brand.",
+      "highlights": [
+        "Bank-transfer orders are matched automatically through SePay.",
+        "Staff accounts have roles and two-step sign-in.",
+        "Stock, vouchers, membership and warranty live in the same back office."
+      ],
+      "keywords": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Sequelize",
+        "Tailwind CSS"
+      ],
+      "startDate": "2026-12-20",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Fullstack developer, client project"
+      ],
+      "type": "IN_PROGRESS"
+    },
+    {
+      "name": "NeverMind",
+      "description": "A website for a matcha shop in Biên Hòa, with its menu, prices and online ordering in progress.",
+      "highlights": [
+        "If the API is down, visitors still see the address and the delivery link.",
+        "Database changes are numbered SQL files, and seeding never overwrites a price the shop has edited.",
+        "The web client is generated from the API contract, so a mismatch fails at compile time."
+      ],
+      "keywords": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "startDate": "2026-12-19",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Fullstack developer, client project"
+      ],
+      "type": "IN_PROGRESS"
+    },
+    {
       "name": "Personal Portfolio",
       "description": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
       "highlights": [
@@ -659,6 +733,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema",
     "version": "v1.0.0",
-    "lastModified": "2026-12-22T10:34:16.208Z"
+    "lastModified": "2026-12-22T10:45:43.941Z"
   }
 }
