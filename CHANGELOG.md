@@ -9,6 +9,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Production runs on Vercel at https://vnminhkhang.cv, deployed from `release/product` only.
+- Node 24 everywhere (CI, Docker, `.nvmrc`); the minimum is 22.12, which Vite 7 needs.
 - Without an API the site no longer calls one: the contact form opens an email, and the newsletter form and dashboard sign-in are off.
 - Redesigned the site as a terrarium: the homepage descends from light to dark, in misted greens with one flower colour, set in Bricolage Grotesque and Be Vietnam Pro. Light is the default.
 - The site is a personal portfolio, no longer a product called SIGNAL: the menu, footer, titles and share cards say "Portfolio" with the owner's name. Its own project entry is `personal-portfolio`, last in the list.
