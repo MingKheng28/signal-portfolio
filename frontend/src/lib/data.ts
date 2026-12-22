@@ -9,7 +9,8 @@ const OFFLINE = process.env.NEXT_PUBLIC_OFFLINE_MODE === 'true';
 /** False when the web app is deployed without the API: nothing may call it, visitors' browsers included. */
 export const API_ENABLED = !OFFLINE;
 
-async function apiGet<T>(path: string, timeoutMs = 2500): Promise<T | null> {
+/** The timeout leaves room for a serverless API and its database to wake up; visitors get cached pages meanwhile. */
+async function apiGet<T>(path: string, timeoutMs = 8000): Promise<T | null> {
   if (OFFLINE) return null;
   try {
     const res = await fetch(`${API_BASE}${path}`, {
@@ -102,7 +103,7 @@ export interface GithubAnalytics extends GithubData {
 }
 
 export const getGithubAnalytics = cache(async (): Promise<GithubAnalytics> => {
-  const remote = await apiGet<GithubAnalytics>('/github/analytics', 6000);
+  const remote = await apiGet<GithubAnalytics>('/github/analytics', 15_000);
   const content = await getContent();
   if (remote) return { ...content.github, ...remote };
   return { ...content.github, source: 'seed' };

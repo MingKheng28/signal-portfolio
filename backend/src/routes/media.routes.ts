@@ -82,10 +82,16 @@ mediaAdminRouter.use(requireAuth);
 
 mediaAdminRouter.get(
   '/',
-  asyncHandler(async (_req, res) => {
+  asyncHandler(async (req, res) => {
     await requireDb();
     const rows = await prisma.mediaAsset.findMany({ orderBy: { createdAt: 'desc' }, take: 200 });
-    ok(res, rows, { driver: storage().name });
+    // Built per request: a row uploaded from localhost must still open on the deployed API.
+    const origin = apiOrigin(req);
+    ok(
+      res,
+      rows.map((row) => ({ ...row, url: publicUrl(row.storageKey, origin) })),
+      { driver: storage().name },
+    );
   }),
 );
 
