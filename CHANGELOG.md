@@ -20,7 +20,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 - HeyRoom, ANTIRING and NeverMind are introduced on the work page without links, since their source is private.
 - Three projects joined the work page: Coffee Shop Builder, Mặt B của cơn mưa and a practice rebuild of the TurboTenant landing pages.
 - Thi Bằng Lái Xe is described from its own README: an ASP.NET Core website and REST API over SQL Server built as a group, not a static site.
-- The homepage features the three projects with real pictures of the product: SSO VietProDev, Enterprise Dashboard Management and Thi Bằng Lái Xe.
+- The homepage features HeyRoom, ANTIRING and NeverMind.
 - Project cards and case studies show real screenshots of the project; one without any keeps its small terrarium of scanned plants. The lead project is shown large.
 - The opening screen is a clearing in the foliage with the name at full width. Its figures moved to About.
 - Skills are layered like soil, from what visitors see down to the data.
