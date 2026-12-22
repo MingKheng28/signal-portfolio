@@ -8,7 +8,8 @@ FROM base AS deps
 COPY package.json package-lock.json* ./
 COPY frontend/package.json ./frontend/
 COPY backend/package.json ./backend/
-RUN npm ci --no-audit --no-fund
+# npm hoists packages to the root, so a workspace may have no node_modules to copy later.
+RUN npm ci --no-audit --no-fund && mkdir -p backend/node_modules frontend/node_modules
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
