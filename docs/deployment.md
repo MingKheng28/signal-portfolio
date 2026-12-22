@@ -110,6 +110,7 @@ https://vnminhkhang.cv runs this way. The root `vercel.json` declares two [servi
 
 Good to know:
 
+- Services do not accept the Edge runtime: keep route handlers and middleware on `nodejs`.
 - Vercel bundles `backend/src/app.ts` (its default export) itself, so the API build command only generates the
   Prisma client. Do not point it at `dist`: Vercel moves that folder and packages in `backend/node_modules` go missing.
 - `server.ts` (port and cron) is only for long-running hosts, so the scheduled GitHub sync does not run here.
