@@ -111,6 +111,8 @@ https://vnminhkhang.cv runs this way. The root `vercel.json` declares two [servi
 Good to know:
 
 - Services do not accept the Edge runtime: keep route handlers and middleware on `nodejs`.
+- Image optimisation (`/_next/image`) returns 404 under Services, so `next.config.ts` turns it off on Vercel.
+  Compress and size pictures before adding them to `public/`.
 - Vercel bundles `backend/src/app.ts` (its default export) itself, so the API build command only generates the
   Prisma client. Do not point it at `dist`: Vercel moves that folder and packages in `backend/node_modules` go missing.
 - `server.ts` (port and cron) is only for long-running hosts, so the scheduled GitHub sync does not run here.

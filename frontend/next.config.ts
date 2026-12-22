@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: false },
   images: {
+    // Vercel Services do not route /_next/image to the optimiser (it returns 404), so serve the webp files as they are.
+    unoptimized: Boolean(process.env.VERCEL),
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
