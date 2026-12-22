@@ -17,6 +17,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 - New logo: the wordmark MINH KHANG, with the arms of the K drawn as two leaves. The browser icon is MK.
 - The portrait in About sits in a square-cut dark plate with the name below it.
 - The homepage has seven sections. Certifications moved into About, the resume links into Contact.
+- Thi Bằng Lái Xe is described from its own README: an ASP.NET Core website and REST API over SQL Server built as a group, not a static site.
 - The homepage features the three projects with real pictures of the product: SSO VietProDev, Enterprise Dashboard Management and Thi Bằng Lái Xe.
 - Project cards and case studies show real screenshots of the project; one without any keeps its small terrarium of scanned plants. The lead project is shown large.
 - The opening screen is a clearing in the foliage with the name at full width. Its figures moved to About.
