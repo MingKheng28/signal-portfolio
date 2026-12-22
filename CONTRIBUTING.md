@@ -14,7 +14,7 @@ npm run dev:web        # web only, no database needed
 npm run docker:up && npm run db:push && npm run db:seed && npm run dev
 ```
 
-Node 20.18.1 (`.nvmrc`), npm 10+.
+Node 24 (`.nvmrc`; 22.12 is the minimum), npm 10+.
 
 ## Before you open a PR
 

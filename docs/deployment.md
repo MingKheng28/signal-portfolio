@@ -6,7 +6,7 @@ Three supported paths. All of them work from a clean clone.
 
 ## 0. Prerequisites
 
-- Node.js ≥ 20.11 (`.nvmrc` pins 20.18.1), npm ≥ 10
+- Node.js ≥ 22.12 (`.nvmrc` pins 24, the version Vercel builds with), npm ≥ 10
 - Docker + Docker Compose (only for the container path)
 - A PostgreSQL 16 instance (only if you want persistent editing)
 
