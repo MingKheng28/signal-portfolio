@@ -9,7 +9,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Production runs on Vercel at https://vnminhkhang.cv, deployed from `release/product` only.
-- The API can run on Vercel as its own project (`backend/vercel.json`). The media library builds file links from the current host.
+- Web and API deploy together from one Vercel project (`vercel.json` services). The media library builds file links from the current host.
 - Node 24 everywhere (CI, Docker, `.nvmrc`); the minimum is 22.12, which Vite 7 needs.
 - Without an API the site no longer calls one: the contact form opens an email, and the newsletter form and dashboard sign-in are off.
 - Redesigned the site as a terrarium: the homepage descends from light to dark, in misted greens with one flower colour, set in Bricolage Grotesque and Be Vietnam Pro. Light is the default.
