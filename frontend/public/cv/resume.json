@@ -5,7 +5,7 @@
     "label": "Backend / Fullstack Developer",
     "email": "onosocobo124@gmail.com",
     "phone": "",
-    "url": "http://localhost:3000",
+    "url": "https://vnminhkhang.cv",
     "summary": "Backend developer with two years at VietProDev, working in Node.js, TypeScript and PostgreSQL, and a final-year Information Technology student with a GPA of 3.86/4.0. Personal projects cover single sign-on, real-time messaging and a Spring Boot commerce core. Won the Promising Award at Web AI Hackathon 2026. Strong spoken English from working beside foreign teachers since 2023.",
     "location": {
       "city": "Biên Hòa, Đồng Nai, Việt Nam",
@@ -435,23 +435,26 @@
     },
     {
       "name": "Thi Bằng Lái Xe",
-      "description": "Vietnamese driving-license practice with a question bank and progress tracking.",
+      "description": "Theory practice, timed mock exams and training-centre management for the Vietnamese A1/A motorcycle licence.",
       "highlights": [
-        "Progress persists locally — no account required.",
-        "Mock tests mirror real exam timing and scoring.",
-        "Category-level review shows weak areas first."
+        "Mock exams keep their state: answers save on selection and the paper is submitted when time runs out.",
+        "ZaloPay sandbox payments, with each callback verified by an HMAC-SHA256 signature.",
+        "Password reset stores only a hash of the token, and the token expires.",
+        "Questions answered wrong are collected into their own practice set."
       ],
       "keywords": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "localStorage"
+        "ASP.NET Core",
+        "C#",
+        "SQL Server",
+        "Entity Framework Core",
+        "JWT",
+        "Bootstrap 5"
       ],
-      "startDate": "2025-08-01",
+      "startDate": "2026-03-10",
       "endDate": "2026-08-06",
       "url": "https://github.com/MingKheng28/thibanglaixe",
       "roles": [
-        "Frontend developer — content model and UI"
+        "Team member, group project"
       ],
       "type": "SHIPPED"
     },
@@ -590,6 +593,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema",
     "version": "v1.0.0",
-    "lastModified": "2026-12-18T23:56:27.272Z"
+    "lastModified": "2026-12-22T09:36:14.000Z"
   }
 }
