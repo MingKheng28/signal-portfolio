@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { seedContent, type Content, type GithubData } from '@/content';
+import { withCovers } from '@/lib/covers';
 import { withTranslations } from '@/lib/translations';
 import { readingTime } from '@/lib/utils';
 
@@ -52,7 +53,10 @@ export const getContent = cache(async (): Promise<Content> => {
           'name',
           'issuer',
         ]),
-        projects: withTranslations(remote.projects ?? [], seedContent.projects, 'slug', ['tagline']),
+        projects: withCovers(
+          withTranslations(remote.projects ?? [], seedContent.projects, 'slug', ['tagline']),
+          seedContent.projects,
+        ),
       }
     : seedContent;
 

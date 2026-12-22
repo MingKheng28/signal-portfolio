@@ -17,7 +17,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 - New logo: the wordmark MINH KHANG, with the arms of the K drawn as two leaves. The browser icon is MK.
 - The portrait in About sits in a square-cut dark plate with the name below it.
 - The homepage has seven sections. Certifications moved into About, the resume links into Contact.
-- Every project card is a small terrarium, with the lead project shown large. Pictures of scanned plants replace the procedural art.
+- Project cards and case studies show real screenshots of the project; one without any keeps its small terrarium of scanned plants. The lead project is shown large.
 - The opening screen is a clearing in the foliage with the name at full width. Its figures moved to About.
 - Skills are layered like soil, from what visitors see down to the data.
 - Charts use six hues checked for colour-blind separation, with hatching and printed values.

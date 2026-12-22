@@ -630,7 +630,7 @@
       "repoUrl": "https://github.com/MingKheng28/sso-vietprodev",
       "liveUrl": "",
       "caseStudyUrl": "/work/sso-vietprodev",
-      "coverImage": "",
+      "coverImage": "/projects/sso-vietprodev.webp",
       "stack": ["Node.js", "TypeScript", "JWT", "PostgreSQL", "OAuth2 concepts", "RBAC"],
       "tags": ["Security", "Identity", "Backend"],
       "metrics": [
@@ -858,7 +858,7 @@
       "repoUrl": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON",
       "liveUrl": "",
       "caseStudyUrl": "/work/enterprise-dashboard-management",
-      "coverImage": "",
+      "coverImage": "/projects/enterprise-dashboard-management.webp",
       "stack": ["C#", ".NET", "SQL", "Dashboard UI"],
       "tags": ["Hackathon", "Dashboard", "C#"],
       "metrics": [
@@ -912,7 +912,7 @@
       "repoUrl": "https://github.com/MingKheng28/saladify-landing",
       "liveUrl": "",
       "caseStudyUrl": "/work/saladify-landing",
-      "coverImage": "",
+      "coverImage": "/projects/saladify-landing.webp",
       "stack": ["HTML", "CSS", "JavaScript", "Responsive"],
       "tags": ["Frontend", "Performance", "Landing"],
       "metrics": [
@@ -966,7 +966,7 @@
       "repoUrl": "https://github.com/MingKheng28/thibanglaixe",
       "liveUrl": "",
       "caseStudyUrl": "/work/thibanglaixe",
-      "coverImage": "",
+      "coverImage": "/projects/thibanglaixe.webp",
       "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
       "tags": ["Education", "Frontend", "Vietnamese"],
       "metrics": [
@@ -1161,7 +1161,7 @@
       "repoUrl": "https://github.com/MingKheng28",
       "liveUrl": "/",
       "caseStudyUrl": "/work/personal-portfolio",
-      "coverImage": "",
+      "coverImage": "/projects/personal-portfolio.webp",
       "stack": [
         "Next.js 15",
         "React 19",
