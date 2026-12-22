@@ -95,7 +95,24 @@ Terminate TLS in front of nginx (Caddy, Traefik, or your load balancer) and set
 
 ---
 
-## 3. Split deployment (Vercel web + container API)
+## 3. API on Vercel (`api.vnminhkhang.cv`)
+
+A second Vercel project from the same repository, root directory `backend`, production branch
+`release/product`. Vercel serves the default export of `backend/src/app.ts` as one function;
+`server.ts` (port and cron) is only for long-running hosts.
+
+- Secrets live in the project's environment variables. Do not set `NODE_ENV` there: Vercel sets it at
+  run time, and setting it for the build would skip the dev dependencies that compile the API.
+- `TRUST_PROXY=true`, `CORS_ORIGINS=https://vnminhkhang.cv`, `STORAGE_DRIVER=s3` (the disk is temporary)
+  and `MAX_UPLOAD_MB=4` (Vercel rejects request bodies over 4.5 MB).
+- The scheduled GitHub sync does not run here. Use _Sync now_ in the dashboard to store a snapshot.
+- Rate limits are counted per running instance, so they are looser than on a single server.
+- The web project then needs `NEXT_PUBLIC_API_BASE_URL=https://api.vnminhkhang.cv/api/v1` and
+  `NEXT_PUBLIC_OFFLINE_MODE=false`, followed by a redeploy.
+
+---
+
+## 3b. Split deployment (Vercel web + container API)
 
 1. Deploy the API to any container host (Fly.io, Railway, Render, a VPS).
 2. Set on the API: `DATABASE_URL`, `DIRECT_DATABASE_URL`, `JWT_ACCESS_SECRET`,
