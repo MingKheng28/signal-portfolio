@@ -12,6 +12,33 @@ function monthYear(value: unknown): string {
   return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
+function yearRange(start: unknown, end: unknown): string {
+  const from = new Date(String(start)).getUTCFullYear();
+  if (!end) return `${from} – Present`;
+  const until = new Date(String(end));
+  const to = until.getUTCFullYear();
+  const years = from === to ? `${from}` : `${from} – ${to}`;
+  return until.getTime() > Date.now() ? `${years} (expected)` : years;
+}
+
+/** The standard PDF fonts and older parsers have no Vietnamese letters. */
+export function withoutMarks(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D');
+}
+
+const familiarWith = (skills: Row[]): string =>
+  skills
+    .filter((s) => s.level === 'LEARNING')
+    .map((s) => s.name)
+    .join(', ');
+
+const certificateLine = (c: Row): string =>
+  `${[c.name, c.issuer].filter(Boolean).join(' — ')} (${new Date(String(c.issuedAt)).getUTCFullYear()})`;
+
 /** JSON Resume v1.0.0 — the interoperable format consumed by resume parsers and registries. */
 export function toJsonResume(content: SeedContent) {
   const p = content.profile as Row;
@@ -44,6 +71,7 @@ export function toJsonResume(content: SeedContent) {
       studyType: e.degree,
       startDate: String(e.startDate).slice(0, 10),
       endDate: e.endDate ? String(e.endDate).slice(0, 10) : '',
+      ...(e.grade?.startsWith('GPA') ? { score: e.grade.replace('GPA ', '') } : {}),
       courses: arr(e.highlights),
     })),
     skills: content.skills.map((s: Row) => ({
@@ -97,11 +125,14 @@ export function toPlainText(content: SeedContent): string {
   lines.push(rule);
   const grouped = new Map<string, string[]>();
   for (const s of content.skills as Row[]) {
+    if (s.level === 'LEARNING') continue;
     const list = grouped.get(String(s.category)) ?? [];
     list.push(String(s.name));
     grouped.set(String(s.category), list);
   }
   for (const [category, names] of grouped) lines.push(`${category}: ${names.join(', ')}`);
+  const familiar = familiarWith(content.skills as Row[]);
+  if (familiar) lines.push(`Familiar with: ${familiar}`);
   lines.push('');
 
   lines.push('EXPERIENCE');
@@ -110,7 +141,7 @@ export function toPlainText(content: SeedContent): string {
     lines.push(`${e.role} | ${e.company}`);
     lines.push(`${monthYear(e.startDate)} - ${e.endDate ? monthYear(e.endDate) : 'Present'} | ${e.location}`);
     for (const h of arr(e.highlights)) lines.push(`- ${h}`);
-    lines.push(`Technologies: ${arr(e.stack).join(', ')}`);
+    if (arr(e.stack).length) lines.push(`Technologies: ${arr(e.stack).join(', ')}`);
     lines.push('');
   }
 
@@ -129,25 +160,26 @@ export function toPlainText(content: SeedContent): string {
   lines.push(rule);
   for (const e of content.education as Row[]) {
     lines.push(`${e.institution} | ${e.degree} | ${e.field}`);
-    lines.push(`${monthYear(e.startDate)} - ${e.endDate ? monthYear(e.endDate) : 'Present'}`);
+    lines.push([yearRange(e.startDate, e.endDate), e.grade].filter(Boolean).join(' | '));
     lines.push('');
   }
 
-  lines.push('CERTIFICATIONS');
+  lines.push('AWARDS AND CERTIFICATIONS');
   lines.push(rule);
   for (const c of content.certifications as Row[]) {
-    lines.push(`${c.name} | ${c.issuer} | ${monthYear(c.issuedAt)}`);
+    lines.push(certificateLine(c));
   }
   lines.push('');
   lines.push('LANGUAGES');
   lines.push(rule);
   for (const l of (p.languages ?? []) as Row[]) lines.push(`${l.name}: ${l.level}`);
 
-  return lines.join('\n');
+  return withoutMarks(lines.join('\n'));
 }
 
 /** Selectable-text PDF, single column, standard fonts — parseable by every ATS. */
-export function toPdfBuffer(content: SeedContent, variant: 'resume' | 'cv' = 'resume'): Promise<Buffer> {
+export function toPdfBuffer(source: SeedContent, variant: 'resume' | 'cv' = 'resume'): Promise<Buffer> {
+  const content = JSON.parse(withoutMarks(JSON.stringify(source))) as SeedContent;
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: 'A4',
@@ -203,6 +235,7 @@ export function toPdfBuffer(content: SeedContent, variant: 'resume' | 'cv' = 're
     heading('Core Skills');
     const grouped = new Map<string, string[]>();
     for (const s of content.skills as Row[]) {
+      if (s.level === 'LEARNING') continue;
       const list = grouped.get(String(s.category)) ?? [];
       list.push(String(s.name));
       grouped.set(String(s.category), list);
@@ -210,6 +243,11 @@ export function toPdfBuffer(content: SeedContent, variant: 'resume' | 'cv' = 're
     for (const [category, names] of grouped) {
       doc.font('Helvetica-Bold').fontSize(9.5).text(`${category}: `, { continued: true });
       doc.font('Helvetica').text(names.join(', '), { lineGap: 1.5 });
+    }
+    const familiar = familiarWith(content.skills as Row[]);
+    if (familiar) {
+      doc.font('Helvetica-Bold').fontSize(9.5).text('Familiar with: ', { continued: true });
+      doc.font('Helvetica').text(familiar, { lineGap: 1.5 });
     }
 
     heading('Experience');
@@ -225,11 +263,12 @@ export function toPdfBuffer(content: SeedContent, variant: 'resume' | 'cv' = 're
       doc.moveDown(0.25);
       for (const h of arr(e.highlights)) bullet(h);
       doc.moveDown(0.2);
-      doc
-        .font('Helvetica-Oblique')
-        .fontSize(8.5)
-        .fillColor(muted)
-        .text(`Stack: ${arr(e.stack).join(', ')}`);
+      if (arr(e.stack).length)
+        doc
+          .font('Helvetica-Oblique')
+          .fontSize(8.5)
+          .fillColor(muted)
+          .text(`Stack: ${arr(e.stack).join(', ')}`);
       doc.moveDown(0.5);
     }
 
@@ -254,17 +293,13 @@ export function toPdfBuffer(content: SeedContent, variant: 'resume' | 'cv' = 're
         .font('Helvetica')
         .fontSize(9)
         .fillColor(muted)
-        .text(`${e.field}  |  ${monthYear(e.startDate)} – ${e.endDate ? monthYear(e.endDate) : 'Present'}`);
+        .text([e.field, yearRange(e.startDate, e.endDate), e.grade].filter(Boolean).join('  |  '));
       doc.moveDown(0.35);
     }
 
-    heading('Certifications');
+    heading('Awards and Certifications');
     for (const c of content.certifications as Row[]) {
-      doc
-        .font('Helvetica')
-        .fontSize(9.5)
-        .fillColor(ink)
-        .text(`${c.name} — ${c.issuer} (${monthYear(c.issuedAt)})`);
+      doc.font('Helvetica').fontSize(9.5).fillColor(ink).text(certificateLine(c));
     }
 
     if (variant === 'cv') {

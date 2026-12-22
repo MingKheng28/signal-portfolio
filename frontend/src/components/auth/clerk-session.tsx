@@ -12,11 +12,11 @@ export function ClerkRoot({ children }: { children: React.ReactNode }) {
     <ClerkProvider
       appearance={{
         variables: {
-          colorPrimary: '#22d3ee',
-          colorBackground: '#0e141c',
-          colorText: '#eef3f8',
-          colorInputBackground: '#121a24',
-          colorInputText: '#eef3f8',
+          colorPrimary: '#2e5d3e',
+          colorBackground: '#fffdf7',
+          colorText: '#1f2d23',
+          colorInputBackground: '#efe8d8',
+          colorInputText: '#1f2d23',
           borderRadius: '8px',
           fontFamily: 'var(--font-sans)',
         },

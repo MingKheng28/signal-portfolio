@@ -251,14 +251,14 @@ erDiagram
 
 ## Relationship rules
 
-| Relation | On delete | Reason |
-| --- | --- | --- |
-| `User → RefreshToken` | CASCADE | Sessions die with the account |
-| `User → AuditLog` | SET NULL | Keep the audit trail even if the actor is removed |
-| `User → Post` | SET NULL | Published writing survives author deletion |
-| `User → MatchReport` | SET NULL | Reports are historical records |
-| `Profile → SocialLink` | CASCADE | Links belong to the profile |
-| `JobTarget → MatchReport` | CASCADE | A report without its posting is meaningless |
+| Relation                  | On delete | Reason                                            |
+| ------------------------- | --------- | ------------------------------------------------- |
+| `User → RefreshToken`     | CASCADE   | Sessions die with the account                     |
+| `User → AuditLog`         | SET NULL  | Keep the audit trail even if the actor is removed |
+| `User → Post`             | SET NULL  | Published writing survives author deletion        |
+| `User → MatchReport`      | SET NULL  | Reports are historical records                    |
+| `Profile → SocialLink`    | CASCADE   | Links belong to the profile                       |
+| `JobTarget → MatchReport` | CASCADE   | A report without its posting is meaningless       |
 
 Standalone collections (`Experience`, `Skill`, `Project`, `Certification`, `RoadmapItem`,
 `CareerGoal`, `OpenSourceContribution`, `Testimonial`, `GithubSnapshot`, `GithubRepo`,

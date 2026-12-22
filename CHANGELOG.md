@@ -4,6 +4,44 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Production runs on Vercel at https://vnminhkhang.cv, deployed from `release/product` only.
+- Without an API the site no longer calls one: the contact form opens an email, and the newsletter form and dashboard sign-in are off.
+- Redesigned the site as a terrarium: the homepage descends from light to dark, in misted greens with one flower colour, set in Bricolage Grotesque and Be Vietnam Pro. Light is the default.
+- The site is a personal portfolio, no longer a product called SIGNAL: the menu, footer, titles and share cards say "Portfolio" with the owner's name. Its own project entry is `personal-portfolio`, last in the list.
+- New logo: the wordmark MINH KHANG, with the arms of the K drawn as two leaves. The browser icon is MK.
+- The portrait in About sits in a square-cut dark plate with the name below it.
+- The homepage has seven sections. Certifications moved into About, the resume links into Contact.
+- Every project card is a small terrarium, with the lead project shown large. Pictures of scanned plants replace the procedural art.
+- The opening screen is a clearing in the foliage with the name at full width. Its figures moved to About.
+- Skills are layered like soil, from what visitors see down to the data.
+- Charts use six hues checked for colour-blind separation, with hatching and printed values.
+- Every page has its own social card.
+- The site now carries the owner's real name, Vy Nguyễn Minh Khang, everywhere that is formal. The nickname Ming Kheng stays in About, in search metadata and in the GitHub handle.
+- Experience, education, skills and awards are the owner's real ones. Placeholder jobs, testimonials and planned certificates are gone; personal projects are listed as projects only.
+
+### Added
+
+- Layered plant photographs across the homepage, with a planted shelf between sections. They move in the breeze and sway when touched.
+- An opening where leaves cover the screen, then part. It plays once per session and can be skipped.
+- `/roadmap` with the roadmap, goals and open source sections that left the homepage.
+- Vietnamese for the Career Lab, form errors, GitHub analytics, blog list and footer.
+
+### Fixed
+
+- Dashboard: new records save, edits no longer fail on empty fields, deletes no longer report failure, and Undo really keeps the record.
+- Vietnamese letters no longer break the PDF exports or their download names.
+- Vietnamese roles, highlights and project taglines show when content comes from the API.
+- The homepage renders without JavaScript.
+- Section links land below the navigation and highlight the right item.
+
+### Removed
+
+- The "service constellation" scene, Three.js, React Three Fiber and the `NEXT_PUBLIC_ENABLE_3D` setting.
+
 ## [1.0.0] — 2026-12-12
 
 Initial production-ready release.

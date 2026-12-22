@@ -2,8 +2,9 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLocale } from '@/lib/i18n';
 
 export default function GlobalError({
   error,
@@ -12,30 +13,26 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useLocale();
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <div className="grid min-h-[80dvh] place-items-center px-4 pt-[68px]">
-      <div className="panel max-w-lg rounded-[14px] p-7 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-[var(--color-alert-500)] bg-[color-mix(in_srgb,var(--color-alert-500)_12%,transparent)] text-[var(--color-alert-400)]">
-          <AlertTriangle className="h-5 w-5" />
-        </span>
-        <h1 className="mt-4 font-display text-2xl font-bold tracking-tight">Something broke on this route</h1>
-        <p className="mt-2.5 text-[13.5px] leading-relaxed text-[var(--text-dim)]">
-          The rest of the site is unaffected. Retry this view, or head back to the homepage.
-        </p>
+    <div className="grid min-h-[80dvh] place-items-center px-4 pt-[100px] pb-16">
+      <div className="panel max-w-lg rounded-[var(--radius-leaf)] p-7 text-center">
+        <h1 className="font-display text-2xl">{t('error.title')}</h1>
+        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--text-dim)]">{t('error.body')}</p>
         {error.digest ? (
-          <p className="mt-3 font-mono text-[11px] text-[var(--text-faint)]">digest: {error.digest}</p>
+          <p className="mt-3 font-mono text-[12px] text-[var(--text-faint)]">{error.digest}</p>
         ) : null}
         <div className="mt-6 flex justify-center gap-2">
           <Button onClick={reset}>
             <RotateCcw className="h-4 w-4" />
-            Try again
+            {t('common.retry')}
           </Button>
           <Button asChild variant="outline">
-            <Link href="/">Home</Link>
+            <Link href="/">{t('nav.home')}</Link>
           </Button>
         </div>
       </div>

@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
+import { API_ENABLED, getContent } from '@/lib/data';
+import { slugify } from '@/lib/utils';
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 
@@ -10,17 +12,18 @@ const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:4000/api/v
  */
 export async function GET(request: Request) {
   const variant = new URL(request.url).searchParams.get('variant') === 'cv' ? 'cv' : 'resume';
+  const filename = `${slugify((await getContent()).profile.fullName)}-${variant}.pdf`;
 
   try {
-    const upstream = await fetch(`${API}/resume.pdf?variant=${variant}`, {
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (upstream.ok) {
+    const upstream = API_ENABLED
+      ? await fetch(`${API}/resume.pdf?variant=${variant}`, { signal: AbortSignal.timeout(20_000) })
+      : null;
+    if (upstream?.ok) {
       return new Response(upstream.body, {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Disposition':
-            upstream.headers.get('Content-Disposition') ?? `attachment; filename="${variant}.pdf"`,
+            upstream.headers.get('Content-Disposition') ?? `attachment; filename="${filename}"`,
           'Cache-Control': 'public, s-maxage=300',
         },
       });
@@ -34,7 +37,7 @@ export async function GET(request: Request) {
     return new Response(new Uint8Array(file), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${variant}.pdf"`,
+        'Content-Disposition': `attachment; filename="${filename}"`,
         'Cache-Control': 'public, s-maxage=3600',
       },
     });

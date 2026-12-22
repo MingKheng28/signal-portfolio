@@ -6,6 +6,7 @@ import { prisma, databaseHealthyCached } from '../lib/prisma.js';
 import { requireAuth } from '../middleware/auth.js';
 import { contentSource } from '../services/content.service.js';
 import { getAnalytics } from './github.routes.js';
+import { readingMinutes } from '../lib/reading.js';
 
 export const adminRouter = Router();
 adminRouter.use(requireAuth);
@@ -124,7 +125,6 @@ const RESOURCES = {
         category: z.string().default('Engineering'),
         tags: z.array(z.string()).default([]),
         status: z.enum(['DRAFT', 'REVIEW', 'PUBLISHED', 'ARCHIVED']).default('DRAFT'),
-        readingMinutes: z.number().int().default(5),
         coverImage: z.string().optional(),
         publishedAt: z.coerce.date().nullable().optional(),
         seoTitle: z.string().optional(),
@@ -249,6 +249,13 @@ function delegate(name: ResourceName) {
   return (prisma as unknown as Record<string, any>)[RESOURCES[name].delegate];
 }
 
+/** Fields computed from others, so they can never drift (reading time follows the body). */
+function withDerivedFields<T extends Record<string, unknown>>(name: string, payload: T): T {
+  if (name === 'posts' && typeof payload.content === 'string')
+    return { ...payload, readingMinutes: readingMinutes(payload.content) };
+  return payload;
+}
+
 async function requireDb() {
   if (!(await databaseHealthyCached())) {
     throw badRequest(
@@ -371,7 +378,7 @@ adminRouter.post(
     const name = routeParam(req, 'resource') as ResourceName;
     const entry = resource(name);
     await requireDb();
-    const payload = parse(entry.schema, req.body);
+    const payload = withDerivedFields(name, parse(entry.schema, req.body));
     const row = await delegate(name).create({ data: payload });
     await prisma.auditLog
       .create({
@@ -394,7 +401,7 @@ adminRouter.patch(
     const name = routeParam(req, 'resource') as ResourceName;
     const entry = resource(name);
     await requireDb();
-    const payload = parse(entry.schema.partial(), req.body);
+    const payload = withDerivedFields(name, parse(entry.schema.partial(), req.body));
     const row = await delegate(name)
       .update({ where: { id: routeParam(req, 'id') }, data: payload })
       .catch(() => null);

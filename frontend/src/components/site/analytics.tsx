@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { readConsent } from './consent';
-import { API_BASE_URL } from '@/lib/data';
+import { API_BASE_URL, API_ENABLED } from '@/lib/data';
 
 const GA = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const CLARITY = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
@@ -33,6 +33,7 @@ function ids() {
 function useFirstPartyTracking() {
   const pathname = usePathname();
   useEffect(() => {
+    if (!API_ENABLED) return;
     const { visitorId, sessionId } = ids();
     const started = Date.now();
     const send = (type: string, duration = 0) => {

@@ -4,6 +4,7 @@ import { authRouter } from './auth.routes.js';
 import { githubRouter } from './github.routes.js';
 import { careerRouter } from './career.routes.js';
 import { adminRouter } from './admin.routes.js';
+import { mediaAdminRouter, mediaFileRouter } from './media.routes.js';
 import { asyncHandler, ok } from '../lib/http.js';
 import { databaseHealthy } from '../lib/prisma.js';
 import { env } from '../config/env.js';
@@ -29,7 +30,7 @@ router.get(
 
 router.get('/', (_req, res) => {
   ok(res, {
-    name: 'SIGNAL API',
+    name: 'Portfolio API',
     version: '1.0.0',
     docs: '/api/v1/meta',
     endpoints: [
@@ -62,6 +63,9 @@ router.get('/', (_req, res) => {
       'GET|POST /career/job-targets',
       'PATCH|DELETE /career/job-targets/:id',
       'POST /career/roadmap/from-gaps',
+      'GET /files/*key',
+      'GET|POST /admin/media',
+      'DELETE /admin/media/:id',
       'GET /admin/overview',
       'GET|POST /admin/:resource',
       'PATCH|DELETE /admin/:resource/:id',
@@ -76,7 +80,10 @@ router.get('/', (_req, res) => {
 });
 
 router.use('/', publicRouter);
+router.use('/', mediaFileRouter);
 router.use('/auth', authRouter);
 router.use('/github', githubRouter);
 router.use('/career', careerRouter);
+// Mounted before the generic /admin/:resource CRUD so "media" is not taken as a resource.
+router.use('/admin/media', mediaAdminRouter);
 router.use('/admin', adminRouter);

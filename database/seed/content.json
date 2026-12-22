@@ -6,18 +6,20 @@
     "isSeed": true
   },
   "profile": {
-    "fullName": "Ming Kheng",
+    "fullName": "Vy Nguyễn Minh Khang",
+    "givenName": "Minh Khang",
+    "nickname": "Ming Kheng",
     "handle": "MingKheng28",
-    "headline": "Fullstack Software Engineer",
-    "headlineVi": "Kỹ sư phần mềm Fullstack",
+    "headline": "Backend and fullstack developer",
+    "headlineVi": "Lập trình viên Backend và Fullstack",
     "tagline": "I build backend systems that stay correct under load — real-time apps, secure auth, and data you can trust.",
     "taglineVi": "Tôi xây dựng hệ thống backend đúng đắn dưới tải cao — ứng dụng real-time, xác thực bảo mật và dữ liệu đáng tin cậy.",
-    "summary": "Backend-leaning fullstack engineer working across Node.js/TypeScript and Spring Boot/Java, with PostgreSQL as the system of record. I care about the unglamorous parts: transaction boundaries, idempotency, tenant isolation, and auth flows that fail closed. I ship interfaces too — React 19, Next.js 15, and the occasional WebGL scene when a product needs to be felt, not just read.",
-    "summaryVi": "Kỹ sư fullstack thiên về backend, làm việc với Node.js/TypeScript và Spring Boot/Java, lấy PostgreSQL làm nguồn dữ liệu chuẩn. Tôi chú trọng những phần ít hào nhoáng: ranh giới transaction, tính idempotent, cô lập tenant và luồng xác thực fail-closed. Tôi cũng làm giao diện — React 19, Next.js 15 và đôi khi là WebGL khi sản phẩm cần được cảm nhận chứ không chỉ đọc.",
-    "longBio": "I started with static landing pages and ended up obsessed with what happens behind them: who is allowed in, what happens when two requests race for the same row, and how a message reaches 400 connected clients in under 80ms.\n\nMost of my work lives in three places. Identity — an SSO layer so one login covers many apps. Real-time — a CRM/support backend where presence, typing and assignment updates stream over WebSocket. Commerce — a Spring Boot core with explicit transaction handling and concurrency control, because money and inventory do not tolerate optimistic assumptions.\n\nI work in small, verifiable increments: schema first, then contracts, then the happy path, then the failure paths, then the dashboard that proves it works. I write things down — architecture notes, runbooks, postmortems — because a system nobody can explain is a system nobody can safely change.",
-    "longBioVi": "Tôi bắt đầu từ những landing page tĩnh rồi bị cuốn vào những gì diễn ra phía sau: ai được phép truy cập, điều gì xảy ra khi hai request cùng tranh một dòng dữ liệu, và làm sao một tin nhắn đến 400 client đang kết nối trong dưới 80ms.\n\nPhần lớn công việc của tôi nằm ở ba mảng. Định danh — lớp SSO để một lần đăng nhập dùng được nhiều ứng dụng. Real-time — backend CRM/hỗ trợ khách hàng nơi presence, typing và phân công được stream qua WebSocket. Thương mại — lõi Spring Boot với xử lý transaction tường minh và kiểm soát concurrency, vì tiền và tồn kho không chấp nhận giả định lạc quan.\n\nTôi làm việc theo từng bước nhỏ kiểm chứng được: schema trước, rồi contract, rồi happy path, rồi các nhánh lỗi, rồi dashboard chứng minh nó chạy. Tôi viết lại mọi thứ — ghi chú kiến trúc, runbook, postmortem — vì một hệ thống không ai giải thích được là hệ thống không ai dám sửa.",
-    "role": "Fullstack Software Engineer",
-    "yearsOfExp": 3,
+    "summary": "I am a backend developer at VietProDev and a final-year Information Technology student at Dong Nai Technology University. I work mostly in Node.js, TypeScript and PostgreSQL, with Spring Boot on the Java side, and I care about the unglamorous parts: transaction boundaries, stable API contracts, and auth flows that fail closed.",
+    "summaryVi": "Tôi là lập trình viên backend tại VietProDev và là sinh viên năm cuối ngành Công nghệ thông tin, Trường Đại học Công nghệ Đồng Nai. Tôi làm việc chủ yếu với Node.js, TypeScript và PostgreSQL, thêm Spring Boot ở phía Java, và chú trọng những phần ít hào nhoáng: ranh giới transaction, API contract ổn định và luồng xác thực fail-closed.",
+    "longBio": "I joined VietProDev as a backend intern in December 2024 and stayed on as a developer. Ming Kheng is my nickname, which is where my GitHub name, MingKheng28, comes from.\n\nSince June 2023 I have also been a teaching assistant at VMG English Center, working beside foreign teachers and explaining things to children and teenagers in both English and Vietnamese. It keeps my spoken English in regular use, and explaining something plainly is half of good engineering too.",
+    "longBioVi": "Tôi vào VietProDev với vị trí thực tập sinh backend từ tháng 12/2024 và hiện đã là lập trình viên chính thức. Ming Kheng là nickname của tôi, cũng là gốc của tên GitHub MingKheng28.\n\nTừ tháng 6/2023 đến nay, tôi còn là trợ giảng tại Anh ngữ VMG, làm việc cùng giáo viên nước ngoài và giải thích bài cho các em thiếu nhi, thiếu niên bằng cả tiếng Anh lẫn tiếng Việt. Nhờ vậy tôi dùng tiếng Anh giao tiếp thường xuyên, và giải thích cho dễ hiểu cũng là một nửa của việc làm kỹ thuật tốt.",
+    "role": "Backend / Fullstack Developer",
+    "yearsOfExp": 2,
     "location": "Biên Hòa, Đồng Nai, Việt Nam",
     "timezone": "Asia/Ho_Chi_Minh",
     "email": "onosocobo124@gmail.com",
@@ -28,301 +30,591 @@
     "resumeUrl": "/cv/resume.pdf",
     "cvUrl": "/cv/cv.pdf",
     "githubHandle": "MingKheng28",
-    "siteUrl": "http://localhost:3000",
+    "siteUrl": "https://vnminhkhang.cv",
     "languages": [
-      { "name": "Vietnamese", "nameVi": "Tiếng Việt", "level": "Native", "levelVi": "Bản ngữ" },
-      { "name": "English", "nameVi": "Tiếng Anh", "level": "Professional working", "levelVi": "Làm việc chuyên nghiệp" }
+      {
+        "name": "Vietnamese",
+        "nameVi": "Tiếng Việt",
+        "level": "Native",
+        "levelVi": "Bản ngữ"
+      },
+      {
+        "name": "English",
+        "nameVi": "Tiếng Anh",
+        "level": "Strong spoken, B1 certificate",
+        "levelVi": "Giao tiếp tốt, chứng chỉ B1"
+      }
     ],
-    "interests": ["Distributed systems", "Real-time infrastructure", "Identity & access", "Developer experience", "3D on the web", "Technical writing"],
+    "interests": [
+      "Distributed systems",
+      "Real-time infrastructure",
+      "Identity & access",
+      "Developer experience",
+      "Technical writing"
+    ],
     "values": [
-      { "title": "Correctness before cleverness", "titleVi": "Đúng trước, clever sau", "body": "A boring transaction that never double-charges beats an elegant one that sometimes does.", "bodyVi": "Một transaction nhàm chán nhưng không bao giờ trừ tiền hai lần tốt hơn một cái đẹp mà thỉnh thoảng sai." },
-      { "title": "Observable by default", "titleVi": "Quan sát được ngay từ đầu", "body": "Structured logs, trace IDs and a health endpoint ship with the first commit, not after the incident.", "bodyVi": "Log có cấu trúc, trace ID và health endpoint đi cùng commit đầu tiên, không phải sau sự cố." },
-      { "title": "Write it down", "titleVi": "Viết lại mọi thứ", "body": "ADRs and runbooks are part of the deliverable. Future teammates are users too.", "bodyVi": "ADR và runbook là một phần của sản phẩm. Đồng đội tương lai cũng là người dùng." }
+      {
+        "title": "Correctness before cleverness",
+        "titleVi": "Đúng trước, clever sau",
+        "body": "A boring transaction that never double-charges beats an elegant one that sometimes does.",
+        "bodyVi": "Một transaction nhàm chán nhưng không bao giờ trừ tiền hai lần tốt hơn một cái đẹp mà thỉnh thoảng sai."
+      },
+      {
+        "title": "Observable by default",
+        "titleVi": "Quan sát được ngay từ đầu",
+        "body": "Structured logs, trace IDs and a health endpoint ship with the first commit, not after the incident.",
+        "bodyVi": "Log có cấu trúc, trace ID và health endpoint đi cùng commit đầu tiên, không phải sau sự cố."
+      },
+      {
+        "title": "Write it down",
+        "titleVi": "Viết lại mọi thứ",
+        "body": "ADRs and runbooks are part of the deliverable. Future teammates are users too.",
+        "bodyVi": "ADR và runbook là một phần của sản phẩm. Đồng đội tương lai cũng là người dùng."
+      }
     ],
     "funFacts": [
-      "Debugged a race condition at 2am and wrote the postmortem before going to sleep.",
-      "Can explain the difference between REPEATABLE READ and SERIALIZABLE with a shopping cart.",
-      "Built a self-checkout prototype before building the landing page for it."
+      "Ming Kheng is a nickname; Vy Nguyễn Minh Khang is the name on the certificates.",
+      "Has assisted foreign teachers in English classes since June 2023.",
+      "Spent a workshop in Surabaya working up from linear regression to pose classification for a smart wheelchair."
     ],
     "nowItems": [
-      { "label": "Building", "labelVi": "Đang xây", "value": "SIGNAL — this portfolio, resume engine and career-intelligence platform" },
-      { "label": "Learning", "labelVi": "Đang học", "value": "Event sourcing, outbox pattern, OpenTelemetry tracing" },
-      { "label": "Reading", "labelVi": "Đang đọc", "value": "Designing Data-Intensive Applications — Martin Kleppmann" },
-      { "label": "Open to", "labelVi": "Sẵn sàng", "value": "Backend / Fullstack roles, mid-level, remote-friendly" }
+      {
+        "label": "Working",
+        "labelVi": "Đang làm",
+        "value": "Backend developer at VietProDev",
+        "valueVi": "Lập trình viên backend tại VietProDev"
+      },
+      {
+        "label": "Studying",
+        "labelVi": "Đang học",
+        "value": "Final year of Information Technology, graduating in 2027",
+        "valueVi": "Năm cuối ngành Công nghệ thông tin, dự kiến tốt nghiệp năm 2027"
+      },
+      {
+        "label": "Building",
+        "labelVi": "Đang xây",
+        "value": "This portfolio, its resume exports and the career lab",
+        "valueVi": "Portfolio này, bộ xuất CV và phòng nghề nghiệp"
+      },
+      {
+        "label": "Open to",
+        "labelVi": "Sẵn sàng",
+        "value": "Backend / Fullstack roles, remote-friendly",
+        "valueVi": "Vị trí Backend / Fullstack, ưu tiên có thể làm từ xa"
+      }
     ],
-    "seoTitle": "Ming Kheng — Fullstack Software Engineer | Backend, Real-time, Auth",
-    "seoDescription": "Portfolio, ATS-friendly resume and engineering case studies of Ming Kheng (MingKheng28) — Node.js, TypeScript, Spring Boot, PostgreSQL, real-time systems and secure authentication."
+    "seoTitle": "Vy Nguyễn Minh Khang — Backend / Fullstack Developer",
+    "seoDescription": "Portfolio, resume and engineering case studies of Vy Nguyễn Minh Khang (Ming Kheng), backend developer in Biên Hòa, Vietnam: Node.js, TypeScript, Spring Boot, PostgreSQL, real-time systems and authentication."
   },
   "socials": [
-    { "platform": "github", "label": "GitHub", "url": "https://github.com/MingKheng28", "icon": "github", "order": 1 },
-    { "platform": "email", "label": "Email", "url": "mailto:onosocobo124@gmail.com", "icon": "mail", "order": 2 },
-    { "platform": "linkedin", "label": "LinkedIn", "url": "", "icon": "linkedin", "order": 3 },
-    { "platform": "x", "label": "X", "url": "", "icon": "twitter", "order": 4 },
-    { "platform": "calendar", "label": "Book a call", "url": "", "icon": "calendar", "order": 5 }
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/MingKheng28",
+      "icon": "github",
+      "order": 1
+    },
+    {
+      "platform": "email",
+      "label": "Email",
+      "url": "mailto:onosocobo124@gmail.com",
+      "icon": "mail",
+      "order": 2
+    },
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "",
+      "icon": "linkedin",
+      "order": 3
+    },
+    {
+      "platform": "x",
+      "label": "X",
+      "url": "",
+      "icon": "twitter",
+      "order": 4
+    },
+    {
+      "platform": "calendar",
+      "label": "Book a call",
+      "url": "",
+      "icon": "calendar",
+      "order": 5
+    }
   ],
   "stats": [
-    { "label": "Public repositories", "labelVi": "Repo công khai", "value": 12, "suffix": "", "hint": "github.com/MingKheng28" },
-    { "label": "Core stacks", "labelVi": "Stack chính", "value": 4, "suffix": "", "hint": "Node · TS · Spring Boot · PostgreSQL" },
-    { "label": "Systems shipped", "labelVi": "Hệ thống đã làm", "value": 8, "suffix": "+", "hint": "SSO, CRM, commerce, chat, dashboards" },
-    { "label": "Response time", "labelVi": "Thời gian phản hồi", "value": 24, "suffix": "h", "hint": "Usually much faster" }
+    {
+      "label": "Years in backend",
+      "labelVi": "Năm làm backend",
+      "value": 2,
+      "suffix": "",
+      "hint": "VietProDev, since December 2024"
+    },
+    {
+      "label": "GPA out of 4.0",
+      "labelVi": "GPA trên thang 4.0",
+      "value": 3.86,
+      "suffix": "",
+      "hint": "Dong Nai Technology University"
+    },
+    {
+      "label": "Public repositories",
+      "labelVi": "Repo công khai",
+      "value": 16,
+      "suffix": "",
+      "hint": "github.com/MingKheng28"
+    }
   ],
   "experience": [
     {
       "id": "exp-vietprodev",
-      "company": "VietProDev — Independent Engineering",
-      "companyUrl": "https://github.com/MingKheng28",
-      "role": "Backend / Fullstack Engineer",
-      "roleVi": "Kỹ sư Backend / Fullstack",
-      "employment": "FREELANCE",
+      "company": "VietProDev",
+      "companyUrl": "",
+      "role": "Backend Developer",
+      "roleVi": "Lập trình viên Backend",
+      "employment": "FULL_TIME",
       "location": "Biên Hòa, Việt Nam",
-      "remote": true,
-      "startDate": "2024-05-01",
+      "remote": false,
+      "startDate": "2024-12-01",
       "endDate": null,
       "current": true,
-      "summary": "Designing and shipping production-shaped backend systems end to end: identity, real-time messaging and commerce cores, each with its own schema, API contract and admin surface.",
-      "summaryVi": "Thiết kế và triển khai trọn vẹn các hệ thống backend: định danh, nhắn tin real-time và lõi thương mại, mỗi hệ thống có schema, API contract và trang quản trị riêng.",
+      "summary": "Backend development on real-world projects. Joined as an intern in December 2024 and became an official member of the team.",
+      "summaryVi": "Phát triển backend cho các dự án thực tế. Bắt đầu từ vị trí thực tập tháng 12/2024 và đã trở thành nhân viên chính thức.",
       "highlights": [
-        "Built a centralized SSO service so multiple applications share one secure login, cutting duplicated auth code across projects.",
-        "Delivered a real-time CRM / customer-support backend in Node.js + TypeScript with WebSocket channels for presence, assignment and conversation events.",
-        "Implemented a multi-tenant chat application with tenant-scoped data access and role-based channel permissions.",
-        "Modelled PostgreSQL schemas with explicit constraints, indexes and migration history rather than ad-hoc tables."
+        "Joined as a backend intern and moved up to an official position, working on real-world projects in Node.js, TypeScript, PostgreSQL and Swagger.",
+        "Hold primary responsibility for SIED Internal and Doanh Nhân Trẻ Đồng Nai while supporting other projects.",
+        "Work with mentors and developers to analyze requirements, stabilize API contracts and resolve integration issues.",
+        "Reproduce bugs, verify APIs and check edge cases and regressions as part of everyday delivery."
       ],
       "highlightsVi": [
-        "Xây dựng dịch vụ SSO tập trung để nhiều ứng dụng dùng chung một lần đăng nhập bảo mật, giảm mã xác thực trùng lặp.",
-        "Triển khai backend CRM / hỗ trợ khách hàng real-time bằng Node.js + TypeScript với kênh WebSocket cho presence, phân công và hội thoại.",
-        "Xây dựng ứng dụng chat multi-tenant với truy cập dữ liệu theo tenant và phân quyền kênh theo vai trò.",
-        "Thiết kế schema PostgreSQL với ràng buộc, index và lịch sử migration rõ ràng."
+        "Bắt đầu từ thực tập sinh backend và lên vị trí chính thức, làm các dự án thực tế bằng Node.js, TypeScript, PostgreSQL và Swagger.",
+        "Phụ trách chính SIED Internal và Doanh Nhân Trẻ Đồng Nai, đồng thời hỗ trợ các dự án khác.",
+        "Cùng mentor và các lập trình viên phân tích yêu cầu, ổn định API contract và xử lý lỗi tích hợp.",
+        "Tái hiện lỗi, kiểm chứng API, rà soát trường hợp biên và lỗi hồi quy trong công việc hằng ngày."
       ],
-      "metrics": [
-        { "label": "Systems designed", "value": "6" },
-        { "label": "Auth flows", "value": "SSO + JWT + RBAC" },
-        { "label": "Realtime transport", "value": "WebSocket" }
-      ],
-      "stack": ["Node.js", "TypeScript", "Express", "PostgreSQL", "Prisma", "WebSocket", "JWT", "Docker"],
+      "metrics": [],
+      "stack": ["Node.js", "TypeScript", "PostgreSQL", "REST API", "Swagger"],
       "order": 1
     },
     {
-      "id": "exp-ecommerce",
-      "company": "E-commerce Core System",
-      "companyUrl": "https://github.com/MingKheng28/ecommerce-core-system",
-      "role": "Backend Engineer (Java / Spring Boot)",
-      "roleVi": "Kỹ sư Backend (Java / Spring Boot)",
-      "employment": "CONTRACT",
-      "location": "Remote",
-      "remote": true,
-      "startDate": "2025-09-01",
-      "endDate": "2026-05-15",
-      "current": false,
-      "summary": "Enterprise-style commerce backend where correctness is the feature: transactions, concurrency control and JWT-secured APIs over PostgreSQL.",
-      "summaryVi": "Backend thương mại kiểu enterprise nơi tính đúng đắn là tính năng: transaction, kiểm soát concurrency và API bảo mật bằng JWT trên PostgreSQL.",
+      "id": "exp-vmg",
+      "company": "VMG English Center",
+      "companyUrl": "",
+      "role": "English Teaching Assistant",
+      "roleVi": "Trợ giảng tiếng Anh",
+      "employment": "PART_TIME",
+      "location": "Biên Hòa, Việt Nam",
+      "remote": false,
+      "startDate": "2023-06-01",
+      "endDate": null,
+      "current": true,
+      "summary": "Assisting foreign teachers in English classes for children and teenagers.",
+      "summaryVi": "Trợ giảng cho giáo viên nước ngoài trong các lớp tiếng Anh thiếu nhi và thiếu niên.",
       "highlights": [
-        "Built the core with Spring Boot 3 and PostgreSQL, layering controller → service → repository with explicit transaction boundaries.",
-        "Applied concurrency control to inventory and order flows so simultaneous checkouts cannot oversell stock.",
-        "Secured every endpoint with JWT authentication and role-based authorization, failing closed on missing claims.",
-        "Documented the domain model and failure paths so the next engineer can change it safely."
+        "Assist foreign teachers in English classes for children and teenagers, using spoken English on the job.",
+        "Give individual support to students who struggle, explaining clearly in both English and Vietnamese.",
+        "Coordinate with teachers and staff, building teamwork, responsibility and time management."
       ],
       "highlightsVi": [
-        "Xây lõi bằng Spring Boot 3 và PostgreSQL, phân lớp controller → service → repository với ranh giới transaction tường minh.",
-        "Áp dụng kiểm soát concurrency cho luồng tồn kho và đặt hàng để checkout đồng thời không bán vượt tồn.",
-        "Bảo mật mọi endpoint bằng JWT và phân quyền theo vai trò, fail-closed khi thiếu claim.",
-        "Viết tài liệu domain model và các nhánh lỗi để người sau có thể sửa an toàn."
+        "Trợ giảng cho giáo viên nước ngoài trong các lớp thiếu nhi và thiếu niên, giao tiếp trực tiếp bằng tiếng Anh.",
+        "Kèm riêng học viên còn yếu, giải thích rõ ràng bằng cả tiếng Anh và tiếng Việt.",
+        "Phối hợp với giáo viên và nhân viên trung tâm, rèn tinh thần đồng đội, trách nhiệm và quản lý thời gian."
       ],
-      "metrics": [
-        { "label": "Framework", "value": "Spring Boot 3" },
-        { "label": "Isolation", "value": "Transactional" },
-        { "label": "Auth", "value": "JWT + RBAC" }
-      ],
-      "stack": ["Java", "Spring Boot 3", "PostgreSQL", "JWT", "Spring Security", "Maven"],
+      "metrics": [],
+      "stack": [],
       "order": 2
-    },
-    {
-      "id": "exp-hackathon",
-      "company": "Enterprise Dashboard Management — Hackathon",
-      "companyUrl": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON",
-      "role": "Fullstack Developer (C#)",
-      "roleVi": "Lập trình viên Fullstack (C#)",
-      "employment": "CONTRACT",
-      "location": "Việt Nam",
-      "remote": false,
-      "startDate": "2026-03-01",
-      "endDate": "2026-08-06",
-      "current": false,
-      "summary": "Time-boxed team build of an enterprise management dashboard: data modelling, CRUD workflows and reporting views under hackathon pressure.",
-      "summaryVi": "Cùng đội xây dashboard quản trị doanh nghiệp trong thời gian giới hạn: mô hình dữ liệu, luồng CRUD và màn hình báo cáo.",
-      "highlights": [
-        "Shipped a working management dashboard in C# within the hackathon window, from schema to UI.",
-        "Owned the data layer and the reporting queries that power the dashboard widgets.",
-        "Coordinated scope cuts with the team so the demo path always worked end to end."
-      ],
-      "highlightsVi": [
-        "Hoàn thành dashboard quản trị chạy được bằng C# trong thời gian hackathon, từ schema đến UI.",
-        "Phụ trách lớp dữ liệu và các truy vấn báo cáo cho widget dashboard.",
-        "Cùng đội chốt phạm vi để luồng demo luôn chạy trọn vẹn."
-      ],
-      "metrics": [
-        { "label": "Format", "value": "Hackathon" },
-        { "label": "Language", "value": "C#" },
-        { "label": "Deliverable", "value": "Admin dashboard" }
-      ],
-      "stack": ["C#", ".NET", "SQL", "Dashboard UI"],
-      "order": 3
-    },
-    {
-      "id": "exp-its",
-      "company": "ITS Surabaya — International Workshop",
-      "companyUrl": "https://github.com/MingKheng28/ITS_Workshop",
-      "role": "Workshop Participant / Contributor",
-      "roleVi": "Thành viên workshop",
-      "employment": "EDUCATION",
-      "location": "Surabaya, Indonesia",
-      "remote": false,
-      "startDate": "2025-11-01",
-      "endDate": "2025-12-15",
-      "current": false,
-      "summary": "Short-term international technical workshop at Institut Teknologi Sepuluh Nopember — cross-border collaboration and hands-on engineering sessions.",
-      "summaryVi": "Workshop kỹ thuật quốc tế ngắn hạn tại Institut Teknologi Sepuluh Nopember — hợp tác xuyên biên giới và các phiên thực hành.",
-      "highlights": [
-        "Collaborated with an international cohort on hands-on engineering exercises.",
-        "Published workshop materials and notes as an open repository for reuse."
-      ],
-      "highlightsVi": [
-        "Hợp tác cùng nhóm quốc tế trong các bài thực hành kỹ thuật.",
-        "Công khai tài liệu và ghi chú workshop thành repo mở để tái sử dụng."
-      ],
-      "metrics": [
-        { "label": "Location", "value": "Surabaya, ID" },
-        { "label": "Type", "value": "International" }
-      ],
-      "stack": ["Collaboration", "Workshop", "Documentation"],
-      "order": 4
-    },
-    {
-      "id": "exp-freelance-web",
-      "company": "Freelance Web Delivery",
-      "companyUrl": "https://github.com/MingKheng28/saladify-landing",
-      "role": "Frontend Developer",
-      "roleVi": "Lập trình viên Frontend",
-      "employment": "FREELANCE",
-      "location": "Remote",
-      "remote": true,
-      "startDate": "2025-06-01",
-      "endDate": "2026-12-01",
-      "current": false,
-      "summary": "Fast, dependency-free marketing sites for small businesses — hand-written HTML/CSS/JS with no build step, tuned for load speed and mobile.",
-      "summaryVi": "Website marketing nhanh, không phụ thuộc cho doanh nghiệp nhỏ — HTML/CSS/JS viết tay, không build step, tối ưu tốc độ và mobile.",
-      "highlights": [
-        "Delivered the Saladify landing page as static HTML/CSS/JS with zero build tooling and instant deploys.",
-        "Built a Vietnamese driving-license practice site with a question bank and progress tracking.",
-        "Kept every page usable on low-end mobile devices and slow connections."
-      ],
-      "highlightsVi": [
-        "Bàn giao landing page Saladify bằng HTML/CSS/JS tĩnh, không công cụ build, deploy tức thì.",
-        "Xây site ôn thi bằng lái xe tiếng Việt với ngân hàng câu hỏi và theo dõi tiến độ.",
-        "Giữ mọi trang dùng được trên thiết bị mobile yếu và mạng chậm."
-      ],
-      "metrics": [
-        { "label": "Build step", "value": "None" },
-        { "label": "Sites", "value": "2+" }
-      ],
-      "stack": ["HTML", "CSS", "JavaScript", "Responsive", "Performance"],
-      "order": 5
     }
   ],
   "education": [
     {
-      "id": "edu-its",
-      "institution": "Institut Teknologi Sepuluh Nopember (ITS)",
-      "degree": "International Short-term Workshop",
+      "id": "edu-dntu",
+      "institution": "Dong Nai Technology University",
+      "institutionVi": "Trường Đại học Công nghệ Đồng Nai",
+      "degree": "Undergraduate degree, final year",
+      "degreeVi": "Đại học, sinh viên năm cuối",
       "field": "Information Technology",
-      "location": "Surabaya, Indonesia",
-      "startDate": "2025-11-01",
-      "endDate": "2025-12-15",
-      "grade": "",
-      "highlights": ["Hands-on engineering sessions with an international cohort", "Published open workshop materials"]
+      "fieldVi": "Công nghệ thông tin",
+      "location": "Biên Hòa, Việt Nam",
+      "startDate": "2022-01-01",
+      "endDate": "2027-12-31",
+      "grade": "GPA 3.86 / 4.0",
+      "gradeVi": "GPA 3,86 / 4,0",
+      "highlights": []
     },
     {
-      "id": "edu-self",
-      "institution": "Self-directed Engineering Track",
-      "degree": "Continuous Professional Development",
-      "field": "Backend & Distributed Systems",
-      "location": "Remote",
-      "startDate": "2024-04-01",
-      "endDate": null,
-      "grade": "",
+      "id": "edu-its",
+      "institution": "Institut Teknologi Sepuluh Nopember (ITS)",
+      "degree": "International workshop",
+      "degreeVi": "Workshop quốc tế",
+      "field": "Machine Learning for Assistive Technology",
+      "fieldVi": "Học máy cho công nghệ hỗ trợ người khuyết tật",
+      "location": "Surabaya, Indonesia",
+      "startDate": "2025-11-24",
+      "endDate": "2025-11-29",
+      "grade": "24–29 November, 50 hours of lessons",
+      "gradeVi": "24–29/11, 50 giờ học",
       "highlights": [
-        "System design, PostgreSQL internals, transaction isolation",
-        "Node.js event loop, WebSocket scaling, auth hardening",
-        "Spring Boot 3, Spring Security, JPA concurrency"
+        "Python basics, linear regression and multilayer perceptrons",
+        "Basic image processing and convolutional neural networks (CNN)",
+        "Pose classification, fall detection and a smart wheelchair exercise"
       ]
     }
   ],
   "skills": [
-    { "name": "TypeScript", "slug": "typescript", "category": "LANGUAGE", "level": "ADVANCED", "proficiency": 88, "years": 3, "color": "#3B82F6", "blurb": "Strict mode, generics, discriminated unions, zod-validated boundaries.", "featured": true, "order": 1, "evidence": ["realtime-crm", "sso-vietprodev"] },
-    { "name": "Node.js", "slug": "nodejs", "category": "BACKEND", "level": "ADVANCED", "proficiency": 87, "years": 3, "color": "#22C55E", "blurb": "Express 5, streams, worker threads, graceful shutdown, structured logging.", "featured": true, "order": 2, "evidence": ["realtime-crm", "sso-vietprodev"] },
-    { "name": "Java", "slug": "java", "category": "LANGUAGE", "level": "WORKING", "proficiency": 74, "years": 2, "color": "#F59E0B", "blurb": "Spring Boot 3 services, JPA, transactional boundaries.", "featured": true, "order": 3, "evidence": ["ecommerce-core-system"] },
-    { "name": "Spring Boot", "slug": "spring-boot", "category": "BACKEND", "level": "WORKING", "proficiency": 76, "years": 2, "color": "#84CC16", "blurb": "Spring Security, JWT filters, @Transactional, concurrency control.", "featured": true, "order": 4, "evidence": ["ecommerce-core-system"] },
-    { "name": "PostgreSQL", "slug": "postgresql", "category": "DATABASE", "level": "ADVANCED", "proficiency": 85, "years": 3, "color": "#06B6D4", "blurb": "Schema design, indexes, isolation levels, migrations, query plans.", "featured": true, "order": 5, "evidence": ["ecommerce-core-system", "realtime-crm"] },
-    { "name": "Prisma", "slug": "prisma", "category": "DATABASE", "level": "ADVANCED", "proficiency": 82, "years": 2, "color": "#8B5CF6", "blurb": "Typed client, migrations, relation modelling, seed pipelines.", "featured": true, "order": 6, "evidence": ["signal-portfolio"] },
-    { "name": "React 19", "slug": "react", "category": "FRONTEND", "level": "ADVANCED", "proficiency": 84, "years": 3, "color": "#38BDF8", "blurb": "Server Components, Suspense, transitions, accessible composition.", "featured": true, "order": 7, "evidence": ["signal-portfolio"] },
-    { "name": "Next.js 15", "slug": "nextjs", "category": "FRONTEND", "level": "ADVANCED", "proficiency": 83, "years": 2, "color": "#E2E8F0", "blurb": "App Router, RSC data flow, metadata API, ISR, edge-safe routes.", "featured": true, "order": 8, "evidence": ["signal-portfolio"] },
-    { "name": "C#", "slug": "csharp", "category": "LANGUAGE", "level": "WORKING", "proficiency": 68, "years": 1, "color": "#A855F7", "blurb": ".NET dashboard build under hackathon constraints.", "featured": false, "order": 9, "evidence": ["enterprise-dashboard-management_HACKATHON"] },
-    { "name": "WebSocket / Real-time", "slug": "realtime", "category": "BACKEND", "level": "ADVANCED", "proficiency": 81, "years": 2, "color": "#EC4899", "blurb": "Presence, fan-out, backpressure, reconnect and replay semantics.", "featured": true, "order": 10, "evidence": ["realtime-crm", "multi-tenant-pro-chat-app"] },
-    { "name": "Auth & Identity", "slug": "auth", "category": "SECURITY", "level": "ADVANCED", "proficiency": 84, "years": 2, "color": "#EF4444", "blurb": "SSO, JWT rotation, RBAC, tenant isolation, fail-closed defaults.", "featured": true, "order": 11, "evidence": ["sso-vietprodev"] },
-    { "name": "Tailwind CSS", "slug": "tailwind", "category": "FRONTEND", "level": "ADVANCED", "proficiency": 86, "years": 3, "color": "#22D3EE", "blurb": "Design tokens, dark mode, responsive systems, v4 CSS-first config.", "featured": false, "order": 12, "evidence": ["signal-portfolio"] },
-    { "name": "Three.js / R3F", "slug": "threejs", "category": "FRONTEND", "level": "WORKING", "proficiency": 70, "years": 1, "color": "#F472B6", "blurb": "Instancing, damped orbit controls, capped DPR, bloom and fog.", "featured": false, "order": 13, "evidence": ["signal-portfolio"] },
-    { "name": "Docker", "slug": "docker", "category": "DEVOPS", "level": "WORKING", "proficiency": 75, "years": 2, "color": "#0EA5E9", "blurb": "Multi-stage builds, compose stacks, healthchecks, non-root images.", "featured": false, "order": 14, "evidence": ["signal-portfolio"] },
-    { "name": "CI/CD", "slug": "cicd", "category": "DEVOPS", "level": "WORKING", "proficiency": 73, "years": 2, "color": "#F97316", "blurb": "GitHub Actions matrices, caching, artefacts, gated deploys.", "featured": false, "order": 15, "evidence": ["signal-portfolio"] },
-    { "name": "Testing", "slug": "testing", "category": "TESTING", "level": "WORKING", "proficiency": 72, "years": 2, "color": "#10B981", "blurb": "Vitest unit suites, supertest API contracts, seeded fixtures.", "featured": false, "order": 16, "evidence": ["signal-portfolio"] },
-    { "name": "System Design", "slug": "system-design", "category": "ARCHITECTURE", "level": "WORKING", "proficiency": 78, "years": 2, "color": "#6366F1", "blurb": "Outbox, idempotency keys, CQRS-lite, tenant sharding strategies.", "featured": true, "order": 17, "evidence": ["ecommerce-core-system", "realtime-crm"] },
-    { "name": "Git & Code Review", "slug": "git", "category": "TOOLING", "level": "ADVANCED", "proficiency": 85, "years": 3, "color": "#FB923C", "blurb": "Trunk-based flow, conventional commits, reviewable small PRs.", "featured": false, "order": 18, "evidence": [] },
-    { "name": "Technical Writing", "slug": "writing", "category": "SOFT", "level": "ADVANCED", "proficiency": 80, "years": 2, "color": "#FBBF24", "blurb": "ADRs, runbooks, postmortems and docs that survive handover.", "featured": false, "order": 19, "evidence": ["ITS_Workshop"] },
-    { "name": "REST API Design", "slug": "rest-api", "category": "BACKEND", "level": "ADVANCED", "proficiency": 84, "years": 3, "color": "#14B8A6", "blurb": "Resource modelling, versioning, zod/OpenAPI contracts, idempotency keys.", "featured": false, "order": 22, "evidence": ["ecommerce-core-system", "realtime-crm"] },
-    { "name": "Kubernetes", "slug": "kubernetes", "category": "DEVOPS", "level": "LEARNING", "proficiency": 42, "years": 0.5, "color": "#326CE5", "blurb": "Currently learning — deployments, probes, config maps.", "featured": false, "order": 20, "evidence": [] },
-    { "name": "OpenTelemetry", "slug": "otel", "category": "DEVOPS", "level": "LEARNING", "proficiency": 38, "years": 0.5, "color": "#F5A800", "blurb": "Currently learning — traces across HTTP and WebSocket boundaries.", "featured": false, "order": 21, "evidence": [] }
+    {
+      "name": "TypeScript",
+      "slug": "typescript",
+      "category": "LANGUAGE",
+      "level": "ADVANCED",
+      "proficiency": 88,
+      "years": 2,
+      "color": "#3B82F6",
+      "blurb": "Strict mode, generics, discriminated unions, zod-validated boundaries.",
+      "featured": true,
+      "order": 1,
+      "evidence": ["realtime-crm", "sso-vietprodev"]
+    },
+    {
+      "name": "Node.js",
+      "slug": "nodejs",
+      "category": "BACKEND",
+      "level": "ADVANCED",
+      "proficiency": 87,
+      "years": 2,
+      "color": "#22C55E",
+      "blurb": "Streams, worker threads, graceful shutdown, structured logging.",
+      "featured": true,
+      "order": 2,
+      "evidence": ["realtime-crm", "sso-vietprodev"]
+    },
+    {
+      "name": "Java",
+      "slug": "java",
+      "category": "LANGUAGE",
+      "level": "WORKING",
+      "proficiency": 74,
+      "years": 2,
+      "color": "#F59E0B",
+      "blurb": "Spring Boot 3 services, JPA, transactional boundaries.",
+      "featured": true,
+      "order": 3,
+      "evidence": ["ecommerce-core-system"]
+    },
+    {
+      "name": "Spring Boot",
+      "slug": "spring-boot",
+      "category": "BACKEND",
+      "level": "WORKING",
+      "proficiency": 76,
+      "years": 2,
+      "color": "#84CC16",
+      "blurb": "Spring Security, JWT filters, @Transactional, concurrency control.",
+      "featured": true,
+      "order": 4,
+      "evidence": ["ecommerce-core-system"]
+    },
+    {
+      "name": "PostgreSQL",
+      "slug": "postgresql",
+      "category": "DATABASE",
+      "level": "ADVANCED",
+      "proficiency": 85,
+      "years": 2,
+      "color": "#06B6D4",
+      "blurb": "Schema design, indexes, isolation levels, migrations, query plans.",
+      "featured": true,
+      "order": 5,
+      "evidence": ["ecommerce-core-system", "realtime-crm"]
+    },
+    {
+      "name": "Prisma",
+      "slug": "prisma",
+      "category": "DATABASE",
+      "level": "ADVANCED",
+      "proficiency": 82,
+      "years": 2,
+      "color": "#8B5CF6",
+      "blurb": "Typed client, migrations, relation modelling, seed pipelines.",
+      "featured": true,
+      "order": 6,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "React 19",
+      "slug": "react",
+      "category": "FRONTEND",
+      "level": "ADVANCED",
+      "proficiency": 84,
+      "years": 2,
+      "color": "#38BDF8",
+      "blurb": "Server Components, Suspense, transitions, accessible composition.",
+      "featured": true,
+      "order": 7,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "Next.js 15",
+      "slug": "nextjs",
+      "category": "FRONTEND",
+      "level": "ADVANCED",
+      "proficiency": 83,
+      "years": 2,
+      "color": "#E2E8F0",
+      "blurb": "App Router, RSC data flow, metadata API, ISR, edge-safe routes.",
+      "featured": true,
+      "order": 8,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "C#",
+      "slug": "csharp",
+      "category": "LANGUAGE",
+      "level": "LEARNING",
+      "proficiency": 45,
+      "years": 1,
+      "color": "#A855F7",
+      "blurb": "Learned at university and used at a hackathon; due a refresh.",
+      "featured": false,
+      "order": 9,
+      "evidence": ["enterprise-dashboard-management_HACKATHON"]
+    },
+    {
+      "name": "WebSocket / Real-time",
+      "slug": "realtime",
+      "category": "BACKEND",
+      "level": "ADVANCED",
+      "proficiency": 81,
+      "years": 2,
+      "color": "#EC4899",
+      "blurb": "Presence, fan-out, backpressure, reconnect and replay semantics.",
+      "featured": true,
+      "order": 10,
+      "evidence": ["realtime-crm", "multi-tenant-pro-chat-app"]
+    },
+    {
+      "name": "Auth & Identity",
+      "slug": "auth",
+      "category": "SECURITY",
+      "level": "ADVANCED",
+      "proficiency": 84,
+      "years": 2,
+      "color": "#EF4444",
+      "blurb": "SSO, JWT rotation, RBAC, tenant isolation, fail-closed defaults.",
+      "featured": true,
+      "order": 11,
+      "evidence": ["sso-vietprodev"]
+    },
+    {
+      "name": "Tailwind CSS",
+      "slug": "tailwind",
+      "category": "FRONTEND",
+      "level": "ADVANCED",
+      "proficiency": 86,
+      "years": 2,
+      "color": "#22D3EE",
+      "blurb": "Design tokens, dark mode, responsive systems, v4 CSS-first config.",
+      "featured": false,
+      "order": 12,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "Docker",
+      "slug": "docker",
+      "category": "DEVOPS",
+      "level": "WORKING",
+      "proficiency": 75,
+      "years": 2,
+      "color": "#0EA5E9",
+      "blurb": "Multi-stage builds, compose stacks, healthchecks, non-root images.",
+      "featured": false,
+      "order": 14,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "CI/CD",
+      "slug": "cicd",
+      "category": "DEVOPS",
+      "level": "WORKING",
+      "proficiency": 73,
+      "years": 2,
+      "color": "#F97316",
+      "blurb": "GitHub Actions matrices, caching, artefacts, gated deploys.",
+      "featured": false,
+      "order": 15,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "Testing",
+      "slug": "testing",
+      "category": "TESTING",
+      "level": "WORKING",
+      "proficiency": 72,
+      "years": 2,
+      "color": "#10B981",
+      "blurb": "Vitest unit suites, supertest API contracts, seeded fixtures.",
+      "featured": false,
+      "order": 16,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "System Design",
+      "slug": "system-design",
+      "category": "ARCHITECTURE",
+      "level": "WORKING",
+      "proficiency": 78,
+      "years": 2,
+      "color": "#6366F1",
+      "blurb": "Outbox, idempotency keys, CQRS-lite, tenant sharding strategies.",
+      "featured": true,
+      "order": 17,
+      "evidence": ["ecommerce-core-system", "realtime-crm"]
+    },
+    {
+      "name": "Git & Code Review",
+      "slug": "git",
+      "category": "TOOLING",
+      "level": "ADVANCED",
+      "proficiency": 85,
+      "years": 2,
+      "color": "#FB923C",
+      "blurb": "Trunk-based flow, conventional commits, reviewable small PRs.",
+      "featured": false,
+      "order": 18,
+      "evidence": []
+    },
+    {
+      "name": "Technical Writing",
+      "slug": "writing",
+      "category": "SOFT",
+      "level": "ADVANCED",
+      "proficiency": 80,
+      "years": 2,
+      "color": "#FBBF24",
+      "blurb": "ADRs, runbooks, postmortems and docs that survive handover.",
+      "featured": false,
+      "order": 19,
+      "evidence": ["ITS_Workshop"]
+    },
+    {
+      "name": "REST API Design",
+      "slug": "rest-api",
+      "category": "BACKEND",
+      "level": "ADVANCED",
+      "proficiency": 84,
+      "years": 2,
+      "color": "#14B8A6",
+      "blurb": "Resource modelling, versioning, zod/OpenAPI contracts, idempotency keys.",
+      "featured": false,
+      "order": 22,
+      "evidence": ["ecommerce-core-system", "realtime-crm"]
+    },
+    {
+      "name": "Kubernetes",
+      "slug": "kubernetes",
+      "category": "DEVOPS",
+      "level": "LEARNING",
+      "proficiency": 42,
+      "years": 0.5,
+      "color": "#326CE5",
+      "blurb": "Currently learning — deployments, probes, config maps.",
+      "featured": false,
+      "order": 20,
+      "evidence": []
+    },
+    {
+      "name": "OpenTelemetry",
+      "slug": "otel",
+      "category": "DEVOPS",
+      "level": "LEARNING",
+      "proficiency": 38,
+      "years": 0.5,
+      "color": "#F5A800",
+      "blurb": "Currently learning — traces across HTTP and WebSocket boundaries.",
+      "featured": false,
+      "order": 21,
+      "evidence": []
+    },
+    {
+      "name": "Express.js",
+      "slug": "express",
+      "category": "BACKEND",
+      "level": "ADVANCED",
+      "proficiency": 82,
+      "years": 1,
+      "color": "#84CC16",
+      "blurb": "REST services, middleware and request validation.",
+      "featured": false,
+      "order": 22,
+      "evidence": ["personal-portfolio"]
+    },
+    {
+      "name": "Swagger / OpenAPI",
+      "slug": "openapi",
+      "category": "TOOLING",
+      "level": "WORKING",
+      "proficiency": 78,
+      "years": 1,
+      "color": "#85EA2D",
+      "blurb": "API contracts documented and checked through Swagger UI.",
+      "featured": false,
+      "order": 23,
+      "evidence": []
+    },
+    {
+      "name": "Postman",
+      "slug": "postman",
+      "category": "TOOLING",
+      "level": "WORKING",
+      "proficiency": 78,
+      "years": 1,
+      "color": "#FF6C37",
+      "blurb": "API verification, edge cases and regression checks.",
+      "featured": false,
+      "order": 24,
+      "evidence": []
+    },
+    {
+      "name": "Agile / SDLC",
+      "slug": "agile",
+      "category": "ARCHITECTURE",
+      "level": "WORKING",
+      "proficiency": 70,
+      "years": 1,
+      "color": "#38BDF8",
+      "blurb": "Requirements, delivery in iterations and handover.",
+      "featured": false,
+      "order": 25,
+      "evidence": []
+    },
+    {
+      "name": "C++",
+      "slug": "cpp",
+      "category": "LANGUAGE",
+      "level": "LEARNING",
+      "proficiency": 40,
+      "years": 1,
+      "color": "#659AD2",
+      "blurb": "Learned at university; due a refresh.",
+      "featured": false,
+      "order": 26,
+      "evidence": []
+    },
+    {
+      "name": "Python",
+      "slug": "python",
+      "category": "LANGUAGE",
+      "level": "LEARNING",
+      "proficiency": 40,
+      "years": 1,
+      "color": "#FFD43B",
+      "blurb": "Basics and small CNN exercises from the ITS workshop.",
+      "featured": false,
+      "order": 27,
+      "evidence": ["ITS_Workshop"]
+    }
   ],
   "projects": [
-    {
-      "slug": "signal-portfolio",
-      "title": "SIGNAL — Portfolio & Career Intelligence",
-      "tagline": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
-      "taglineVi": "Portfolio đọc GitHub của bạn, chấm resume theo JD và chỉ ra cần học gì tiếp theo.",
-      "description": "This site. A Next.js 15 / React 19 front end with a React Three Fiber hero, an Express 5 + Prisma 6 API on PostgreSQL, an ATS-safe resume renderer with PDF and JSON Resume export, and a career-intelligence engine that turns public GitHub activity into a specialization profile, a JD match score and a personal development roadmap.",
-      "problem": "Portfolios are static brochures. They neither prove engineering depth nor help the owner decide which skill to build next, and recruiters still have to re-key everything into an ATS.",
-      "solution": "One content model feeds three surfaces: the public site, an ATS-clean resume (HTML/TXT/PDF/JSON), and an admin dashboard. A GitHub sync job snapshots repos and languages; a deterministic TF-IDF matcher scores any job description against the profile and emits gap-closing roadmap items.",
-      "impact": "Recruiters get a one-click ATS-safe resume; the owner gets a measurable growth loop instead of a brochure.",
-      "role": "Architect, designer and sole engineer",
-      "status": "SHIPPED",
-      "featured": true,
-      "repoUrl": "https://github.com/MingKheng28",
-      "liveUrl": "/",
-      "caseStudyUrl": "/work/signal-portfolio",
-      "coverImage": "",
-      "stack": ["Next.js 15", "React 19", "TypeScript", "Tailwind 4", "Framer Motion", "Three.js", "R3F", "Express 5", "Prisma 6", "PostgreSQL", "Docker"],
-      "tags": ["Fullstack", "3D", "Career Tech", "Design System"],
-      "metrics": [
-        { "label": "Sections", "value": "14" },
-        { "label": "API endpoints", "value": "40+" },
-        { "label": "Resume formats", "value": "HTML · TXT · PDF · JSON" }
-      ],
-      "highlights": [
-        "Server Components fetch content once; the client only hydrates what moves.",
-        "3D hero runs one rAF loop, caps device pixel ratio and degrades to a static poster without WebGL.",
-        "Resume export is ATS-safe: single column, real headings, no text inside images.",
-        "Every mutation in the dashboard is optimistic with undo."
-      ],
-      "architecture": [
-        { "layer": "Web", "detail": "Next.js App Router · RSC data layer · Tailwind design tokens" },
-        { "layer": "API", "detail": "Express 5 · zod contracts · JWT + Clerk verification" },
-        { "layer": "Data", "detail": "Prisma 6 · PostgreSQL 16 · seed + migrations" },
-        { "layer": "Intelligence", "detail": "GitHub sync · TF-IDF matcher · roadmap generator" }
-      ],
-      "startDate": "2026-11-01",
-      "endDate": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "TypeScript",
-      "order": 1
-    },
     {
       "slug": "sso-vietprodev",
       "title": "SSO VietProDev",
@@ -342,9 +634,18 @@
       "stack": ["Node.js", "TypeScript", "JWT", "PostgreSQL", "OAuth2 concepts", "RBAC"],
       "tags": ["Security", "Identity", "Backend"],
       "metrics": [
-        { "label": "Scope", "value": "Multi-app" },
-        { "label": "Model", "value": "Central identity" },
-        { "label": "Tokens", "value": "Signed + rotated" }
+        {
+          "label": "Scope",
+          "value": "Multi-app"
+        },
+        {
+          "label": "Model",
+          "value": "Central identity"
+        },
+        {
+          "label": "Tokens",
+          "value": "Signed + rotated"
+        }
       ],
       "highlights": [
         "Fail-closed verification: a missing or malformed claim never grants access.",
@@ -352,15 +653,24 @@
         "Client apps stay stateless — they verify signatures, they never hold passwords."
       ],
       "architecture": [
-        { "layer": "Identity", "detail": "Credential store, hashing, session lifecycle" },
-        { "layer": "Token", "detail": "Access + refresh, rotation, revocation" },
-        { "layer": "Clients", "detail": "Signature verification middleware, RBAC guards" }
+        {
+          "layer": "Identity",
+          "detail": "Credential store, hashing, session lifecycle"
+        },
+        {
+          "layer": "Token",
+          "detail": "Access + refresh, rotation, revocation"
+        },
+        {
+          "layer": "Clients",
+          "detail": "Signature verification middleware, RBAC guards"
+        }
       ],
       "startDate": "2025-10-01",
       "endDate": "2026-06-05",
       "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
+      "language": null,
       "order": 2
     },
     {
@@ -382,9 +692,18 @@
       "stack": ["Node.js", "TypeScript", "WebSocket", "PostgreSQL", "Prisma", "Redis-ready"],
       "tags": ["Real-time", "Backend", "CRM"],
       "metrics": [
-        { "label": "Transport", "value": "WebSocket" },
-        { "label": "Rooms", "value": "Per conversation" },
-        { "label": "Replay", "value": "Event log" }
+        {
+          "label": "Transport",
+          "value": "WebSocket"
+        },
+        {
+          "label": "Rooms",
+          "value": "Per conversation"
+        },
+        {
+          "label": "Replay",
+          "value": "Event log"
+        }
       ],
       "highlights": [
         "Room-scoped fan-out so an agent only receives conversations they are allowed to see.",
@@ -392,15 +711,24 @@
         "Reconnect replays from the last acknowledged event ID, no lost messages."
       ],
       "architecture": [
-        { "layer": "Gateway", "detail": "WebSocket auth, heartbeat, room subscription" },
-        { "layer": "Domain", "detail": "Conversation, assignment, message services" },
-        { "layer": "Persistence", "detail": "Event log + read models in PostgreSQL" }
+        {
+          "layer": "Gateway",
+          "detail": "WebSocket auth, heartbeat, room subscription"
+        },
+        {
+          "layer": "Domain",
+          "detail": "Conversation, assignment, message services"
+        },
+        {
+          "layer": "Persistence",
+          "detail": "Event log + read models in PostgreSQL"
+        }
       ],
       "startDate": "2026-01-01",
       "endDate": "2026-05-25",
       "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
+      "language": null,
       "order": 3
     },
     {
@@ -422,9 +750,18 @@
       "stack": ["Java", "Spring Boot 3", "PostgreSQL", "Spring Security", "JWT", "JPA"],
       "tags": ["Backend", "Commerce", "Concurrency"],
       "metrics": [
-        { "label": "Framework", "value": "Spring Boot 3" },
-        { "label": "Locking", "value": "Row-level" },
-        { "label": "Orders", "value": "Idempotent" }
+        {
+          "label": "Framework",
+          "value": "Spring Boot 3"
+        },
+        {
+          "label": "Locking",
+          "value": "Row-level"
+        },
+        {
+          "label": "Orders",
+          "value": "Idempotent"
+        }
       ],
       "highlights": [
         "Inventory decrement and order insert share one transaction — no partial state.",
@@ -432,15 +769,24 @@
         "Authorization is enforced per endpoint, not per page."
       ],
       "architecture": [
-        { "layer": "API", "detail": "REST controllers, DTO validation, JWT filter" },
-        { "layer": "Service", "detail": "@Transactional use cases, locking strategy" },
-        { "layer": "Data", "detail": "JPA repositories, PostgreSQL constraints" }
+        {
+          "layer": "API",
+          "detail": "REST controllers, DTO validation, JWT filter"
+        },
+        {
+          "layer": "Service",
+          "detail": "@Transactional use cases, locking strategy"
+        },
+        {
+          "layer": "Data",
+          "detail": "JPA repositories, PostgreSQL constraints"
+        }
       ],
       "startDate": "2025-09-01",
       "endDate": "2026-05-15",
       "stars": 0,
       "forks": 0,
-      "language": "Java",
+      "language": null,
       "order": 4
     },
     {
@@ -462,8 +808,14 @@
       "stack": ["Node.js", "TypeScript", "PostgreSQL", "WebSocket", "RBAC"],
       "tags": ["Multi-tenant", "Real-time", "Security"],
       "metrics": [
-        { "label": "Isolation", "value": "Tenant-scoped" },
-        { "label": "Permissions", "value": "Channel RBAC" }
+        {
+          "label": "Isolation",
+          "value": "Tenant-scoped"
+        },
+        {
+          "label": "Permissions",
+          "value": "Channel RBAC"
+        }
       ],
       "highlights": [
         "Tenant ID is derived from the verified token, never from client input.",
@@ -471,23 +823,32 @@
         "Channel fan-out checks membership before broadcasting."
       ],
       "architecture": [
-        { "layer": "Context", "detail": "Tenant + actor resolved from token" },
-        { "layer": "Access", "detail": "Scoped repositories, membership guards" },
-        { "layer": "Delivery", "detail": "Room fan-out with permission filter" }
+        {
+          "layer": "Context",
+          "detail": "Tenant + actor resolved from token"
+        },
+        {
+          "layer": "Access",
+          "detail": "Scoped repositories, membership guards"
+        },
+        {
+          "layer": "Delivery",
+          "detail": "Room fan-out with permission filter"
+        }
       ],
       "startDate": "2026-02-01",
       "endDate": "2026-05-18",
       "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
+      "language": null,
       "order": 5
     },
     {
       "slug": "enterprise-dashboard-management",
       "title": "Enterprise Dashboard Management",
-      "tagline": "A hackathon-built management dashboard in C# — schema to reporting in one sprint.",
-      "taglineVi": "Dashboard quản trị xây trong hackathon bằng C# — từ schema đến báo cáo.",
-      "description": "Team hackathon deliverable: an enterprise management dashboard covering data modelling, CRUD workflows and reporting views, built in C# under a hard deadline.",
+      "tagline": "A team-built management dashboard in C# that won the Promising Award at Web AI Hackathon 2026.",
+      "taglineVi": "Dashboard quản trị làm theo nhóm bằng C#, đạt giải Triển vọng tại Web AI Hackathon 2026.",
+      "description": "Team entry for Web AI Hackathon 2026, organized by FPT Polytechnic Đồng Nai with teams from several universities: an enterprise management dashboard covering data modelling, CRUD workflows and reporting views, built in C# under a hard deadline.",
       "problem": "Management data lived in spreadsheets; nobody could see current state without asking someone.",
       "solution": "A relational model plus a dashboard that reads from reporting queries, with CRUD workflows for the entities the business actually manages.",
       "impact": "A working demo path end to end within the hackathon window, with the data layer reusable afterwards.",
@@ -501,8 +862,14 @@
       "stack": ["C#", ".NET", "SQL", "Dashboard UI"],
       "tags": ["Hackathon", "Dashboard", "C#"],
       "metrics": [
-        { "label": "Format", "value": "Hackathon" },
-        { "label": "Language", "value": "C#" }
+        {
+          "label": "Award",
+          "value": "Promising"
+        },
+        {
+          "label": "Language",
+          "value": "C#"
+        }
       ],
       "highlights": [
         "Scope was cut deliberately so the demo path never broke.",
@@ -510,9 +877,18 @@
         "Shipped with the data model documented for handover."
       ],
       "architecture": [
-        { "layer": "Data", "detail": "Relational schema + reporting queries" },
-        { "layer": "App", "detail": "CRUD workflows, validation" },
-        { "layer": "UI", "detail": "Dashboard widgets over read models" }
+        {
+          "layer": "Data",
+          "detail": "Relational schema + reporting queries"
+        },
+        {
+          "layer": "App",
+          "detail": "CRUD workflows, validation"
+        },
+        {
+          "layer": "UI",
+          "detail": "Dashboard widgets over read models"
+        }
       ],
       "startDate": "2026-03-01",
       "endDate": "2026-08-06",
@@ -540,8 +916,14 @@
       "stack": ["HTML", "CSS", "JavaScript", "Responsive"],
       "tags": ["Frontend", "Performance", "Landing"],
       "metrics": [
-        { "label": "Dependencies", "value": "0" },
-        { "label": "Build step", "value": "None" }
+        {
+          "label": "Dependencies",
+          "value": "0"
+        },
+        {
+          "label": "Build step",
+          "value": "None"
+        }
       ],
       "highlights": [
         "Semantic landmarks and real heading order for screen readers.",
@@ -549,9 +931,18 @@
         "Deploys as plain files to any static host."
       ],
       "architecture": [
-        { "layer": "Markup", "detail": "Semantic HTML, accessible structure" },
-        { "layer": "Style", "detail": "Modern CSS, responsive layout" },
-        { "layer": "Behaviour", "detail": "Vanilla JS interactions" }
+        {
+          "layer": "Markup",
+          "detail": "Semantic HTML, accessible structure"
+        },
+        {
+          "layer": "Style",
+          "detail": "Modern CSS, responsive layout"
+        },
+        {
+          "layer": "Behaviour",
+          "detail": "Vanilla JS interactions"
+        }
       ],
       "startDate": "2026-06-01",
       "endDate": "2026-12-01",
@@ -579,8 +970,14 @@
       "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
       "tags": ["Education", "Frontend", "Vietnamese"],
       "metrics": [
-        { "label": "Locale", "value": "vi-VN" },
-        { "label": "Mode", "value": "Mock exam" }
+        {
+          "label": "Locale",
+          "value": "vi-VN"
+        },
+        {
+          "label": "Mode",
+          "value": "Mock exam"
+        }
       ],
       "highlights": [
         "Progress persists locally — no account required.",
@@ -588,9 +985,18 @@
         "Category-level review shows weak areas first."
       ],
       "architecture": [
-        { "layer": "Content", "detail": "Structured question bank" },
-        { "layer": "State", "detail": "Local progress persistence" },
-        { "layer": "UI", "detail": "Practice + mock exam modes" }
+        {
+          "layer": "Content",
+          "detail": "Structured question bank"
+        },
+        {
+          "layer": "State",
+          "detail": "Local progress persistence"
+        },
+        {
+          "layer": "UI",
+          "detail": "Practice + mock exam modes"
+        }
       ],
       "startDate": "2025-08-01",
       "endDate": "2026-08-06",
@@ -618,8 +1024,14 @@
       "stack": ["Networking", "VPN", "Linux", "Routing"],
       "tags": ["Infrastructure", "Networking", "Security"],
       "metrics": [
-        { "label": "Type", "value": "Lab" },
-        { "label": "Variants", "value": "2" }
+        {
+          "label": "Type",
+          "value": "Lab"
+        },
+        {
+          "label": "Variants",
+          "value": "2"
+        }
       ],
       "highlights": [
         "Connectivity and access policy documented separately.",
@@ -627,15 +1039,24 @@
         "Business variant adds role-scoped reachability."
       ],
       "architecture": [
-        { "layer": "Tunnel", "detail": "VPN configuration and keys" },
-        { "layer": "Routing", "detail": "Subnet reachability" },
-        { "layer": "Policy", "detail": "Business access rules" }
+        {
+          "layer": "Tunnel",
+          "detail": "VPN configuration and keys"
+        },
+        {
+          "layer": "Routing",
+          "detail": "Subnet reachability"
+        },
+        {
+          "layer": "Policy",
+          "detail": "Business access rules"
+        }
       ],
       "startDate": "2025-10-01",
       "endDate": "2026-03-21",
       "stars": 0,
       "forks": 0,
-      "language": "Shell",
+      "language": null,
       "order": 9
     },
     {
@@ -657,8 +1078,14 @@
       "stack": ["Prototype", "State machine", "Retail"],
       "tags": ["Prototype", "Commerce"],
       "metrics": [
-        { "label": "Stage", "value": "Concept" },
-        { "label": "Focus", "value": "Checkout state" }
+        {
+          "label": "Stage",
+          "value": "Concept"
+        },
+        {
+          "label": "Focus",
+          "value": "Checkout state"
+        }
       ],
       "highlights": [
         "Cart is the single source of truth.",
@@ -666,16 +1093,131 @@
         "Failure paths considered before the happy path."
       ],
       "architecture": [
-        { "layer": "Scan", "detail": "Item intake and validation" },
-        { "layer": "Cart", "detail": "Totals, discounts, state" },
-        { "layer": "Pay", "detail": "Handoff state machine" }
+        {
+          "layer": "Scan",
+          "detail": "Item intake and validation"
+        },
+        {
+          "layer": "Cart",
+          "detail": "Totals, discounts, state"
+        },
+        {
+          "layer": "Pay",
+          "detail": "Handoff state machine"
+        }
       ],
       "startDate": "2025-09-01",
       "endDate": "2025-11-17",
       "stars": 0,
       "forks": 0,
-      "language": "JavaScript",
+      "language": null,
       "order": 10
+    },
+    {
+      "slug": "wordpress-store",
+      "title": "WordPress Online Store",
+      "tagline": "An online store built on open-source WordPress as a university project, graded 9 out of 10.",
+      "taglineVi": "Website bán hàng xây trên mã nguồn mở WordPress, đồ án ở trường đạt 9/10 điểm.",
+      "description": "A university project: a working online store on open-source WordPress. It is separate from E-commerce Core System, which is a backend written from scratch in Spring Boot.",
+      "problem": "The assignment was to deliver a store that people can actually browse and buy from.",
+      "solution": "Built on open-source WordPress instead of writing a shop from scratch.",
+      "impact": "Graded 9 out of 10.",
+      "role": "Student developer",
+      "status": "SHIPPED",
+      "featured": false,
+      "repoUrl": "",
+      "liveUrl": "",
+      "caseStudyUrl": "/work/wordpress-store",
+      "coverImage": "",
+      "stack": ["WordPress"],
+      "tags": ["E-commerce", "University"],
+      "metrics": [
+        {
+          "label": "Grade",
+          "value": "9 / 10"
+        }
+      ],
+      "highlights": ["Graded 9 out of 10 as a university project."],
+      "architecture": [],
+      "startDate": null,
+      "endDate": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "PHP",
+      "order": 11
+    },
+    {
+      "slug": "personal-portfolio",
+      "title": "Personal Portfolio",
+      "tagline": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
+      "taglineVi": "Portfolio đọc GitHub của bạn, chấm resume theo JD và chỉ ra cần học gì tiếp theo.",
+      "description": "This site. A Next.js 15 / React 19 front end with a layered botanical scene built from cut-out photographs, an Express 5 + Prisma 6 API on PostgreSQL, an ATS-safe resume renderer with PDF and JSON Resume export, and a career-intelligence engine that turns public GitHub activity into a specialization profile, a JD match score and a personal development roadmap.",
+      "problem": "Portfolios are static brochures. They neither prove engineering depth nor help the owner decide which skill to build next, and recruiters still have to re-key everything into an ATS.",
+      "solution": "One content model feeds three surfaces: the public site, an ATS-clean resume (HTML/TXT/PDF/JSON), and an admin dashboard. A GitHub sync job snapshots repos and languages; a deterministic TF-IDF matcher scores any job description against the profile and emits gap-closing roadmap items.",
+      "impact": "Recruiters get a one-click ATS-safe resume; the owner gets a measurable growth loop instead of a brochure.",
+      "role": "Architect, designer and sole engineer",
+      "status": "SHIPPED",
+      "featured": false,
+      "repoUrl": "https://github.com/MingKheng28",
+      "liveUrl": "/",
+      "caseStudyUrl": "/work/personal-portfolio",
+      "coverImage": "",
+      "stack": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Tailwind 4",
+        "Framer Motion",
+        "Express 5",
+        "Prisma 6",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "tags": ["Fullstack", "Career Tech", "Design System"],
+      "metrics": [
+        {
+          "label": "Sections",
+          "value": "14"
+        },
+        {
+          "label": "API endpoints",
+          "value": "40+"
+        },
+        {
+          "label": "Resume formats",
+          "value": "HTML · TXT · PDF · JSON"
+        }
+      ],
+      "highlights": [
+        "Server Components fetch content once; the client only hydrates what moves.",
+        "The garden is plain images and CSS: no WebGL, and it stands still for visitors who prefer reduced motion.",
+        "Resume export is ATS-safe: single column, real headings, no text inside images.",
+        "Every mutation in the dashboard is optimistic with undo."
+      ],
+      "architecture": [
+        {
+          "layer": "Web",
+          "detail": "Next.js App Router · RSC data layer · Tailwind design tokens"
+        },
+        {
+          "layer": "API",
+          "detail": "Express 5 · zod contracts · JWT + Clerk verification"
+        },
+        {
+          "layer": "Data",
+          "detail": "Prisma 6 · PostgreSQL 16 · seed + migrations"
+        },
+        {
+          "layer": "Intelligence",
+          "detail": "GitHub sync · TF-IDF matcher · roadmap generator"
+        }
+      ],
+      "startDate": "2026-11-01",
+      "endDate": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "order": 12
     }
   ],
   "posts": [
@@ -685,7 +1227,7 @@
       "excerpt": "Centralizing login is easy. Centralizing trust, rotation and revocation is the actual work — here is the checklist I use now.",
       "category": "Security",
       "tags": ["SSO", "JWT", "Auth", "Node.js"],
-      "readingMinutes": 7,
+      "readingMinutes": 2,
       "publishedAt": "2026-10-18",
       "content": "## The mistake\n\nMy first SSO attempt was a login page that other apps redirected to. It worked in the demo. It was not single sign-on — it was single sign-in, with every app still holding its own session logic and its own idea of what a valid user looked like.\n\nThe fix was to stop thinking about the login screen and start thinking about **who is allowed to make trust decisions**. Exactly one service should. Everything else verifies.\n\n## The contract\n\nA client application should need three things and nothing more:\n\n1. The issuer's public key (or JWKS endpoint).\n2. The expected `iss` and `aud` values.\n3. A way to map claims to its own roles.\n\nIf a client needs to call the identity service on every request to ask \"is this user still valid?\", you have built a distributed monolith with extra latency.\n\n```ts\n// Verification is local, cheap and fail-closed.\nconst { payload } = await jwtVerify(token, JWKS, {\n  issuer: env.JWT_ISSUER,\n  audience: env.JWT_AUDIENCE,\n  algorithms: ['RS256', 'EdDSA'],\n});\nif (!payload.sub) throw unauthorized();\n```\n\n## Rotation is not optional\n\nAccess tokens should be short-lived enough that revocation is almost unnecessary — 15 minutes is a reasonable default. Refresh tokens are the dangerous ones: they are long-lived bearer credentials.\n\nWhat I do now:\n\n- Store a **hash** of the refresh token, never the token itself.\n- Rotate on every use: issuing a new refresh token invalidates the old one.\n- Detect reuse. If an already-rotated token appears again, revoke the whole family — that is a stolen token, not a retry.\n\n## Fail closed, loudly\n\nThe worst auth bug is the one that grants access. Every verification path I write ends in an explicit throw, and every guard has a test that asserts a malformed token is rejected. A missing claim is not a default role; it is a 401.\n\n## What actually made it maintainable\n\nWriting down the token lifecycle as a one-page diagram. Not for the reviewers — for me, six weeks later, when I could no longer remember why refresh rotation invalidated the family instead of the single token.\n\nAuth is a domain where the cost of being slightly wrong is catastrophic and the cost of being boring is zero. Be boring."
     },
@@ -695,7 +1237,7 @@
       "excerpt": "WebSocket fan-out is the easy half. Reconnect, replay and assignment conflicts are where support tools actually break.",
       "category": "Real-time",
       "tags": ["WebSocket", "Node.js", "PostgreSQL", "Architecture"],
-      "readingMinutes": 8,
+      "readingMinutes": 2,
       "publishedAt": "2026-11-06",
       "content": "## The demo lies\n\nA realtime demo is two browser tabs and a `socket.emit`. Production is a laptop that slept for twenty minutes, an agent on a train, and two people clicking \"assign to me\" in the same 40ms window.\n\nThe demo does not prepare you for any of that. An event log does.\n\n## Persist the event, then fan out\n\nEvery state change in the CRM is written as an immutable event row before it is broadcast:\n\n```sql\ncreate table conversation_event (\n  id           bigserial primary key,\n  conversation_id uuid not null,\n  seq          bigint not null,\n  kind         text not null,\n  payload      jsonb not null,\n  actor_id     uuid,\n  created_at   timestamptz not null default now(),\n  unique (conversation_id, seq)\n);\n```\n\nThe `unique (conversation_id, seq)` constraint is the whole design. It gives me ordering, it gives me replay, and it makes duplicate delivery detectable.\n\n## Reconnect is a read, not a miracle\n\nClients track the last `seq` they acknowledged. On reconnect they send it, and the server replays everything after it. No special \"sync\" protocol, no lost messages, no guessing.\n\nIf the gap is too large, send a snapshot plus the new cursor. Clients should never have to ask \"did I miss something?\" — the answer is always computable.\n\n## Assignment conflicts belong in the database\n\nTwo agents claiming the same conversation is not a race you resolve in JavaScript. It is a guarded write:\n\n```sql\nupdate conversation\n   set assignee_id = $1, version = version + 1\n where id = $2 and assignee_id is null and version = $3;\n```\n\nZero rows updated means somebody else won. Return a clean 409 and let the UI say \"already assigned to Linh\". The database is the referee; the application is just the messenger.\n\n## Rooms are permissions\n\nFan-out is scoped to rooms, and joining a room checks membership. Broadcasting to \"all agents\" is how support tools leak customer data to the wrong team. The permission check happens once, at subscribe time, and again on every privileged emit.\n\n## Backpressure is real\n\nA slow client with a growing send buffer will eventually take the process down. Track buffered bytes per socket; if a client exceeds the threshold, stop sending增量 updates and mark it for a snapshot on recovery. Dropping a client is cheaper than dropping the server.\n\n## The payoff\n\nBecause every change is an event, the audit trail was free. The \"who touched this ticket\" view is a query, not a feature. That is the part I did not expect: the reliability mechanism became the product feature."
     },
@@ -705,7 +1247,7 @@
       "excerpt": "Overselling inventory is not a bug you can patch later. Transaction boundaries and locking strategy are design decisions.",
       "category": "Backend",
       "tags": ["Java", "Spring Boot", "PostgreSQL", "Transactions"],
-      "readingMinutes": 9,
+      "readingMinutes": 2,
       "publishedAt": "2026-11-24",
       "content": "## The failure I was designing against\n\nTwo customers, one item left in stock. Both checkouts read `stock = 1`, both decrement, both succeed. Now stock is `-1` and somebody has to apologise to a customer.\n\nThis is not an edge case. It is the default behaviour of a naive implementation under any real traffic.\n\n## Boundaries first\n\nThe rule I follow: **one use case, one transaction**. Not one transaction per repository call, not one giant transaction per HTTP request.\n\n```java\n@Transactional\npublic OrderResult checkout(CheckoutCommand cmd) {\n    IdempotencyRecord existing = idempotency.find(cmd.key());\n    if (existing != null) return existing.result();\n\n    Inventory inv = inventory.lockBySku(cmd.sku()); // pessimistic row lock\n    if (inv.getAvailable() < cmd.qty()) throw new OutOfStockException(cmd.sku());\n\n    inv.decrement(cmd.qty());\n    Order order = orders.create(cmd, inv);\n    idempotency.save(cmd.key(), order);\n    return OrderResult.from(order);\n}\n```\n\nEverything that must succeed together is inside that method, and nothing that can be slow or fail remotely is.\n\n## Pessimistic vs optimistic\n\n- **Pessimistic** (`SELECT ... FOR UPDATE`) when contention is high and the critical section is short. Inventory decrement is exactly this.\n- **Optimistic** (`@Version`) when conflicts are rare and you can retry. Profile edits, cart metadata.\n\nChoosing optimistic locking for a hot inventory row means retry storms under load. Choosing pessimistic locking for everything means lock contention and deadlocks. The answer is per-use-case, and it should be written down.\n\n## Idempotency is a client contract\n\nNetworks retry. A checkout endpoint that is not idempotent will double-charge eventually. The client sends an idempotency key; the server stores the key with the result inside the same transaction. A retry returns the original result instead of creating a second order.\n\n## Never call the payment provider inside the transaction\n\nHolding a database lock while waiting on an external HTTP call is how you turn a 200ms provider latency into a full connection-pool outage. Reserve stock in a transaction, commit, then call the provider, then reconcile with a compensating action or an outbox event.\n\n## Isolation levels are not decoration\n\n`READ COMMITTED` is the PostgreSQL default and it does not prevent write skew. If two rows must be checked together, either lock both or use `SERIALIZABLE` and handle the serialization failure with a retry. Know which anomalies your use case can tolerate — and write that down next to the code.\n\n## What I test\n\nNot the happy path. I test two concurrent checkouts against one unit of stock and assert exactly one succeeds, that stock never goes negative, and that a retried request with the same key returns the same order ID. If those three hold, the rest is details."
     },
@@ -715,44 +1257,445 @@
       "excerpt": "Static portfolios cannot answer the two questions that matter: can this person build, and what are they becoming?",
       "category": "Career",
       "tags": ["Career", "Portfolio", "ATS", "GitHub"],
-      "readingMinutes": 6,
+      "readingMinutes": 2,
       "publishedAt": "2026-12-08",
       "content": "## Two audiences, one artifact\n\nA portfolio is read by a human for about 40 seconds and by an ATS for about 40 milliseconds. Most templates optimise for neither: they are beautiful screenshots with text baked into images, which the parser cannot read and the recruiter cannot skim.\n\nThe fix is not to choose. Serve both from one content model.\n\n## The recruiter path\n\nA recruiter wants, in order: who are you, what do you do, proof, and how to contact you. Everything else is optional.\n\nSo the first viewport carries a role, a one-line value statement and two actions — resume and contact. Not a loading animation. Not a 3D scene that blocks the text. The 3D can be beautiful, but it must never be the thing standing between a hiring manager and your name.\n\n## The ATS path\n\nThe resume route is a different render of the same data:\n\n- Single column, real headings, real text.\n- Standard section names: Experience, Education, Skills, Certifications.\n- No tables for layout, no icons carrying meaning, no text in images.\n- A `.txt` export and a JSON Resume export, because parsers differ.\n\nIf your resume only exists as a designed PDF, you have optimised for the 40 seconds and lost the 40 milliseconds.\n\n## The growth loop\n\nThe part almost no portfolio has: it should tell **you** something. Public GitHub activity is a signal — languages, cadence, documentation habits, project depth. A job description is a target. The distance between them is a curriculum.\n\nThat is what the career lab on this site does: paste a JD, get a match score, a gap list and a roadmap. It turns a brochure into an instrument.\n\n## Ship it like software\n\nSchema, contracts, tests, CI, a dashboard so content can change without a deploy, and analytics so you know whether anyone actually reaches the contact form. A portfolio built like a system is itself the strongest case study on the page."
     }
   ],
   "certifications": [
-    { "id": "cert-its", "name": "International IT Workshop — Certificate of Participation", "issuer": "Institut Teknologi Sepuluh Nopember (ITS)", "issuerUrl": "https://www.its.ac.id", "credentialId": "ITS-WS-2025", "credentialUrl": "https://github.com/MingKheng28/ITS_Workshop", "issuedAt": "2025-12-15", "expiresAt": null, "skills": ["Collaboration", "Engineering practice"], "order": 1 },
-    { "id": "cert-hackathon", "name": "Hackathon Finalist — Enterprise Dashboard Management", "issuer": "Hackathon Organizing Committee", "issuerUrl": "", "credentialId": "HACK-2026-EDM", "credentialUrl": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON", "issuedAt": "2026-08-06", "expiresAt": null, "skills": ["C#", "Team delivery", "Dashboards"], "order": 2 },
-    { "id": "cert-postgres", "name": "PostgreSQL Associate — self-study track (in progress)", "issuer": "Self-directed", "issuerUrl": "", "credentialId": "", "credentialUrl": "", "issuedAt": "2026-09-01", "expiresAt": null, "skills": ["PostgreSQL", "Indexes", "Transactions"], "order": 3 },
-    { "id": "cert-aws", "name": "AWS Certified Cloud Practitioner — planned Q2 2027", "issuer": "Amazon Web Services", "issuerUrl": "https://aws.amazon.com/certification/", "credentialId": "", "credentialUrl": "", "issuedAt": "2027-04-01", "expiresAt": null, "skills": ["Cloud", "AWS"], "order": 4 }
+    {
+      "id": "cert-web-ai-hackathon",
+      "name": "Promising Award, Web AI Hackathon 2026",
+      "nameVi": "Giải Triển vọng, Web AI Hackathon 2026",
+      "issuer": "FPT Polytechnic Đồng Nai",
+      "issuerVi": "",
+      "issuerUrl": "",
+      "credentialId": "",
+      "credentialUrl": "",
+      "issuedAt": "2026-01-01",
+      "expiresAt": null,
+      "skills": ["C#", "Team delivery"],
+      "order": 1
+    },
+    {
+      "id": "cert-its",
+      "name": "Workshop on Machine Learning for Assistive Technology",
+      "nameVi": "Workshop Học máy cho công nghệ hỗ trợ người khuyết tật",
+      "issuer": "Institut Teknologi Sepuluh Nopember (ITS), Indonesia",
+      "issuerVi": "",
+      "issuerUrl": "",
+      "credentialId": "10633/IT2.IX.5.1.3/B/DL.01/XI/2025",
+      "credentialUrl": "",
+      "issuedAt": "2025-11-29",
+      "expiresAt": null,
+      "skills": ["Python", "CNN", "Image processing"],
+      "order": 2
+    },
+    {
+      "id": "cert-it-talent",
+      "name": "Participant, 10th IT Talent Search Contest 2025",
+      "nameVi": "Tham gia Hội thi Tìm kiếm Tài năng Công nghệ thông tin 2025, lần thứ 10",
+      "issuer": "Ho Chi Minh City Computer Association and HUTECH University",
+      "issuerVi": "Hội Tin học TP.HCM và Trường Đại học Công nghệ TP.HCM",
+      "issuerUrl": "",
+      "credentialId": "GCN-2025-0039",
+      "credentialUrl": "",
+      "issuedAt": "2026-01-05",
+      "expiresAt": null,
+      "skills": [],
+      "order": 3
+    },
+    {
+      "id": "cert-hdbank",
+      "name": "Participant, HDBank Hackathon 2025",
+      "nameVi": "Tham gia HDBank Hackathon 2025",
+      "issuer": "HUTECH University, Faculty of Information Technology",
+      "issuerVi": "Khoa Công nghệ thông tin, Trường Đại học Công nghệ TP.HCM",
+      "issuerUrl": "",
+      "credentialId": "138372/CN2526CNTT",
+      "credentialUrl": "",
+      "issuedAt": "2025-09-25",
+      "expiresAt": null,
+      "skills": [],
+      "order": 4
+    },
+    {
+      "id": "cert-english-b1",
+      "name": "Certificate of English, B1 level",
+      "nameVi": "Chứng chỉ tiếng Anh trình độ B1",
+      "issuer": "",
+      "issuerVi": "",
+      "issuerUrl": "",
+      "credentialId": "",
+      "credentialUrl": "",
+      "issuedAt": "2025-09-01",
+      "expiresAt": null,
+      "skills": ["English"],
+      "order": 5
+    }
   ],
   "roadmap": [
-    { "id": "rm-1", "title": "Observability end to end", "description": "Add OpenTelemetry traces across HTTP and WebSocket boundaries, structured logs with trace IDs, and a latency dashboard for the realtime CRM.", "quarter": "2026 Q4", "status": "IN_PROGRESS", "progress": 45, "category": "Reliability", "skills": ["OpenTelemetry", "Grafana", "Node.js"], "resources": [{ "label": "OpenTelemetry JS docs", "url": "https://opentelemetry.io/docs/languages/js/" }], "outcomes": ["Trace ID in every log line", "p95 latency panel per endpoint"], "startDate": "2026-10-01", "targetDate": "2026-12-31", "order": 1 },
-    { "id": "rm-2", "title": "Transactional outbox + idempotency everywhere", "description": "Replace dual-writes with an outbox table and a dispatcher; make every mutating endpoint accept an idempotency key.", "quarter": "2026 Q4", "status": "IN_PROGRESS", "progress": 30, "category": "Architecture", "skills": ["PostgreSQL", "Outbox", "System design"], "resources": [{ "label": "Microservices.io — Outbox", "url": "https://microservices.io/patterns/data/transactional-outbox.html" }], "outcomes": ["No dual-write paths left", "Retry-safe checkout"], "startDate": "2026-11-01", "targetDate": "2027-01-31", "order": 2 },
-    { "id": "rm-3", "title": "Kubernetes fundamentals", "description": "Deploy the API and web app to a local cluster, then a managed one. Probes, resource limits, config maps, rolling updates.", "quarter": "2027 Q1", "status": "PLANNED", "progress": 10, "category": "Platform", "skills": ["Kubernetes", "Docker", "Helm"], "resources": [{ "label": "Kubernetes basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/" }], "outcomes": ["Zero-downtime rollout", "Health-gated deploys"], "startDate": "2027-01-01", "targetDate": "2027-03-31", "order": 3 },
-    { "id": "rm-4", "title": "Testing depth: contract + concurrency", "description": "Property-based tests for the matcher, supertest contract suite for every endpoint, and a deterministic two-client race test for checkout.", "quarter": "2027 Q1", "status": "PLANNED", "progress": 20, "category": "Quality", "skills": ["Vitest", "supertest", "Testing"], "resources": [{ "label": "Vitest docs", "url": "https://vitest.dev" }], "outcomes": ["Race test in CI", "Contract coverage > 80%"], "startDate": "2027-01-15", "targetDate": "2027-03-15", "order": 4 },
-    { "id": "rm-5", "title": "AWS Cloud Practitioner", "description": "Certify cloud fundamentals to complement the self-hosted Docker experience; focus on IAM, VPC and managed databases.", "quarter": "2027 Q2", "status": "PLANNED", "progress": 0, "category": "Certification", "skills": ["AWS", "IAM", "VPC"], "resources": [{ "label": "AWS certification", "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/" }], "outcomes": ["Certification passed"], "startDate": "2027-02-01", "targetDate": "2027-04-30", "order": 5 },
-    { "id": "rm-6", "title": "Open source: first upstream merged PRs", "description": "Contribute documentation and small fixes to Prisma, socket.io and a Vietnamese dev community project. Target three merged PRs.", "quarter": "2027 Q2", "status": "PLANNED", "progress": 5, "category": "Community", "skills": ["Git", "Code review", "Technical writing"], "resources": [{ "label": "Good first issues", "url": "https://goodfirstissue.dev" }], "outcomes": ["3 merged upstream PRs", "1 maintained docs page"], "startDate": "2027-03-01", "targetDate": "2027-06-30", "order": 6 },
-    { "id": "rm-7", "title": "System design interview readiness", "description": "Weekly design write-ups: rate limiter, news feed, chat at scale, distributed cache. Publish each as a blog post.", "quarter": "2027 Q2", "status": "PLANNED", "progress": 15, "category": "Career", "skills": ["System design", "Technical writing"], "resources": [{ "label": "DDIA", "url": "https://dataintensive.net" }], "outcomes": ["8 published design write-ups"], "startDate": "2027-04-01", "targetDate": "2027-06-30", "order": 7 },
-    { "id": "rm-8", "title": "English technical communication", "description": "Reach comfortable conference-level English: write every ADR in English first, record one technical talk per quarter.", "quarter": "2027 Q3", "status": "PLANNED", "progress": 25, "category": "Communication", "skills": ["English", "Public speaking"], "resources": [], "outcomes": ["2 recorded talks", "All ADRs in English"], "startDate": "2027-07-01", "targetDate": "2027-09-30", "order": 8 }
+    {
+      "id": "rm-1",
+      "title": "Observability end to end",
+      "description": "Add OpenTelemetry traces across HTTP and WebSocket boundaries, structured logs with trace IDs, and a latency dashboard for the realtime CRM.",
+      "quarter": "2026 Q4",
+      "status": "IN_PROGRESS",
+      "progress": 45,
+      "category": "Reliability",
+      "skills": ["OpenTelemetry", "Grafana", "Node.js"],
+      "resources": [
+        {
+          "label": "OpenTelemetry JS docs",
+          "url": "https://opentelemetry.io/docs/languages/js/"
+        }
+      ],
+      "outcomes": ["Trace ID in every log line", "p95 latency panel per endpoint"],
+      "startDate": "2026-10-01",
+      "targetDate": "2026-12-31",
+      "order": 1
+    },
+    {
+      "id": "rm-2",
+      "title": "Transactional outbox + idempotency everywhere",
+      "description": "Replace dual-writes with an outbox table and a dispatcher; make every mutating endpoint accept an idempotency key.",
+      "quarter": "2026 Q4",
+      "status": "IN_PROGRESS",
+      "progress": 30,
+      "category": "Architecture",
+      "skills": ["PostgreSQL", "Outbox", "System design"],
+      "resources": [
+        {
+          "label": "Microservices.io — Outbox",
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html"
+        }
+      ],
+      "outcomes": ["No dual-write paths left", "Retry-safe checkout"],
+      "startDate": "2026-11-01",
+      "targetDate": "2027-01-31",
+      "order": 2
+    },
+    {
+      "id": "rm-3",
+      "title": "Kubernetes fundamentals",
+      "description": "Deploy the API and web app to a local cluster, then a managed one. Probes, resource limits, config maps, rolling updates.",
+      "quarter": "2027 Q1",
+      "status": "PLANNED",
+      "progress": 10,
+      "category": "Platform",
+      "skills": ["Kubernetes", "Docker", "Helm"],
+      "resources": [
+        {
+          "label": "Kubernetes basics",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+        }
+      ],
+      "outcomes": ["Zero-downtime rollout", "Health-gated deploys"],
+      "startDate": "2027-01-01",
+      "targetDate": "2027-03-31",
+      "order": 3
+    },
+    {
+      "id": "rm-4",
+      "title": "Testing depth: contract + concurrency",
+      "description": "Property-based tests for the matcher, supertest contract suite for every endpoint, and a deterministic two-client race test for checkout.",
+      "quarter": "2027 Q1",
+      "status": "PLANNED",
+      "progress": 20,
+      "category": "Quality",
+      "skills": ["Vitest", "supertest", "Testing"],
+      "resources": [
+        {
+          "label": "Vitest docs",
+          "url": "https://vitest.dev"
+        }
+      ],
+      "outcomes": ["Race test in CI", "Contract coverage > 80%"],
+      "startDate": "2027-01-15",
+      "targetDate": "2027-03-15",
+      "order": 4
+    },
+    {
+      "id": "rm-5",
+      "title": "AWS Cloud Practitioner",
+      "description": "Certify cloud fundamentals to complement the self-hosted Docker experience; focus on IAM, VPC and managed databases.",
+      "quarter": "2027 Q2",
+      "status": "PLANNED",
+      "progress": 0,
+      "category": "Certification",
+      "skills": ["AWS", "IAM", "VPC"],
+      "resources": [
+        {
+          "label": "AWS certification",
+          "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+        }
+      ],
+      "outcomes": ["Certification passed"],
+      "startDate": "2027-02-01",
+      "targetDate": "2027-04-30",
+      "order": 5
+    },
+    {
+      "id": "rm-6",
+      "title": "Open source: first upstream merged PRs",
+      "description": "Contribute documentation and small fixes to Prisma, socket.io and a Vietnamese dev community project. Target three merged PRs.",
+      "quarter": "2027 Q2",
+      "status": "PLANNED",
+      "progress": 5,
+      "category": "Community",
+      "skills": ["Git", "Code review", "Technical writing"],
+      "resources": [
+        {
+          "label": "Good first issues",
+          "url": "https://goodfirstissue.dev"
+        }
+      ],
+      "outcomes": ["3 merged upstream PRs", "1 maintained docs page"],
+      "startDate": "2027-03-01",
+      "targetDate": "2027-06-30",
+      "order": 6
+    },
+    {
+      "id": "rm-7",
+      "title": "System design interview readiness",
+      "description": "Weekly design write-ups: rate limiter, news feed, chat at scale, distributed cache. Publish each as a blog post.",
+      "quarter": "2027 Q2",
+      "status": "PLANNED",
+      "progress": 15,
+      "category": "Career",
+      "skills": ["System design", "Technical writing"],
+      "resources": [
+        {
+          "label": "DDIA",
+          "url": "https://dataintensive.net"
+        }
+      ],
+      "outcomes": ["8 published design write-ups"],
+      "startDate": "2027-04-01",
+      "targetDate": "2027-06-30",
+      "order": 7
+    },
+    {
+      "id": "rm-8",
+      "title": "English technical communication",
+      "description": "Reach comfortable conference-level English: write every ADR in English first, record one technical talk per quarter.",
+      "quarter": "2027 Q3",
+      "status": "PLANNED",
+      "progress": 25,
+      "category": "Communication",
+      "skills": ["English", "Public speaking"],
+      "resources": [],
+      "outcomes": ["2 recorded talks", "All ADRs in English"],
+      "startDate": "2027-07-01",
+      "targetDate": "2027-09-30",
+      "order": 8
+    }
   ],
   "goals": [
-    { "id": "goal-1", "title": "Land a mid-level Backend / Fullstack role", "description": "Join a product team where correctness and scale matter — fintech, commerce or real-time collaboration. Remote-friendly or Ho Chi Minh City.", "horizon": "SHORT_TERM", "status": "IN_PROGRESS", "progress": 55, "targetDate": "2027-03-31", "why": "I want code review from senior engineers and production traffic that punishes sloppy design. That is the fastest way to grow.", "milestones": [{ "label": "ATS-safe resume + portfolio live", "done": true }, { "label": "3 case studies with failure-path detail", "done": true }, { "label": "20 targeted applications with tailored resumes", "done": false }, { "label": "5 system design mock interviews", "done": false }, { "label": "Offer signed", "done": false }], "metrics": [{ "label": "Applications", "value": "0 / 20" }, { "label": "Mock interviews", "value": "0 / 5" }], "order": 1 },
-    { "id": "goal-2", "title": "Become the person who owns reliability", "description": "Own observability and incident response for a service: SLOs, error budgets, on-call runbooks and blameless postmortems.", "horizon": "MID_TERM", "status": "PLANNED", "progress": 20, "targetDate": "2028-06-30", "why": "Reliability is where backend engineering becomes visible to the business. I want to be trusted with it.", "milestones": [{ "label": "Tracing across HTTP + WebSocket", "done": false }, { "label": "Define SLOs for one service", "done": false }, { "label": "Run one incident review", "done": false }, { "label": "On-call rotation", "done": false }], "metrics": [{ "label": "Services owned", "value": "0 / 1" }], "order": 2 },
-    { "id": "goal-3", "title": "Publish 24 engineering write-ups", "description": "Two posts a month on what I actually built and broke — architecture decisions, concurrency bugs, auth mistakes. Writing is how I verify I understand something.", "horizon": "MID_TERM", "status": "IN_PROGRESS", "progress": 17, "targetDate": "2027-12-31", "why": "Public writing compounds: it is documentation, interview prep and personal brand in one artifact.", "milestones": [{ "label": "4 posts published", "done": true }, { "label": "12 posts published", "done": false }, { "label": "24 posts published", "done": false }], "metrics": [{ "label": "Published", "value": "4 / 24" }], "order": 3 },
-    { "id": "goal-4", "title": "Senior Backend Engineer", "description": "Lead design for a domain end to end, mentor two engineers, and be the person the team asks before a risky migration.", "horizon": "LONG_TERM", "status": "PLANNED", "progress": 10, "targetDate": "2030-12-31", "why": "Seniority is not years — it is the radius of the decisions you can be trusted with.", "milestones": [{ "label": "Own a domain architecture", "done": false }, { "label": "Mentor 2 engineers", "done": false }, { "label": "Lead a zero-downtime migration", "done": false }, { "label": "Speak at a regional conference", "done": false }], "metrics": [{ "label": "Horizon", "value": "2030" }], "order": 4 }
+    {
+      "id": "goal-1",
+      "title": "Grow into a larger Backend / Fullstack role",
+      "description": "Join a product team where correctness and scale matter — fintech, commerce or real-time collaboration. Remote-friendly or Ho Chi Minh City.",
+      "horizon": "SHORT_TERM",
+      "status": "IN_PROGRESS",
+      "progress": 55,
+      "targetDate": "2027-03-31",
+      "why": "I want code review from senior engineers and production traffic that punishes sloppy design. That is the fastest way to grow.",
+      "milestones": [
+        {
+          "label": "ATS-safe resume + portfolio live",
+          "done": true
+        },
+        {
+          "label": "3 case studies with failure-path detail",
+          "done": true
+        },
+        {
+          "label": "20 targeted applications with tailored resumes",
+          "done": false
+        },
+        {
+          "label": "5 system design mock interviews",
+          "done": false
+        },
+        {
+          "label": "Offer signed",
+          "done": false
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Applications",
+          "value": "0 / 20"
+        },
+        {
+          "label": "Mock interviews",
+          "value": "0 / 5"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "id": "goal-2",
+      "title": "Become the person who owns reliability",
+      "description": "Own observability and incident response for a service: SLOs, error budgets, on-call runbooks and blameless postmortems.",
+      "horizon": "MID_TERM",
+      "status": "PLANNED",
+      "progress": 20,
+      "targetDate": "2028-06-30",
+      "why": "Reliability is where backend engineering becomes visible to the business. I want to be trusted with it.",
+      "milestones": [
+        {
+          "label": "Tracing across HTTP + WebSocket",
+          "done": false
+        },
+        {
+          "label": "Define SLOs for one service",
+          "done": false
+        },
+        {
+          "label": "Run one incident review",
+          "done": false
+        },
+        {
+          "label": "On-call rotation",
+          "done": false
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Services owned",
+          "value": "0 / 1"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "id": "goal-3",
+      "title": "Publish 24 engineering write-ups",
+      "description": "Two posts a month on what I actually built and broke — architecture decisions, concurrency bugs, auth mistakes. Writing is how I verify I understand something.",
+      "horizon": "MID_TERM",
+      "status": "IN_PROGRESS",
+      "progress": 17,
+      "targetDate": "2027-12-31",
+      "why": "Public writing compounds: it is documentation, interview prep and personal brand in one artifact.",
+      "milestones": [
+        {
+          "label": "4 posts published",
+          "done": true
+        },
+        {
+          "label": "12 posts published",
+          "done": false
+        },
+        {
+          "label": "24 posts published",
+          "done": false
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Published",
+          "value": "4 / 24"
+        }
+      ],
+      "order": 3
+    },
+    {
+      "id": "goal-4",
+      "title": "Senior Backend Engineer",
+      "description": "Lead design for a domain end to end, mentor two engineers, and be the person the team asks before a risky migration.",
+      "horizon": "LONG_TERM",
+      "status": "PLANNED",
+      "progress": 10,
+      "targetDate": "2030-12-31",
+      "why": "Seniority is not years — it is the radius of the decisions you can be trusted with.",
+      "milestones": [
+        {
+          "label": "Own a domain architecture",
+          "done": false
+        },
+        {
+          "label": "Mentor 2 engineers",
+          "done": false
+        },
+        {
+          "label": "Lead a zero-downtime migration",
+          "done": false
+        },
+        {
+          "label": "Speak at a regional conference",
+          "done": false
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Horizon",
+          "value": "2030"
+        }
+      ],
+      "order": 4
+    }
   ],
   "contributions": [
-    { "id": "os-1", "repo": "MingKheng28/ITS_Workshop", "repoUrl": "https://github.com/MingKheng28/ITS_Workshop", "title": "Published workshop materials for reuse", "description": "Open-sourced notes and exercises from the ITS Surabaya international workshop so the next cohort can build on them.", "kind": "DOCUMENTATION", "url": "https://github.com/MingKheng28/ITS_Workshop", "state": "published", "additions": 0, "deletions": 0, "language": "Markdown", "mergedAt": "2025-12-15" },
-    { "id": "os-2", "repo": "MingKheng28/sso-vietprodev", "repoUrl": "https://github.com/MingKheng28/sso-vietprodev", "title": "Reusable SSO reference implementation", "description": "A public reference for centralized identity: token lifecycle, rotation and client verification contract.", "kind": "MAINTAINER", "url": "https://github.com/MingKheng28/sso-vietprodev", "state": "published", "additions": 0, "deletions": 0, "language": "TypeScript", "mergedAt": "2026-06-05" },
-    { "id": "os-3", "repo": "MingKheng28/realtime-crm", "repoUrl": "https://github.com/MingKheng28/realtime-crm", "title": "Open realtime CRM backend", "description": "Public Node.js + TypeScript backend demonstrating event-log replay and guarded assignment.", "kind": "MAINTAINER", "url": "https://github.com/MingKheng28/realtime-crm", "state": "published", "additions": 0, "deletions": 0, "language": "TypeScript", "mergedAt": "2026-05-25" },
-    { "id": "os-4", "repo": "MingKheng28/saladify-landing", "repoUrl": "https://github.com/MingKheng28/saladify-landing", "title": "Zero-dependency landing page reference", "description": "A no-build-step static site others can fork as a fast starting point.", "kind": "MAINTAINER", "url": "https://github.com/MingKheng28/saladify-landing", "state": "published", "additions": 0, "deletions": 0, "language": "HTML", "mergedAt": "2026-12-01" }
+    {
+      "id": "os-1",
+      "repo": "MingKheng28/ITS_Workshop",
+      "repoUrl": "https://github.com/MingKheng28/ITS_Workshop",
+      "title": "ITS workshop repository",
+      "description": "A public repository for the machine learning workshop at ITS in Surabaya, November 2025.",
+      "kind": "DOCUMENTATION",
+      "url": "https://github.com/MingKheng28/ITS_Workshop",
+      "state": "published",
+      "additions": 0,
+      "deletions": 0,
+      "language": "Markdown",
+      "mergedAt": "2025-12-15"
+    },
+    {
+      "id": "os-2",
+      "repo": "MingKheng28/sso-vietprodev",
+      "repoUrl": "https://github.com/MingKheng28/sso-vietprodev",
+      "title": "Reusable SSO reference implementation",
+      "description": "A public reference for centralized identity: token lifecycle, rotation and client verification contract.",
+      "kind": "MAINTAINER",
+      "url": "https://github.com/MingKheng28/sso-vietprodev",
+      "state": "published",
+      "additions": 0,
+      "deletions": 0,
+      "language": "TypeScript",
+      "mergedAt": "2026-06-05"
+    },
+    {
+      "id": "os-3",
+      "repo": "MingKheng28/realtime-crm",
+      "repoUrl": "https://github.com/MingKheng28/realtime-crm",
+      "title": "Open realtime CRM backend",
+      "description": "Public Node.js + TypeScript backend demonstrating event-log replay and guarded assignment.",
+      "kind": "MAINTAINER",
+      "url": "https://github.com/MingKheng28/realtime-crm",
+      "state": "published",
+      "additions": 0,
+      "deletions": 0,
+      "language": "TypeScript",
+      "mergedAt": "2026-05-25"
+    },
+    {
+      "id": "os-4",
+      "repo": "MingKheng28/saladify-landing",
+      "repoUrl": "https://github.com/MingKheng28/saladify-landing",
+      "title": "Zero-dependency landing page reference",
+      "description": "A no-build-step static site others can fork as a fast starting point.",
+      "kind": "MAINTAINER",
+      "url": "https://github.com/MingKheng28/saladify-landing",
+      "state": "published",
+      "additions": 0,
+      "deletions": 0,
+      "language": "HTML",
+      "mergedAt": "2026-12-01"
+    }
   ],
-  "testimonials": [
-    { "id": "t-1", "author": "Hackathon teammate", "role": "Frontend Developer", "company": "Enterprise Dashboard hackathon", "quote": "Kept the data layer sane while the rest of us panicked about the demo. The reporting queries were ready before the UI needed them.", "relation": "Team member", "featured": true, "order": 1 },
-    { "id": "t-2", "author": "ITS Workshop cohort", "role": "Participant", "company": "ITS Surabaya", "quote": "Explained transaction isolation with a shopping cart example that finally made it click for the whole group.", "relation": "Workshop peer", "featured": true, "order": 2 },
-    { "id": "t-3", "author": "Small business client", "role": "Owner", "company": "Saladify", "quote": "The page loads instantly on my phone and I can edit the menu myself. Exactly what I asked for.", "relation": "Client", "featured": false, "order": 3 }
-  ],
+  "testimonials": [],
   "github": {
     "username": "MingKheng28",
     "profileUrl": "https://github.com/MingKheng28",
@@ -763,52 +1706,267 @@
     "accountCreatedAt": "2024-04-10T12:23:17Z",
     "followers": 1,
     "following": 1,
-    "publicRepos": 12,
+    "publicRepos": 16,
     "totalStars": 0,
     "totalForks": 0,
     "languages": [
-      { "name": "HTML", "repos": 2, "share": 34, "color": "#F97316" },
-      { "name": "TypeScript", "repos": 3, "share": 27, "color": "#3B82F6" },
-      { "name": "Java", "repos": 1, "share": 14, "color": "#F59E0B" },
-      { "name": "C#", "repos": 1, "share": 12, "color": "#A855F7" },
-      { "name": "JavaScript", "repos": 2, "share": 9, "color": "#EAB308" },
-      { "name": "Shell", "repos": 2, "share": 4, "color": "#22C55E" }
+      {
+        "name": "HTML",
+        "repos": 2,
+        "share": 34,
+        "color": "#F97316"
+      },
+      {
+        "name": "TypeScript",
+        "repos": 3,
+        "share": 27,
+        "color": "#3B82F6"
+      },
+      {
+        "name": "Java",
+        "repos": 1,
+        "share": 14,
+        "color": "#F59E0B"
+      },
+      {
+        "name": "C#",
+        "repos": 1,
+        "share": 12,
+        "color": "#A855F7"
+      },
+      {
+        "name": "JavaScript",
+        "repos": 2,
+        "share": 9,
+        "color": "#EAB308"
+      },
+      {
+        "name": "Shell",
+        "repos": 2,
+        "share": 4,
+        "color": "#22C55E"
+      }
     ],
     "specializations": [
-      { "name": "Backend & APIs", "score": 88, "evidence": ["realtime-crm", "ecommerce-core-system", "sso-vietprodev"] },
-      { "name": "Identity & Security", "score": 82, "evidence": ["sso-vietprodev", "VPN_Remote_Access"] },
-      { "name": "Real-time systems", "score": 76, "evidence": ["realtime-crm", "multi-tenant-pro-chat-app"] },
-      { "name": "Data & PostgreSQL", "score": 74, "evidence": ["ecommerce-core-system", "realtime-crm"] },
-      { "name": "Frontend delivery", "score": 58, "evidence": ["saladify-landing", "thibanglaixe"] }
+      {
+        "name": "Backend & APIs",
+        "score": 88,
+        "evidence": ["realtime-crm", "ecommerce-core-system", "sso-vietprodev"]
+      },
+      {
+        "name": "Identity & Security",
+        "score": 82,
+        "evidence": ["sso-vietprodev", "VPN_Remote_Access"]
+      },
+      {
+        "name": "Real-time systems",
+        "score": 76,
+        "evidence": ["realtime-crm", "multi-tenant-pro-chat-app"]
+      },
+      {
+        "name": "Data & PostgreSQL",
+        "score": 74,
+        "evidence": ["ecommerce-core-system", "realtime-crm"]
+      },
+      {
+        "name": "Frontend delivery",
+        "score": 58,
+        "evidence": ["saladify-landing", "thibanglaixe"]
+      }
     ],
     "repos": [
-      { "name": "saladify-landing", "description": "Saladify - fresh salad landing page. Static HTML/CSS/JS, no build step.", "language": "HTML", "stars": 0, "forks": 0, "sizeKb": 67589, "pushedAt": "2026-12-01T09:44:29Z", "url": "https://github.com/MingKheng28/saladify-landing", "topics": [] },
-      { "name": "thibanglaixe", "description": "Vietnamese driving-license theory practice site.", "language": "HTML", "stars": 0, "forks": 0, "sizeKb": 35668, "pushedAt": "2026-08-06T11:28:42Z", "url": "https://github.com/MingKheng28/thibanglaixe", "topics": [] },
-      { "name": "enterprise-dashboard-management_HACKATHON", "description": "Enterprise management dashboard built during a hackathon.", "language": "C#", "stars": 0, "forks": 0, "sizeKb": 27409, "pushedAt": "2026-08-06T11:14:25Z", "url": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON", "topics": [] },
-      { "name": "sso-vietprodev", "description": "Single Sign-On service: one secure login across multiple applications, centralized identity management.", "language": "TypeScript", "stars": 0, "forks": 0, "sizeKb": 373, "pushedAt": "2026-06-05T09:20:10Z", "url": "https://github.com/MingKheng28/sso-vietprodev", "topics": ["sso", "auth"] },
-      { "name": "seat-vibe", "description": "Seating experience experiment.", "language": "TypeScript", "stars": 0, "forks": 0, "sizeKb": 0, "pushedAt": "2026-05-30T02:24:46Z", "url": "https://github.com/MingKheng28/seat-vibe", "topics": [] },
-      { "name": "realtime-crm", "description": "Xây dựng backend cho hệ thống Realtime CRM / Customer Support bằng Node.js và TypeScript.", "language": "TypeScript", "stars": 0, "forks": 0, "sizeKb": 632, "pushedAt": "2026-05-25T04:35:21Z", "url": "https://github.com/MingKheng28/realtime-crm", "topics": ["realtime", "crm", "nodejs"] },
-      { "name": "multi-tenant-pro-chat-app", "description": "Multi-tenant chat application with isolated workspaces and channel permissions.", "language": "TypeScript", "stars": 0, "forks": 0, "sizeKb": 50, "pushedAt": "2026-05-18T08:36:26Z", "url": "https://github.com/MingKheng28/multi-tenant-pro-chat-app", "topics": ["multi-tenant", "chat"] },
-      { "name": "ecommerce-core-system", "description": "Enterprise-style E-commerce Core Backend using Spring Boot 3, PostgreSQL, JWT, Transaction Handling, and Concurrency Control.", "language": "Java", "stars": 0, "forks": 0, "sizeKb": 1, "pushedAt": "2026-05-15T06:58:45Z", "url": "https://github.com/MingKheng28/ecommerce-core-system", "topics": ["spring-boot", "postgresql", "jwt"] },
-      { "name": "VPN_Remote_Access", "description": "Remote access VPN lab — tunnels and routing.", "language": "Shell", "stars": 0, "forks": 0, "sizeKb": 125, "pushedAt": "2026-03-21T13:31:30Z", "url": "https://github.com/MingKheng28/VPN_Remote_Access", "topics": ["vpn", "networking"] },
-      { "name": "vpn_remoteaccess_business", "description": "Business variant of the remote-access VPN setup with access policy.", "language": "Shell", "stars": 0, "forks": 0, "sizeKb": 127, "pushedAt": "2025-12-22T19:07:47Z", "url": "https://github.com/MingKheng28/vpn_remoteaccess_business", "topics": ["vpn", "networking"] },
-      { "name": "ITS_Workshop", "description": "Short term workshop at ITS (Surabaya City - Indonesia).", "language": "Markdown", "stars": 0, "forks": 0, "sizeKb": 0, "pushedAt": "2025-12-15T03:03:48Z", "url": "https://github.com/MingKheng28/ITS_Workshop", "topics": ["workshop"] },
-      { "name": "Supa-Chok-Self-Checkout", "description": "Self-checkout prototype: scanning, cart state and payment flow.", "language": "JavaScript", "stars": 0, "forks": 0, "sizeKb": 1, "pushedAt": "2025-11-17T14:49:51Z", "url": "https://github.com/MingKheng28/Supa-Chok-Self-Checkout", "topics": ["prototype", "retail"] }
+      {
+        "name": "saladify-landing",
+        "description": "Saladify - fresh salad landing page. Static HTML/CSS/JS, no build step.",
+        "language": "HTML",
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 67589,
+        "pushedAt": "2026-12-01T09:44:29Z",
+        "url": "https://github.com/MingKheng28/saladify-landing",
+        "topics": []
+      },
+      {
+        "name": "thibanglaixe",
+        "description": "Vietnamese driving-license theory practice site.",
+        "language": "HTML",
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 35668,
+        "pushedAt": "2026-08-06T11:28:42Z",
+        "url": "https://github.com/MingKheng28/thibanglaixe",
+        "topics": []
+      },
+      {
+        "name": "enterprise-dashboard-management_HACKATHON",
+        "description": "Enterprise management dashboard built during a hackathon.",
+        "language": "C#",
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 27409,
+        "pushedAt": "2026-08-06T11:14:25Z",
+        "url": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON",
+        "topics": []
+      },
+      {
+        "name": "sso-vietprodev",
+        "description": "Single Sign-On service: one secure login across multiple applications, centralized identity management.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 373,
+        "pushedAt": "2026-06-05T09:20:10Z",
+        "url": "https://github.com/MingKheng28/sso-vietprodev",
+        "topics": ["sso", "auth"]
+      },
+      {
+        "name": "seat-vibe",
+        "description": "Seating experience experiment.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 0,
+        "pushedAt": "2026-05-30T02:24:46Z",
+        "url": "https://github.com/MingKheng28/seat-vibe",
+        "topics": []
+      },
+      {
+        "name": "realtime-crm",
+        "description": "Xây dựng backend cho hệ thống Realtime CRM / Customer Support bằng Node.js và TypeScript.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 632,
+        "pushedAt": "2026-05-25T04:35:21Z",
+        "url": "https://github.com/MingKheng28/realtime-crm",
+        "topics": ["realtime", "crm", "nodejs"]
+      },
+      {
+        "name": "multi-tenant-pro-chat-app",
+        "description": "Multi-tenant chat application with isolated workspaces and channel permissions.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 50,
+        "pushedAt": "2026-05-18T08:36:26Z",
+        "url": "https://github.com/MingKheng28/multi-tenant-pro-chat-app",
+        "topics": ["multi-tenant", "chat"]
+      },
+      {
+        "name": "ecommerce-core-system",
+        "description": "Enterprise-style E-commerce Core Backend using Spring Boot 3, PostgreSQL, JWT, Transaction Handling, and Concurrency Control.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 1,
+        "pushedAt": "2026-05-15T06:58:45Z",
+        "url": "https://github.com/MingKheng28/ecommerce-core-system",
+        "topics": ["spring-boot", "postgresql", "jwt"]
+      },
+      {
+        "name": "VPN_Remote_Access",
+        "description": "Remote access VPN lab — tunnels and routing.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 125,
+        "pushedAt": "2026-03-21T13:31:30Z",
+        "url": "https://github.com/MingKheng28/VPN_Remote_Access",
+        "topics": ["vpn", "networking"]
+      },
+      {
+        "name": "vpn_remoteaccess_business",
+        "description": "Business variant of the remote-access VPN setup with access policy.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 127,
+        "pushedAt": "2025-12-22T19:07:47Z",
+        "url": "https://github.com/MingKheng28/vpn_remoteaccess_business",
+        "topics": ["vpn", "networking"]
+      },
+      {
+        "name": "ITS_Workshop",
+        "description": "Short term workshop at ITS (Surabaya City - Indonesia).",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 0,
+        "pushedAt": "2025-12-15T03:03:48Z",
+        "url": "https://github.com/MingKheng28/ITS_Workshop",
+        "topics": ["workshop"]
+      },
+      {
+        "name": "Supa-Chok-Self-Checkout",
+        "description": "Self-checkout prototype: scanning, cart state and payment flow.",
+        "language": null,
+        "stars": 0,
+        "forks": 0,
+        "sizeKb": 1,
+        "pushedAt": "2025-11-17T14:49:51Z",
+        "url": "https://github.com/MingKheng28/Supa-Chok-Self-Checkout",
+        "topics": ["prototype", "retail"]
+      }
     ]
   },
   "resume": {
-    "targetRole": "Backend / Fullstack Software Engineer",
-    "summary": "Backend-leaning fullstack engineer with 3 years building identity, real-time and commerce systems on Node.js/TypeScript, Spring Boot and PostgreSQL. Strengths: transactional correctness, concurrency control, tenant isolation and fail-closed authentication. Ships accessible React/Next.js interfaces and documents every architectural decision.",
-    "keywords": ["Node.js", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Prisma", "React", "Next.js", "WebSocket", "REST API", "JWT", "SSO", "RBAC", "Docker", "CI/CD", "System Design", "Concurrency", "Transactions", "Multi-tenant", "Microservices"],
+    "targetRole": "Backend / Fullstack Developer",
+    "summary": "Backend developer with two years at VietProDev, working in Node.js, TypeScript and PostgreSQL, and a final-year Information Technology student with a GPA of 3.86/4.0. Personal projects cover single sign-on, real-time messaging and a Spring Boot commerce core. Won the Promising Award at Web AI Hackathon 2026. Strong spoken English from working beside foreign teachers since 2023.",
+    "keywords": [
+      "Node.js",
+      "TypeScript",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Prisma",
+      "React",
+      "Next.js",
+      "WebSocket",
+      "REST API",
+      "JWT",
+      "SSO",
+      "RBAC",
+      "Docker",
+      "CI/CD",
+      "System Design",
+      "Concurrency",
+      "Transactions",
+      "Multi-tenant",
+      "Microservices"
+    ],
     "atsChecks": [
-      { "label": "Single-column layout", "pass": true },
-      { "label": "Standard section headings", "pass": true },
-      { "label": "Selectable text (no text in images)", "pass": true },
-      { "label": "Contact details in body, not header", "pass": true },
-      { "label": "Reverse-chronological experience", "pass": true },
-      { "label": "Plain .txt and JSON Resume exports", "pass": true },
-      { "label": "No tables used for layout", "pass": true },
-      { "label": "Dates in unambiguous format", "pass": true }
+      {
+        "label": "Single-column layout",
+        "pass": true
+      },
+      {
+        "label": "Standard section headings",
+        "pass": true
+      },
+      {
+        "label": "Selectable text (no text in images)",
+        "pass": true
+      },
+      {
+        "label": "Contact details in body, not header",
+        "pass": true
+      },
+      {
+        "label": "Reverse-chronological experience",
+        "pass": true
+      },
+      {
+        "label": "Plain .txt and JSON Resume exports",
+        "pass": true
+      },
+      {
+        "label": "No tables used for layout",
+        "pass": true
+      },
+      {
+        "label": "Dates in unambiguous format",
+        "pass": true
+      }
     ]
   }
 }

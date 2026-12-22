@@ -12,8 +12,36 @@ export function formatDate(value: string | Date | null | undefined, locale = 'en
   return d.toLocaleDateString(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
-export function dateRange(start: string | Date | null, end: string | Date | null, locale = 'en-US'): string {
-  return `${formatDate(start, locale)} — ${end ? formatDate(end, locale) : 'Present'}`;
+export function dateRange(
+  start: string | Date | null,
+  end: string | Date | null,
+  locale = 'en-US',
+  present = 'Present',
+): string {
+  return `${formatDate(start, locale)} — ${end ? formatDate(end, locale) : present}`;
+}
+
+/** Schooling in years only. An end date still ahead is marked as expected. */
+export function yearRange(
+  start: string,
+  end: string | null,
+  present = 'Present',
+  expected = 'expected',
+): string {
+  const from = new Date(start).getUTCFullYear();
+  if (!end) return `${from} — ${present}`;
+  const to = new Date(end).getUTCFullYear();
+  const years = from === to ? `${from}` : `${from} — ${to}`;
+  return new Date(end).getTime() > Date.now() ? `${years} (${expected})` : years;
+}
+
+/** "Vy Nguyễn" → "Vy Nguyen", for parsers, fonts and headers that only take Latin letters. */
+export function withoutMarks(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D');
 }
 
 export function duration(start: string | Date | null, end: string | Date | null): string {
@@ -37,8 +65,10 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export function readingTime(text: string): number {
-  return Math.max(1, Math.round(text.split(/\s+/).length / 220));
+/** Minutes to read at ~220 words a minute; mirrors backend/src/lib/reading.ts. */
+export function readingTime(text: string | null | undefined): number {
+  const words = (text ?? '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 220));
 }
 
 export function clamp(value: number, min: number, max: number): number {

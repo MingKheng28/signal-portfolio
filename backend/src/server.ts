@@ -8,7 +8,7 @@ import { getAnalytics } from './routes/github.routes.js';
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  logger.info(`SIGNAL API listening on http://localhost:${env.PORT}${env.API_PREFIX}`);
+  logger.info(`Portfolio API listening on http://localhost:${env.PORT}${env.API_PREFIX}`);
   void (async () => {
     const db = await databaseHealthy();
     logger.info(db ? 'PostgreSQL connected' : 'PostgreSQL unavailable — serving bundled seed content');

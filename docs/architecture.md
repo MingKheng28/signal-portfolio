@@ -8,8 +8,7 @@
 │  Next.js 15 App Router · React 19 Server Components                  │
 │  ├─ public site (14 sections, RSC data, client islands for motion)   │
 │  ├─ /resume  ATS render + print stylesheet                           │
-│  ├─ /career-lab  client tool, calls API, offline estimator fallback  │
-│  ├─ /dashboard   owner console, JWT or Clerk session                 │
+│  ├─ /dashboard   owner console (JWT or Clerk): content, GitHub, Lab  │
 │  └─ /api/*  OG image, resume json/txt/pdf proxy                      │
 └───────────────┬──────────────────────────────────────────────────────┘
                 │ HTTPS JSON  (NEXT_PUBLIC_API_BASE_URL)
@@ -67,34 +66,35 @@ never drift silently because the database read merges over the seed shape.
 
 ## Rendering strategy
 
-| Route                       | Strategy                       | Why                                          |
-| --------------------------- | ------------------------------ | -------------------------------------------- |
-| `/`                         | SSG + `revalidate = 300`       | Content changes rarely; ISR keeps it fresh   |
-| `/work`, `/work/[slug]`     | SSG via `generateStaticParams` | Ten known slugs                              |
-| `/blog`, `/blog/[slug]`     | SSG via `generateStaticParams` | Four known slugs                             |
-| `/resume`, `/github`        | SSG + revalidate               | Document-like, cacheable                     |
-| `/career-lab`, `/dashboard` | Static shell + client data     | Interactive, per-user                        |
-| `/api/og`                   | Dynamic route handler          | `ImageResponse`, per-title                   |
-| `/api/resume/pdf`           | Dynamic                        | Proxies the API, falls back to static export |
-| `/api/resume/json`, `/txt`  | Static route handlers          | Generated from content at build              |
+| Route                      | Strategy                       | Why                                          |
+| -------------------------- | ------------------------------ | -------------------------------------------- |
+| `/`                        | SSG + `revalidate = 300`       | Content changes rarely; ISR keeps it fresh   |
+| `/work`, `/work/[slug]`    | SSG via `generateStaticParams` | Ten known slugs                              |
+| `/blog`, `/blog/[slug]`    | SSG via `generateStaticParams` | Four known slugs                             |
+| `/resume`                  | SSG + revalidate               | Document-like, cacheable                     |
+| `/dashboard`               | Static shell + client data     | Interactive, per-user                        |
+| `/api/og`                  | Dynamic route handler          | `ImageResponse`, per-title                   |
+| `/api/resume/pdf`          | Dynamic                        | Proxies the API, falls back to static export |
+| `/api/resume/json`, `/txt` | Static route handlers          | Generated from content at build              |
 
-Server Components fetch; only motion, forms, filters, the 3D scene and the
-dashboard hydrate. `optimizePackageImports` covers `lucide-react`, `framer-motion`
-and `@react-three/drei`.
+Server Components fetch; only motion, forms, filters and the dashboard
+hydrate. `optimizePackageImports` covers `lucide-react` and `framer-motion`.
 
-## 3D lifecycle
+## The garden
 
-- `next/dynamic(..., { ssr: false })` keeps Three.js out of the server bundle.
-- WebGL support is probed once on mount; failure renders a procedural SVG poster.
-- `prefers-reduced-motion` zeroes spin and drift and slows packets.
-- One rAF loop (R3F's) drives node pulse, packet travel, dust rotation, group spin
-  and the camera rig. No component creates its own loop.
-- Geometry and materials are memoised; graph rebuilds only when `nodes`,
-  `linkDensity`, `palette` or `seed` change — not on every slider move.
-- `dpr` is capped by the quality control (1.0 / 1.6 / 2.0).
-- Environment light is baked once (`frames={1}`, resolution 128) from `Lightformer`s,
-  so there is no network HDR fetch and no per-frame cubemap render.
-- Buffers are disposed on unmount; `preserveDrawingBuffer` enables PNG export.
+- The homepage is cut-out photographs in layers. There is no canvas and no WebGL.
+- `lib/garden/layout.ts` is the planting plan. `components/garden/plant.tsx` turns it into `Plant`, `Ledge` (the
+  planted shelf across the top of a section) and `Wall` (plants beside the reading column, from 1280px up).
+- A plant is three nested boxes: where it stands, the breeze (a CSS animation), and the bend from a touch.
+  `lib/garden/sway.ts` writes the bend, and only while something moves. Scenes off screen do not animate.
+- Brightness filters go on the `<img>`, never on a box around it. A filter around something that moves is
+  recalculated on every frame.
+- Positions use scene units (`--u`), so a whole scene scales together.
+- The opening is switched on by a script in `<head>` (`lib/garden/intro.ts`), so without JavaScript the page is
+  simply visible. It waits at most 4 seconds for the leaves, any key, click or scroll skips it, and a CSS
+  animation lifts it after 9 seconds if the app never starts.
+- Scroll entrances use `Reveal`. Its `data-reveal` attribute lets CSS show the content
+  at once for reduced motion and print.
 
 ## Authentication
 

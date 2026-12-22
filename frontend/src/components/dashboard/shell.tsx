@@ -6,7 +6,7 @@ import { Activity, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
 import { Field, Input } from '@/components/ui/input';
-import { clientApi } from '@/lib/data';
+import { API_ENABLED, clientApi, setAccessTokenRefresher } from '@/lib/data';
 import { useLocale } from '@/lib/i18n';
 
 export interface Session {
@@ -48,13 +48,42 @@ export function useSession() {
     setSession(null);
   }, []);
 
+  // The refresh token rotates on every use, so parallel 401s must share one refresh.
+  useEffect(() => {
+    let inflight: Promise<string | null> | null = null;
+    setAccessTokenRefresher(() => {
+      inflight ??= clientApi<{ accessToken: string }>('/auth/refresh', { method: 'POST' })
+        .then(({ accessToken }) => {
+          const raw = window.localStorage.getItem(TOKEN_KEY);
+          const current = raw ? (JSON.parse(raw) as Session) : null;
+          if (!current) return null;
+          const next = { ...current, accessToken };
+          window.localStorage.setItem(TOKEN_KEY, JSON.stringify(next));
+          setSession(next);
+          return accessToken;
+        })
+        .catch(() => {
+          // The failed call already reports "Session expired"; just return to the sign-in form.
+          window.localStorage.removeItem(TOKEN_KEY);
+          setSession(null);
+          return null;
+        })
+        .finally(() => {
+          setTimeout(() => (inflight = null), 0);
+        });
+      return inflight;
+    });
+    return () => setAccessTokenRefresher(null);
+  }, []);
+
   return { session, ready, signIn, signOut, token: session?.accessToken ?? null };
 }
 
 export function SignIn({ onSignIn }: { onSignIn: (email: string, password: string) => Promise<unknown> }) {
   const { t } = useLocale();
-  const [email, setEmail] = useState('onosocobo124@gmail.com');
-  const [password, setPassword] = useState('ChangeMe!2026');
+  // Never prefill credentials: this form ships to production.
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,47 +105,56 @@ export function SignIn({ onSignIn }: { onSignIn: (email: string, password: strin
     <div className="mx-auto grid min-h-[70dvh] max-w-md place-items-center px-4 pt-[104px]">
       <Card className="w-full">
         <CardBody className="p-6">
-          <span className="grid h-11 w-11 place-items-center rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--accent)]">
+          <span className="grid h-11 w-11 place-items-center rounded-[var(--radius-leaf)] border border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--accent)]">
             <ShieldCheck className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight">{t('dashboard.signin')}</h1>
+          <h1 className="mt-4 font-display text-2xl">{t('dashboard.signin')}</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-dim)]">
             Owner access to content, messages, match reports and traffic. Credentials come from your{' '}
             <code className="font-mono text-[var(--accent)]">.env</code>.
           </p>
 
-          <form onSubmit={submit} className="mt-5 space-y-4">
-            <Field label={t('dashboard.email')}>
-              {(props) => (
-                <Input
-                  {...props}
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  autoComplete="username"
-                />
-              )}
-            </Field>
-            <Field label={t('dashboard.password')} error={error ?? undefined}>
-              {(props) => (
-                <Input
-                  {...props}
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                />
-              )}
-            </Field>
-            <Button type="submit" size="lg" className="w-full" disabled={busy}>
-              <Activity className="h-4 w-4" />
-              {busy ? 'Signing in…' : t('dashboard.signin')}
-            </Button>
-          </form>
+          {API_ENABLED ? (
+            <form onSubmit={submit} className="mt-5 space-y-4">
+              <Field label={t('dashboard.email')}>
+                {(props) => (
+                  <Input
+                    {...props}
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="username"
+                  />
+                )}
+              </Field>
+              <Field label={t('dashboard.password')} error={error ?? undefined}>
+                {(props) => (
+                  <Input
+                    {...props}
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                  />
+                )}
+              </Field>
+              <Button type="submit" size="lg" className="w-full" disabled={busy}>
+                <Activity className="h-4 w-4" />
+                {busy ? 'Signing in…' : t('dashboard.signin')}
+              </Button>
+            </form>
+          ) : (
+            <p className="mt-5 text-[13.5px] leading-relaxed text-[var(--text-muted)]" role="status">
+              {t('dashboard.noApi')}
+            </p>
+          )}
 
-          <p className="mt-4 rounded-[8px] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5 font-mono text-[11px] leading-relaxed text-[var(--text-faint)]">
-            Seeded owner: {email} / ChangeMe!2026 — change ADMIN_PASSWORD in .env before deploying.
-          </p>
+          {process.env.NODE_ENV === 'development' ? (
+            <p className="mt-4 rounded-[8px] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5 text-[12.5px] leading-relaxed text-[var(--text-dim)]">
+              Local development: sign in with <code className="font-mono">ADMIN_EMAIL</code> and{' '}
+              <code className="font-mono">ADMIN_PASSWORD</code> from <code className="font-mono">.env</code>.
+            </p>
+          ) : null}
         </CardBody>
       </Card>
     </div>
@@ -140,15 +178,13 @@ export function DashboardHeader({
           <Activity className="h-4 w-4 text-[var(--accent)]" />
           <span className="mono-label !text-[var(--accent)]">Owner console</span>
         </div>
-        <h1 className="mt-2 font-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold tracking-[-0.03em]">
-          {t('dashboard.title')}
-        </h1>
+        <h1 className="mt-2 font-display text-[clamp(1.8rem,4vw,2.6rem)]">{t('dashboard.title')}</h1>
       </div>
       <div className="flex items-center gap-3">
         {children}
         <div className="hidden text-right sm:block">
           <div className="text-[13px] font-medium text-[var(--text)]">{session.user.name}</div>
-          <div className="font-mono text-[11px] text-[var(--text-faint)]">
+          <div className="font-mono text-[12.5px] text-[var(--text-faint)]">
             {session.user.email} · {session.user.role}
           </div>
         </div>

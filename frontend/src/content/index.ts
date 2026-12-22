@@ -4,6 +4,9 @@ export type Locale = 'en' | 'vi';
 
 export interface Profile {
   fullName: string;
+  /** The part of the full name people are called by; set large in the hero. */
+  givenName?: string;
+  nickname?: string;
   handle: string;
   headline: string;
   headlineVi: string;
@@ -28,9 +31,10 @@ export interface Profile {
   siteUrl: string;
   languages: { name: string; nameVi: string; level: string; levelVi: string }[];
   interests: string[];
+  interestsVi?: string[];
   values: { title: string; titleVi: string; body: string; bodyVi: string }[];
   funFacts: string[];
-  nowItems: { label: string; labelVi: string; value: string }[];
+  nowItems: { label: string; labelVi: string; value: string; valueVi?: string }[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -74,12 +78,16 @@ export interface Experience {
 export interface Education {
   id: string;
   institution: string;
+  institutionVi?: string;
   degree: string;
+  degreeVi?: string;
   field: string;
+  fieldVi?: string;
   location: string;
   startDate: string;
   endDate: string | null;
-  grade: string;
+  grade: string | null;
+  gradeVi?: string;
   highlights: string[];
 }
 
@@ -141,7 +149,9 @@ export interface Post {
 export interface Certification {
   id: string;
   name: string;
+  nameVi?: string;
   issuer: string;
+  issuerVi?: string;
   issuerUrl: string;
   credentialId: string;
   credentialUrl: string;

@@ -1,4 +1,5 @@
 import type { Content } from '@/content';
+import { withoutMarks, yearRange } from '@/lib/utils';
 
 const arr = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : []);
 
@@ -41,6 +42,7 @@ export function toJsonResume(content: Content) {
       studyType: e.degree,
       startDate: e.startDate.slice(0, 10),
       endDate: e.endDate ? e.endDate.slice(0, 10) : '',
+      ...(e.grade?.startsWith('GPA') ? { score: e.grade.replace('GPA ', '') } : {}),
       courses: arr(e.highlights),
     })),
     skills: content.skills.map((s) => ({
@@ -87,12 +89,15 @@ export function toPlainText(content: Content): string {
 
   lines.push('SKILLS', rule);
   const grouped = new Map<string, string[]>();
+  const familiar = content.skills.filter((s) => s.level === 'LEARNING').map((s) => s.name);
   for (const skill of content.skills) {
+    if (skill.level === 'LEARNING') continue;
     const list = grouped.get(skill.category) ?? [];
     list.push(skill.name);
     grouped.set(skill.category, list);
   }
   for (const [category, names] of grouped) lines.push(`${category}: ${names.join(', ')}`);
+  if (familiar.length) lines.push(`Familiar with: ${familiar.join(', ')}`);
   lines.push('');
 
   lines.push('EXPERIENCE', rule);
@@ -100,7 +105,8 @@ export function toPlainText(content: Content): string {
     lines.push(`${e.role} | ${e.company}`);
     lines.push(`${monthYear(e.startDate)} - ${e.endDate ? monthYear(e.endDate) : 'Present'} | ${e.location}`);
     for (const h of arr(e.highlights)) lines.push(`- ${h}`);
-    lines.push(`Technologies: ${arr(e.stack).join(', ')}`, '');
+    if (arr(e.stack).length) lines.push(`Technologies: ${arr(e.stack).join(', ')}`);
+    lines.push('');
   }
 
   lines.push('PROJECTS', rule);
@@ -115,13 +121,15 @@ export function toPlainText(content: Content): string {
   lines.push('EDUCATION', rule);
   for (const e of content.education) {
     lines.push(`${e.institution} | ${e.degree} | ${e.field}`);
-    lines.push(`${monthYear(e.startDate)} - ${e.endDate ? monthYear(e.endDate) : 'Present'}`, '');
+    lines.push([yearRange(e.startDate, e.endDate), e.grade].filter(Boolean).join(' | '), '');
   }
 
-  lines.push('CERTIFICATIONS', rule);
-  for (const c of content.certifications) lines.push(`${c.name} | ${c.issuer} | ${monthYear(c.issuedAt)}`);
+  lines.push('AWARDS AND CERTIFICATIONS', rule);
+  for (const c of content.certifications)
+    lines.push([c.name, c.issuer, new Date(c.issuedAt).getUTCFullYear()].filter(Boolean).join(' | '));
   lines.push('', 'LANGUAGES', rule);
   for (const l of p.languages) lines.push(`${l.name}: ${l.level}`);
 
-  return lines.join('\n');
+  // Older parsers drop or garble Vietnamese letters, so this export is plain Latin throughout.
+  return withoutMarks(lines.join('\n'));
 }

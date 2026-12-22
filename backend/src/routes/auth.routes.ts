@@ -2,7 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { env } from '../config/env.js';
+import { DEFAULT_ADMIN_PASSWORD, env } from '../config/env.js';
 import { asyncHandler, created, ok, parse } from '../lib/http.js';
 import { conflict, unauthorized } from '../lib/errors.js';
 import { prisma, databaseHealthyCached } from '../lib/prisma.js';
@@ -70,6 +70,12 @@ authRouter.post(
   authLimiter,
   asyncHandler(async (req, res) => {
     const { email, password } = parse(loginSchema, req.body);
+    // The default is public (it shipped in the README), so it never opens production,
+    // even for an account that was seeded with it before the password was rotated.
+    if (env.isProd && password === DEFAULT_ADMIN_PASSWORD) {
+      logger.warn({ email }, 'Login refused: default admin password used in production');
+      throw unauthorized('Invalid email or password');
+    }
     const dbUp = await databaseHealthyCached();
 
     if (dbUp) {

@@ -1,130 +1,173 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Github, Globe, Star, GitFork, Layers } from 'lucide-react';
+import { ArrowUpRight, Github, Globe } from 'lucide-react';
+import { Ledge, Wall } from '@/components/garden/plant';
 import { Section } from '@/components/ui/section';
-import { Badge } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/controls';
-import { ProjectArt } from '@/components/ui/project-art';
-import { useLocale } from '@/lib/i18n';
+import { PlantPhoto } from '@/components/ui/botanical';
+import { useLocale, type DictKey } from '@/lib/i18n';
+import { plantFor } from '@/lib/plants';
+import { cn } from '@/lib/utils';
 import { localized, type Project } from '@/content';
 
-const STATUS_TONE: Record<string, 'success' | 'warning' | 'neutral' | 'data'> = {
-  SHIPPED: 'success',
-  IN_PROGRESS: 'warning',
-  ARCHIVED: 'neutral',
-  CONCEPT: 'data',
-};
+/** Growth stage for a project status; the wording carries the plain status too. */
+export function Stage({ status, className }: { status: Project['status']; className?: string }) {
+  const { t } = useLocale();
+  return (
+    <span className={cn('text-[12.5px] text-[var(--text-dim)]', className)}>
+      {t(`stage.${status}` as DictKey)}
+    </span>
+  );
+}
 
-export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+export function ProjectCard({
+  project,
+  index = 0,
+  large = false,
+}: {
+  project: Project;
+  index?: number;
+  /** The lead project: twice the width and height of the others. */
+  large?: boolean;
+}) {
   const { t, locale } = useLocale();
+  const shown = large ? 6 : 3;
   return (
     <motion.article
       layout
+      data-reveal
       initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
       exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.16, 1, 0.3, 1] }}
-      className="panel group relative flex flex-col overflow-hidden rounded-[12px] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_30px_70px_-40px_var(--glow)]"
+      transition={{ duration: 0.6, delay: Math.min(index * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+      className={cn(
+        'group relative flex flex-col overflow-hidden rounded-[22px_22px_22px_5px] bg-[var(--surface)] shadow-[var(--shadow-instrument)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]',
+        large && 'sm:col-span-2 lg:row-span-2',
+      )}
     >
-      <Link
-        href={`/work/${project.slug}`}
-        className="relative block aspect-[2/1] overflow-hidden border-b border-[var(--line)]"
-      >
-        <ProjectArt
-          project={project}
-          className="h-full w-full transition-transform duration-700 group-hover:scale-[1.06]"
+      <div className={cn('jar', large ? 'min-h-[250px] flex-1 lg:min-h-[400px]' : 'h-[190px]')}>
+        {large ? (
+          <>
+            <PlantPhoto name="calathea-2" className="jar-plant bottom-[14%] left-[-7%] w-[46%]" />
+            <PlantPhoto name="anthurium-3" className="jar-plant right-[-9%] bottom-[13%] w-[60%]" />
+          </>
+        ) : null}
+        <PlantPhoto
+          name={plantFor(project.order)}
+          className={cn(
+            'jar-plant jar-lead inset-x-0 mx-auto object-bottom',
+            large ? 'bottom-[10%] h-[80%] w-[78%]' : 'bottom-[13%] h-[78%] w-[86%]',
+          )}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-950)] via-transparent to-transparent opacity-70" />
-        <div className="absolute top-3 left-3 flex gap-1.5">
-          <Badge tone={STATUS_TONE[project.status] ?? 'neutral'}>{project.status.replace('_', ' ')}</Badge>
-          {project.featured ? <Badge tone="signal">{t('work.featured')}</Badge> : null}
-        </div>
-        <div className="absolute right-3 bottom-3 flex items-center gap-2 font-mono text-[10px] text-[var(--color-ink-200)]">
-          {project.stars > 0 ? (
-            <span className="flex items-center gap-1">
-              <Star className="h-3 w-3" />
-              {project.stars}
-            </span>
-          ) : null}
-          {project.forks > 0 ? (
-            <span className="flex items-center gap-1">
-              <GitFork className="h-3 w-3" />
-              {project.forks}
-            </span>
-          ) : null}
-          <span className="flex items-center gap-1">
-            <Layers className="h-3 w-3" />
-            {project.stack.length}
-          </span>
-        </div>
-      </Link>
+        <Image
+          src="/garden/ledges/moss.webp"
+          alt=""
+          width={2400}
+          height={800}
+          sizes={large ? '1100px' : '760px'}
+          className="jar-moss"
+          style={{ left: `${-(((index * 37) % 60) + (large ? 10 : 20))}%` }}
+        />
+      </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-display text-[17px] leading-snug font-semibold tracking-tight">
-          <Link href={`/work/${project.slug}`} className="transition-colors hover:text-[var(--accent)]">
+      <div className={cn('flex flex-col p-5', large ? 'sm:p-7' : 'flex-1')}>
+        <h3
+          className={cn(
+            'font-display leading-snug',
+            large ? 'text-[clamp(1.5rem,3vw,2.1rem)]' : 'text-[20px]',
+          )}
+        >
+          <Link
+            href={`/work/${project.slug}`}
+            className="transition-colors group-hover:text-[var(--accent)] after:absolute after:inset-0"
+          >
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-[var(--text-dim)]">
+        <p className={cn('mt-1 text-[var(--text-dim)]', large ? 'text-[16px]' : 'truncate text-[14px]')}>
           {localized(project as never, 'tagline', locale)}
         </p>
 
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
-          {project.stack.slice(0, 5).map((tech) => (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.stack.slice(0, shown).map((tech) => (
             <span key={tech} className="chip">
               {tech}
             </span>
           ))}
-          {project.stack.length > 5 ? <span className="chip">+{project.stack.length - 5}</span> : null}
+          {project.stack.length > shown ? (
+            <span className="chip">+{project.stack.length - shown}</span>
+          ) : null}
         </div>
 
-        <div className="mt-4 flex items-center gap-2 border-t border-[var(--line)] pt-3.5">
-          <Button asChild size="sm" variant="outline" className="flex-1">
-            <Link href={`/work/${project.slug}`}>
-              {t('work.case')}
-              <ArrowUpRight className="h-3 w-3" />
-            </Link>
-          </Button>
-          {project.repoUrl ? (
-            <Button asChild size="iconSm" variant="ghost" title={t('work.repo')}>
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`${project.title} repository`}
-              >
-                <Github className="h-3.5 w-3.5" />
-              </a>
-            </Button>
-          ) : null}
-          {project.liveUrl && project.liveUrl !== '/' ? (
-            <Button asChild size="iconSm" variant="ghost" title={t('work.live')}>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`${project.title} live site`}
-              >
-                <Globe className="h-3.5 w-3.5" />
-              </a>
-            </Button>
-          ) : null}
+        <dl className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1">
+          {project.metrics.slice(0, 2).map((metric) => (
+            <div key={metric.label}>
+              <dt className="text-[12px] text-[var(--text-dim)]">{metric.label}</dt>
+              <dd className="font-mono text-[12.5px] text-[var(--text)] tabular-nums">{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3.5">
+          <Stage status={project.status} />
+          {/* Above the card-wide link */}
+          <div className="relative z-10 flex shrink-0 gap-1">
+            {project.repoUrl ? (
+              <Button asChild size="icon" variant="ghost" title={t('work.repo')}>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`${project.title}: ${t('work.repo')}`}
+                >
+                  <Github className="h-3.5 w-3.5" />
+                </a>
+              </Button>
+            ) : null}
+            {project.liveUrl && project.liveUrl !== '/' ? (
+              <Button asChild size="icon" variant="ghost" title={t('work.live')}>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`${project.title}: ${t('work.live')}`}
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                </a>
+              </Button>
+            ) : null}
+          </div>
         </div>
       </div>
     </motion.article>
   );
 }
 
-export function Work({ projects, limit }: { projects: Project[]; limit?: number }) {
+export function Work({
+  projects,
+  limit,
+  heading = 'h2',
+}: {
+  projects: Project[];
+  limit?: number;
+  heading?: 'h1' | 'h2';
+}) {
   const { t } = useLocale();
   const [tag, setTag] = useState('all');
   const [sort, setSort] = useState('featured');
 
-  const tags = useMemo(() => ['all', ...new Set(projects.flatMap((p) => p.tags))], [projects]);
+  const tags = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const value of projects.flatMap((p) => p.tags)) counts.set(value, (counts.get(value) ?? 0) + 1);
+    // The homepage shows only tags that group projects; /work lists every tag.
+    return ['all', ...[...counts].filter(([, n]) => !limit || n > 1).map(([value]) => value)];
+  }, [projects, limit]);
 
   const visible = useMemo(() => {
     let list = tag === 'all' ? projects : projects.filter((p) => p.tags.includes(tag));
@@ -143,52 +186,80 @@ export function Work({ projects, limit }: { projects: Project[]; limit?: number 
   return (
     <Section
       id="work"
+      heading={heading}
       kicker={t('section.workKicker')}
       title={t('section.work')}
-      tone="data"
-      intro="Ten systems, each with the problem it solved and the failure paths it survives. Case studies include the architecture, not just the screenshot."
+      intro={t('work.intro')}
+      scenery={
+        limit ? (
+          <>
+            <Ledge name="fern" />
+            <Wall name="work" />
+          </>
+        ) : undefined
+      }
       aside={
         <div className="flex flex-wrap items-center gap-2">
-          <Select
-            label={t('work.filter')}
-            value={tag}
-            onChange={setTag}
-            options={tags.map((value) => ({ value, label: value === 'all' ? t('work.all') : value }))}
-          />
-          <Select
-            label={t('work.sort')}
-            value={sort}
-            onChange={setSort}
-            options={[
-              { value: 'featured', label: t('work.sortFeatured') },
-              { value: 'recent', label: t('work.sortRecent') },
-              { value: 'name', label: t('work.sortName') },
-            ]}
-          />
+          {limit && projects.length > limit ? (
+            <Button asChild size="sm" variant="outline">
+              <Link href="/work">
+                {t('work.all')} ({projects.length})
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : null}
+          {/* The homepage shows the three featured projects; sorting and filters live on /work. */}
+          {limit ? null : (
+            <Select
+              label={t('work.sort')}
+              value={sort}
+              onChange={setSort}
+              options={[
+                { value: 'featured', label: t('work.sortFeatured') },
+                { value: 'recent', label: t('work.sortRecent') },
+                { value: 'name', label: t('work.sortName') },
+              ]}
+            />
+          )}
         </div>
       }
     >
-      <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {limit ? null : (
+        <div role="group" aria-label={t('work.filter')} className="mb-6 flex flex-wrap gap-2">
+          {tags.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={tag === value}
+              onClick={() => setTag(value)}
+              className={cn(
+                'rounded-full border px-3 py-1 text-[13px] transition-colors duration-200',
+                tag === value
+                  ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_10%,var(--surface))] text-[var(--accent)]'
+                  : 'border-[var(--line-strong)] text-[var(--text-dim)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+              )}
+            >
+              {value === 'all' ? t('work.all') : value}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={i}
+              large={Boolean(limit) && i === 0 && visible.length > 2}
+            />
           ))}
         </AnimatePresence>
       </motion.div>
 
       {visible.length === 0 ? (
-        <p className="py-12 text-center font-mono text-[13px] text-[var(--text-dim)]">{t('work.empty')}</p>
-      ) : null}
-
-      {limit && projects.length > limit ? (
-        <div className="mt-8 flex justify-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/work">
-              {t('work.all')} ({projects.length})
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+        <p className="py-12 text-center text-[14px] text-[var(--text-dim)]">{t('work.empty')}</p>
       ) : null}
     </Section>
   );

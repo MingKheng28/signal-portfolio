@@ -35,6 +35,7 @@ const schema = z.object({
   JWT_AUDIENCE: z.string().default('signal-web'),
 
   ADMIN_EMAIL: z.string().default('admin@signal.local'),
+  // Local development default only; production refuses it (see productionSecretProblems).
   ADMIN_PASSWORD: z.string().default('ChangeMe!2026'),
   ADMIN_NAME: z.string().default('Portfolio Owner'),
 
@@ -60,7 +61,7 @@ const schema = z.object({
 
   MAIL_PROVIDER: z.enum(['console', 'resend', 'smtp']).default('console'),
   RESEND_API_KEY: z.string().default(''),
-  MAIL_FROM: z.string().default('SIGNAL <noreply@signal.local>'),
+  MAIL_FROM: z.string().default('Portfolio <noreply@signal.local>'),
   MAIL_TO: z.string().default(''),
   SMTP_HOST: z.string().default(''),
   SMTP_PORT: int(587),
@@ -76,6 +77,15 @@ const schema = z.object({
   STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
   UPLOAD_DIR: z.string().default('./uploads'),
   MAX_UPLOAD_MB: int(10),
+  // S3-compatible object storage (Neon, R2, MinIO, AWS). Used when STORAGE_DRIVER=s3.
+  S3_ENDPOINT: z.string().default(''),
+  S3_REGION: z.string().default('auto'),
+  S3_BUCKET: z.string().default(''),
+  S3_ACCESS_KEY_ID: z.string().default(''),
+  S3_SECRET_ACCESS_KEY: z.string().default(''),
+  // Set only for a publicly readable bucket/CDN; otherwise files are served through the API.
+  S3_PUBLIC_BASE_URL: z.string().default(''),
+  S3_FORCE_PATH_STYLE: bool(true),
 
   ANALYTICS_SALT: z.string().default('dev-analytics-salt'),
   SANITY_API_TOKEN: z.string().default(''),
@@ -92,6 +102,33 @@ if (!parsed.success) {
 }
 
 const raw = parsed.data;
+
+/** Published in the repo history, so it must never work in production. */
+export const DEFAULT_ADMIN_PASSWORD = 'ChangeMe!2026';
+
+/** Values anyone can read in this repository: refuse to serve production with them. */
+export function productionSecretProblems(values: typeof raw): string[] {
+  const problems: string[] = [];
+  const weakSecret = (v: string) => v.length < 32 || /^(change[-_]?me|dev[-_]only)/i.test(v);
+  if (weakSecret(values.JWT_ACCESS_SECRET)) problems.push('JWT_ACCESS_SECRET');
+  if (weakSecret(values.JWT_REFRESH_SECRET)) problems.push('JWT_REFRESH_SECRET');
+  if (values.JWT_ACCESS_SECRET === values.JWT_REFRESH_SECRET) problems.push('JWT secrets must differ');
+  if (values.ADMIN_PASSWORD === DEFAULT_ADMIN_PASSWORD || values.ADMIN_PASSWORD.length < 12)
+    problems.push('ADMIN_PASSWORD');
+  if (/^(change[-_]?me|dev[-_])/i.test(values.ANALYTICS_SALT) || values.ANALYTICS_SALT.length < 16)
+    problems.push('ANALYTICS_SALT');
+  return problems;
+}
+
+if (raw.NODE_ENV === 'production') {
+  const problems = productionSecretProblems(raw);
+  if (problems.length) {
+    throw new Error(
+      `Refusing to start in production with default or weak secrets: ${problems.join(', ')}. ` +
+        'Generate new values (e.g. `openssl rand -base64 48`) and set them in the deployment environment.',
+    );
+  }
+}
 
 export const env = {
   ...raw,

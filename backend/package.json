@@ -2,7 +2,7 @@
   "name": "@signal/backend",
   "version": "1.0.0",
   "private": true,
-  "description": "SIGNAL API — Express 5 + Prisma 6 + PostgreSQL, GitHub intelligence and ATS match engine.",
+  "description": "Portfolio API — Express 5 + Prisma 6 + PostgreSQL, GitHub intelligence and ATS match engine.",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
@@ -19,12 +19,14 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx --env-file=../.env prisma/seed.ts",
     "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset --force"
+    "db:reset": "prisma migrate reset --force",
+    "admin:password": "tsx --env-file=../.env prisma/set-admin-password.ts"
   },
   "prisma": {
     "seed": "tsx --env-file=../.env prisma/seed.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1195.0",
     "@prisma/client": "6.19.3",
     "bcryptjs": "^3.0.2",
     "compression": "^1.8.0",
@@ -37,11 +39,11 @@
     "jose": "^6.0.11",
     "multer": "^2.0.1",
     "node-cron": "^4.2.1",
-    "nodemailer": "^7.0.3",
+    "nodemailer": "^10.6.10",
     "pdfkit": "^0.17.1",
     "pino": "^9.6.0",
     "pino-http": "^10.4.0",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/compression": "^1.7.5",
@@ -50,7 +52,6 @@
     "@types/express": "^5.0.1",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.13.10",
-    "@types/nodemailer": "^6.4.17",
     "@types/pdfkit": "^0.13.9",
     "@types/supertest": "^6.0.2",
     "eslint": "^9.22.0",

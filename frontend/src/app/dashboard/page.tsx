@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Dashboard } from '@/components/dashboard/dashboard';
 
 export const metadata: Metadata = {
-  title: 'Dashboard — owner console',
+  title: 'Dashboard',
   description: 'Manage portfolio content, messages, career match reports and traffic.',
   robots: { index: false, follow: false },
 };

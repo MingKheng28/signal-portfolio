@@ -1,25 +1,22 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-const clerkEnabled = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+type Handler = (req: NextRequest, evt: unknown) => Promise<Response>;
+let clerk: Handler | null = null;
 
 /**
- * Clerk middleware is only instantiated when a publishable key exists, so the
- * default deployment runs on the built-in JWT session with zero Clerk config.
+ * Clerk runs only when a publishable key exists at build time. CLERK_ENABLED is
+ * inlined by next.config, so without a key the Clerk import sits in a dead branch
+ * and is left out of the bundle: the default deployment uses the built-in JWT session.
  */
-let handler: ((req: NextRequest, evt: unknown) => Promise<Response>) | null = null;
-
-async function getHandler() {
-  if (!handler) {
-    const { clerkMiddleware } = await import('@clerk/nextjs/server');
-    handler = clerkMiddleware() as unknown as typeof handler;
-  }
-  return handler!;
-}
-
 export default async function middleware(request: NextRequest, event: unknown) {
-  if (!clerkEnabled) return NextResponse.next();
-  const fn = await getHandler();
-  return fn(request, event);
+  if (process.env.CLERK_ENABLED) {
+    if (!clerk) {
+      const { clerkMiddleware } = await import('@clerk/nextjs/server');
+      clerk = clerkMiddleware() as unknown as Handler;
+    }
+    return clerk(request, event);
+  }
+  return NextResponse.next();
 }
 
 export const config = {

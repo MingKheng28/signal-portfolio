@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
 import { SiteNav } from '@/components/site/nav';
@@ -7,12 +7,14 @@ import { SiteFooter } from '@/components/site/footer';
 import { ConsentBanner } from '@/components/site/consent';
 import { AnalyticsScripts } from '@/components/site/analytics';
 import { getContent } from '@/lib/data';
+import { INTRO_SCRIPT } from '@/lib/garden/intro';
+import { T } from '@/lib/i18n';
 import { personSchema, websiteSchema } from '@/lib/seo';
 
-const display = Space_Grotesk({
+const display = Bricolage_Grotesque({
   subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
+  axes: ['opsz', 'wdth'],
+  variable: '--font-bricolage',
   display: 'swap',
 });
 const body = Be_Vietnam_Pro({
@@ -36,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: { default: p.seoTitle, template: `%s · ${p.fullName}` },
     description: p.seoDescription,
-    applicationName: 'SIGNAL',
+    applicationName: `${p.fullName} — Portfolio`,
     authors: [{ name: p.fullName, url: `https://github.com/${p.githubHandle}` }],
     creator: p.fullName,
     keywords: [
@@ -51,14 +53,18 @@ export async function generateMetadata(): Promise<Metadata> {
       'resume',
       'ATS',
       p.fullName,
+      ...(p.nickname ? [p.nickname] : []),
     ],
-    alternates: { canonical: '/', types: { 'application/json': '/api/resume/json' } },
+    alternates: {
+      canonical: '/',
+      types: { 'application/json': '/api/resume/json', 'application/rss+xml': '/feed.xml' },
+    },
     openGraph: {
       type: 'profile',
       title: p.seoTitle,
       description: p.seoDescription,
       url: siteUrl,
-      siteName: 'SIGNAL',
+      siteName: `${p.fullName} — Portfolio`,
       locale: 'en_US',
       alternateLocale: 'vi_VN',
       images: [{ url: '/api/og', width: 1200, height: 630, alt: `${p.fullName} — ${p.role}` }],
@@ -68,7 +74,6 @@ export async function generateMetadata(): Promise<Metadata> {
       title: p.seoTitle,
       description: p.seoDescription,
       images: ['/api/og'],
-      creator: `@${p.handle}`,
     },
     robots: {
       index: true,
@@ -87,13 +92,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#05080c' },
-    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
-  ],
+  // The site ignores the OS scheme and opens in light, so browser chrome does too.
+  themeColor: '#f2f8f2',
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'dark light',
+  colorScheme: 'light dark',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -105,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema(content.profile, content.socials)) }}
@@ -113,14 +117,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema(content.profile)) }}
         />
+        {/* Scroll entrances start hidden. Without scripts nothing would show them. */}
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body className="min-h-dvh antialiased">
         <Providers>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-[var(--accent-ink)]"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--accent-ink)]"
           >
-            Skip to content
+            <T k="nav.skip" />
           </a>
           <SiteNav profile={content.profile} />
           <main id="main">{children}</main>

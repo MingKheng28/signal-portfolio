@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 import {
   Activity,
@@ -9,10 +10,12 @@ import {
   Eye,
   FileText,
   Github,
+  Image as ImageIcon,
   Inbox,
   Mail,
   RefreshCw,
   Settings2,
+  Sparkles,
   Target,
   Trash2,
   Users,
@@ -23,6 +26,7 @@ import { Badge, Card, CardBody, CardHeader, CardTitle, Progress, StatTile } from
 import { Select, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/controls';
 import { BarChart, Sparkline } from '@/components/ui/charts';
 import { ContentManager, RESOURCES } from './content-manager';
+import { MediaLibrary } from './media-library';
 import { DashboardHeader, SignIn, useSession } from './shell';
 import {
   ClerkSessionBridge,
@@ -30,8 +34,10 @@ import {
   clerkEnabled,
   type ClerkSession,
 } from '@/components/auth/clerk-session';
-import { clientApi } from '@/lib/data';
+import { clientApi, type GithubAnalytics } from '@/lib/data';
+import type { Content } from '@/content';
 import { useLocale } from '@/lib/i18n';
+import { deleteWithUndo } from '@/lib/undo';
 import { formatDate, relativeTime } from '@/lib/utils';
 import type { MatchResultPayload } from '@/lib/match-types';
 
@@ -58,6 +64,31 @@ const MESSAGE_TONE: Record<string, 'success' | 'warning' | 'data' | 'neutral' | 
   SPAM: 'danger',
 };
 
+const TABS = [
+  'overview',
+  'content',
+  'messages',
+  'reports',
+  'media',
+  'github',
+  'career',
+  'traffic',
+  'settings',
+];
+
+function TabLoading() {
+  const { t } = useLocale();
+  return <p className="py-16 text-center text-[12.5px] text-[var(--text-faint)]">{t('common.loading')}</p>;
+}
+
+// Owner-only tools, loaded when their tab opens so they stay out of the public bundles.
+const GithubSection = dynamic(() => import('@/components/sections/github').then((m) => m.GithubSection), {
+  loading: TabLoading,
+});
+const CareerLab = dynamic(() => import('@/components/career/career-lab').then((m) => m.CareerLab), {
+  loading: TabLoading,
+});
+
 export function Dashboard() {
   const { t } = useLocale();
   const { session: localSession, ready, signIn, signOut, token: localToken } = useSession();
@@ -71,6 +102,34 @@ export function Dashboard() {
   const [reports, setReports] = useState<Record<string, any>[]>([]);
   const [messageFilter, setMessageFilter] = useState('all');
   const [busy, setBusy] = useState(false);
+  const [githubData, setGithubData] = useState<GithubAnalytics | null>(null);
+  const [labContent, setLabContent] = useState<Content | null>(null);
+
+  // /github and /career-lab redirect here with ?tab=; keep the open tab in the URL.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('tab');
+    if (requested && TABS.includes(requested)) setTab(requested);
+  }, []);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (tab === 'overview') url.searchParams.delete('tab');
+    else url.searchParams.set('tab', tab);
+    window.history.replaceState(window.history.state, '', url);
+  }, [tab]);
+
+  useEffect(() => {
+    if (!session) return;
+    if (tab === 'github' && !githubData) {
+      clientApi<GithubAnalytics>('/github/analytics')
+        .then(setGithubData)
+        .catch(() => toast.error(t('github.refreshFailed')));
+    }
+    if (tab === 'career' && !labContent) {
+      clientApi<Content>('/content')
+        .then(setLabContent)
+        .catch((err: Error) => toast.error(err.message));
+    }
+  }, [tab, session, githubData, labContent, t]);
 
   const loadOverview = useCallback(async () => {
     if (!token) return;
@@ -161,7 +220,7 @@ export function Dashboard() {
 
   if (!clerkEnabled && !ready)
     return (
-      <div className="grid min-h-[60dvh] place-items-center font-mono text-[12px] text-[var(--text-faint)]">
+      <div className="grid min-h-[60dvh] place-items-center text-[12.5px] text-[var(--text-faint)]">
         {t('common.loading')}
       </div>
     );
@@ -178,7 +237,7 @@ export function Dashboard() {
   const counts = overview?.counts;
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pt-[104px] pb-20 sm:px-6 lg:px-10">
+    <div className="mx-auto max-w-[1240px] px-4 pt-[104px] pb-20 sm:px-6">
       {clerkEnabled ? <ClerkSessionBridge onSession={setClerkSession} /> : null}
       <DashboardHeader session={session} onSignOut={signOut}>
         <Button size="sm" variant="outline" onClick={loadOverview}>
@@ -188,8 +247,8 @@ export function Dashboard() {
       </DashboardHeader>
 
       {overview && !overview.database ? (
-        <div className="mt-5 flex items-start gap-2.5 rounded-[10px] border border-[var(--color-forge-500)] bg-[color-mix(in_srgb,var(--color-forge-500)_10%,transparent)] px-4 py-3">
-          <Database className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-forge-400)]" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-[var(--radius-leaf)] border border-[var(--warning)] bg-[color-mix(in_srgb,var(--warning)_10%,transparent)] px-4 py-3">
+          <Database className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning-ink)]" />
           <p className="text-[12.5px] leading-relaxed text-[var(--text-muted)]">
             {t('dashboard.seedNotice')}
           </p>
@@ -214,6 +273,18 @@ export function Dashboard() {
           <TabsTrigger value="reports">
             <Target className="mr-1.5 inline h-3 w-3" />
             {t('dashboard.reports')}
+          </TabsTrigger>
+          <TabsTrigger value="media">
+            <ImageIcon className="mr-1.5 inline h-3 w-3" />
+            {t('dashboard.media')}
+          </TabsTrigger>
+          <TabsTrigger value="github">
+            <Github className="mr-1.5 inline h-3 w-3" />
+            {t('nav.github')}
+          </TabsTrigger>
+          <TabsTrigger value="career">
+            <Sparkles className="mr-1.5 inline h-3 w-3" />
+            {t('nav.lab')}
           </TabsTrigger>
           <TabsTrigger value="traffic">
             <BarChart3 className="mr-1.5 inline h-3 w-3" />
@@ -253,31 +324,25 @@ export function Dashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-[var(--accent)]" />
-                  Traffic · last 30 days
+                  Traffic, last 30 days
                 </CardTitle>
-                <span className="font-mono text-[10.5px] text-[var(--text-faint)]">
-                  {overview?.traffic.events ?? 0} events · {overview?.traffic.visitors ?? 0} visitors
+                <span className="text-[12.5px] text-[var(--text-dim)]">
+                  {overview?.traffic.events ?? 0} events, {overview?.traffic.visitors ?? 0} visitors
                 </span>
               </CardHeader>
               <CardBody>
                 {overview?.traffic.daily.length ? (
                   <>
-                    <Sparkline values={overview.traffic.daily.map((d) => d.count)} height={64} />
+                    <Sparkline
+                      values={overview.traffic.daily.map((d) => d.count)}
+                      label="Events per day, last 30 days"
+                      height={64}
+                    />
                     <div className="mt-4">
                       <BarChart
-                        data={overview.traffic.topPaths.slice(0, 8).map((p, i) => ({
+                        data={overview.traffic.topPaths.slice(0, 8).map((p) => ({
                           name: p.path === '/' ? 'home' : p.path.replace(/^\//, '').slice(0, 12),
                           value: p.count,
-                          color: [
-                            'var(--color-signal-400)',
-                            'var(--color-flux-400)',
-                            'var(--color-data-400)',
-                            'var(--color-pulse-400)',
-                            'var(--color-forge-400)',
-                            'var(--color-verify-400)',
-                            'var(--color-alert-400)',
-                            'var(--color-signal-600)',
-                          ][i % 8]!,
                           hint: p.path,
                         }))}
                         max={Math.max(...overview.traffic.topPaths.map((p) => p.count), 1)}
@@ -287,7 +352,7 @@ export function Dashboard() {
                   </>
                 ) : (
                   <p className="py-8 text-center text-[13px] text-[var(--text-dim)]">
-                    No events yet — browse the site to generate first-party analytics.
+                    No events yet. Browse the site to record some.
                   </p>
                 )}
               </CardBody>
@@ -304,7 +369,7 @@ export function Dashboard() {
                 {overview?.github ? (
                   <>
                     <div className="flex items-baseline justify-between">
-                      <span className="font-mono text-[12px] text-[var(--text-dim)]">
+                      <span className="font-mono text-[12.5px] text-[var(--text-dim)]">
                         @{overview.github.username}
                       </span>
                       <Badge tone={overview.github.source === 'live' ? 'success' : 'warning'}>
@@ -314,21 +379,21 @@ export function Dashboard() {
                     <div className="grid grid-cols-2 gap-2">
                       <div className="rounded-[8px] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
                         <div className="mono-label">Repos</div>
-                        <div className="font-display text-lg font-bold">{overview.github.repos}</div>
+                        <div className="font-mono text-lg">{overview.github.repos}</div>
                       </div>
                       <div className="rounded-[8px] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
                         <div className="mono-label">Stars</div>
-                        <div className="font-display text-lg font-bold">{overview.github.stars}</div>
+                        <div className="font-mono text-lg">{overview.github.stars}</div>
                       </div>
                     </div>
                     <div>
                       <div className="flex items-baseline justify-between">
                         <span className="mono-label">Profile signal</span>
-                        <span className="font-mono text-[12px] text-[var(--accent)]">
+                        <span className="font-mono text-[12.5px] text-[var(--accent)]">
                           {overview.github.score}
                         </span>
                       </div>
-                      <Progress value={overview.github.score} className="mt-1.5" />
+                      <Progress value={overview.github.score} label="Profile signal" className="mt-1.5" />
                     </div>
                     <Button
                       size="sm"
@@ -352,7 +417,7 @@ export function Dashboard() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[var(--color-forge-400)]" />
+                  <Mail className="h-4 w-4 text-[var(--warning-ink)]" />
                   Recent messages
                 </CardTitle>
                 <Button size="sm" variant="ghost" onClick={() => setTab('messages')}>
@@ -364,14 +429,14 @@ export function Dashboard() {
                   overview.recentMessages.map((message) => (
                     <div
                       key={message.id}
-                      className="rounded-[9px] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
+                      className="rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-[13px] font-medium">{message.name}</span>
                         <Badge tone={MESSAGE_TONE[message.status] ?? 'neutral'}>{message.status}</Badge>
                       </div>
                       <p className="mt-1 truncate text-[12.5px] text-[var(--text-dim)]">{message.subject}</p>
-                      <p className="mt-1 font-mono text-[10.5px] text-[var(--text-faint)]">
+                      <p className="mt-1 font-mono text-[12.5px] text-[var(--text-faint)]">
                         {relativeTime(message.createdAt)}
                       </p>
                     </div>
@@ -385,7 +450,7 @@ export function Dashboard() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Target className="h-4 w-4 text-[var(--color-data-400)]" />
+                  <Target className="h-4 w-4 text-[var(--bark-ink)]" />
                   Recent match reports
                 </CardTitle>
                 <Button size="sm" variant="ghost" onClick={() => setTab('reports')}>
@@ -397,18 +462,18 @@ export function Dashboard() {
                   overview.recentReports.map((report) => (
                     <div
                       key={report.id}
-                      className="flex items-center gap-3 rounded-[9px] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
+                      className="flex items-center gap-3 rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
                     >
-                      <span className="font-display text-xl font-bold text-[var(--accent)] tabular-nums">
+                      <span className="font-mono text-xl text-[var(--accent)] tabular-nums">
                         {report.score}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium">{report.label}</span>
-                        <span className="mt-0.5 block font-mono text-[10.5px] text-[var(--text-faint)]">
+                        <span className="mt-0.5 block font-mono text-[12.5px] text-[var(--text-faint)]">
                           {report.verdict} · {relativeTime(report.createdAt)}
                         </span>
                       </span>
-                      <Progress value={report.score} className="w-16" />
+                      <Progress value={report.score} label={`${report.label}: score`} className="w-16" />
                     </div>
                   ))
                 ) : (
@@ -432,8 +497,8 @@ export function Dashboard() {
                 label: `${r.label} (${counts?.[r.key === 'posts' ? 'posts' : r.key] ?? '—'})`,
               }))}
             />
-            <span className="font-mono text-[11px] text-[var(--text-faint)]">
-              Prisma model → <span className="text-[var(--accent)]">{resource.key}</span>
+            <span className="font-mono text-[12.5px] text-[var(--text-faint)]">
+              Prisma model: {resource.key}
             </span>
           </div>
           <ContentManager key={resource.key} resource={resource} token={session.accessToken} />
@@ -450,7 +515,7 @@ export function Dashboard() {
                 label: s === 'all' ? 'All messages' : s,
               }))}
             />
-            <span className="font-mono text-[11px] text-[var(--text-faint)]">{messages.length} shown</span>
+            <span className="text-[12.5px] text-[var(--text-dim)]">{messages.length} shown</span>
           </div>
           <div className="space-y-3">
             {messages.length === 0 ? (
@@ -468,11 +533,11 @@ export function Dashboard() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-display text-[15px] font-semibold">{message.name}</span>
+                          <span className="font-display text-[15px]">{message.name}</span>
                           <Badge tone={MESSAGE_TONE[message.status] ?? 'neutral'}>{message.status}</Badge>
                           <span className="chip">{message.intent}</span>
                         </div>
-                        <p className="mt-1 font-mono text-[11.5px] text-[var(--text-dim)]">
+                        <p className="mt-1 font-mono text-[12.5px] text-[var(--text-dim)]">
                           {message.email}
                           {message.company ? ` · ${message.company}` : ''} · {formatDate(message.createdAt)}
                         </p>
@@ -504,7 +569,7 @@ export function Dashboard() {
                     ) : null}
                     <a
                       href={`mailto:${message.email}?subject=${encodeURIComponent(`Re: ${message.subject}`)}`}
-                      className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.1em] text-[var(--accent)] uppercase hover:opacity-80"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--accent)] hover:opacity-80"
                     >
                       <Mail className="h-3 w-3" />
                       Reply by email
@@ -522,7 +587,7 @@ export function Dashboard() {
               <Wand2 className="h-3.5 w-3.5" />
               Add gaps to roadmap
             </Button>
-            <span className="font-mono text-[11px] text-[var(--text-faint)]">
+            <span className="font-mono text-[12.5px] text-[var(--text-faint)]">
               {reports.length} saved reports
             </span>
           </div>
@@ -540,12 +605,12 @@ export function Dashboard() {
                 <Card key={report.id}>
                   <CardBody>
                     <div className="flex items-start gap-4">
-                      <span className="font-display text-3xl font-bold text-[var(--accent)] tabular-nums">
+                      <span className="font-display text-3xl text-[var(--accent)] tabular-nums">
                         {report.score}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-display text-[14.5px] font-semibold">{report.label}</span>
+                          <span className="font-display text-[14.5px]">{report.label}</span>
                           <Badge
                             tone={
                               report.verdict === 'STRONG'
@@ -560,7 +625,7 @@ export function Dashboard() {
                             {report.verdict}
                           </Badge>
                         </div>
-                        <p className="mt-1 font-mono text-[10.5px] text-[var(--text-faint)]">
+                        <p className="mt-1 font-mono text-[12.5px] text-[var(--text-faint)]">
                           {report.engine} · {formatDate(report.createdAt)}
                         </p>
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -581,18 +646,16 @@ export function Dashboard() {
                         variant="ghost"
                         className="hover:text-[var(--danger)]"
                         aria-label="Delete report"
-                        onClick={async () => {
+                        onClick={() => {
                           const snapshot = reports;
                           setReports((prev) => prev.filter((r) => r.id !== report.id));
-                          try {
-                            await clientApi(`/career/reports/${report.id}`, { method: 'DELETE', token });
-                            toast('Report deleted', {
-                              action: { label: 'Undo', onClick: () => setReports(snapshot) },
-                            });
-                          } catch {
-                            setReports(snapshot);
-                            toast.error('Delete failed');
-                          }
+                          deleteWithUndo({
+                            message: 'Report deleted',
+                            undoLabel: t('dashboard.undo'),
+                            restore: () => setReports(snapshot),
+                            commit: () =>
+                              clientApi(`/career/reports/${report.id}`, { method: 'DELETE', token }),
+                          });
                         }}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -640,11 +703,12 @@ export function Dashboard() {
                     <li key={path.path}>
                       <div className="flex items-baseline justify-between">
                         <span className="font-mono text-[12.5px] text-[var(--text-muted)]">{path.path}</span>
-                        <span className="font-mono text-[12px] text-[var(--text-dim)] tabular-nums">
+                        <span className="font-mono text-[12.5px] text-[var(--text-dim)] tabular-nums">
                           {path.count}
                         </span>
                       </div>
                       <Progress
+                        label={`${path.path}: share of the top path`}
                         value={
                           (path.count / Math.max(...overview.traffic.topPaths.map((p) => p.count))) * 100
                         }
@@ -658,6 +722,18 @@ export function Dashboard() {
               )}
             </CardBody>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="media" className="mt-5">
+          {tab === 'media' ? <MediaLibrary token={token} /> : null}
+        </TabsContent>
+
+        <TabsContent value="github" className="mt-5">
+          {githubData ? <GithubSection analytics={githubData} token={token} /> : <TabLoading />}
+        </TabsContent>
+
+        <TabsContent value="career" className="mt-5">
+          {labContent ? <CareerLab content={labContent} token={token} /> : <TabLoading />}
         </TabsContent>
 
         <TabsContent value="settings" className="mt-5">
@@ -676,7 +752,7 @@ export function Dashboard() {
                 </div>
                 <div className="flex justify-between gap-3">
                   <span className="text-[var(--text-dim)]">Email</span>
-                  <span className="font-mono text-[12px]">{session.user.email}</span>
+                  <span className="font-mono text-[12.5px]">{session.user.email}</span>
                 </div>
                 <div className="flex justify-between gap-3">
                   <span className="text-[var(--text-dim)]">Role</span>
@@ -688,7 +764,7 @@ export function Dashboard() {
                     {overview?.contentSource ?? 'seed'}
                   </Badge>
                 </div>
-                <p className="pt-2 text-[12px] leading-relaxed text-[var(--text-faint)]">
+                <p className="pt-2 text-[12.5px] leading-relaxed text-[var(--text-faint)]">
                   Credentials and secrets live in <code className="font-mono text-[var(--accent)]">.env</code>
                   . Rotate JWT secrets and ADMIN_PASSWORD before any public deployment.
                 </p>
@@ -698,7 +774,7 @@ export function Dashboard() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Settings2 className="h-4 w-4 text-[var(--color-forge-400)]" />
+                  <Settings2 className="h-4 w-4 text-[var(--warning-ink)]" />
                   Operations
                 </CardTitle>
               </CardHeader>
@@ -727,11 +803,9 @@ export function Dashboard() {
                     Export full CV (PDF)
                   </a>
                 </Button>
-                <Button asChild variant="ghost" className="w-full justify-start">
-                  <a href="/career-lab">
-                    <Target className="h-4 w-4" />
-                    Open Career Lab
-                  </a>
+                <Button variant="ghost" className="w-full justify-start" onClick={() => setTab('career')}>
+                  <Target className="h-4 w-4" />
+                  Open Career Lab
                 </Button>
               </CardBody>
             </Card>

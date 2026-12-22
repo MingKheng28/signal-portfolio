@@ -1,11 +1,11 @@
-# SIGNAL — Portfolio & Career Intelligence
+# Vy Nguyễn Minh Khang — Portfolio
 
 A production-grade personal portfolio for a software engineer: an editorial public site, an ATS-safe resume engine, a GitHub-derived career-intelligence lab, and a full owner dashboard — one content model feeding all four.
 
-Built for **Ming Kheng ([@MingKheng28](https://github.com/MingKheng28))**, backend-leaning fullstack engineer (Node.js · TypeScript · Spring Boot · PostgreSQL · real-time · identity).
+Built for **Vy Nguyễn Minh Khang** (Ming Kheng, [@MingKheng28](https://github.com/MingKheng28)), backend and fullstack developer (Node.js · TypeScript · Spring Boot · PostgreSQL · real-time · identity).
 
 ```
-Next.js 15 · React 19 · TypeScript · Tailwind 4 · Framer Motion · Three.js / R3F · shadcn-style UI
+Next.js 15 · React 19 · TypeScript · Tailwind 4 · Framer Motion · shadcn-style UI
 Express 5 · Prisma 6 · PostgreSQL 16 · JWT + Clerk · Sanity-optional CMS · Docker · GitHub Actions
 ```
 
@@ -15,11 +15,11 @@ Express 5 · Prisma 6 · PostgreSQL 16 · JWT + Clerk · Sanity-optional CMS · 
 
 Most portfolios are brochures. They neither prove engineering depth nor help the owner decide what to learn next, and recruiters still re-key everything into an ATS.
 
-SIGNAL treats the portfolio as a system:
+This one is built as a system:
 
 | Surface              | What it does                                                                                                            |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Public site**      | 14 sections, editorial layout, live 3D service constellation, dark/light, EN/VI                                         |
+| **Public site**      | Seven-section homepage planted from canopy to root, light/dark, EN/VI                                                   |
 | **Resume engine**    | One content model → HTML, ATS `.txt`, PDF (resume + full CV), JSON Resume v1.0.0                                        |
 | **Career Lab**       | Paste a job description → TF-IDF match score, skill gaps, tailored bullets, ATS checks, generated roadmap, cover letter |
 | **GitHub analytics** | Language distribution, inferred specializations, repository hygiene score, activity cadence — from the real public API  |
@@ -47,9 +47,9 @@ npm run dev                   # API :4000 + web :3000
 
 Open **http://localhost:3000**. The site renders completely from bundled seed content even with no database running — the API is preferred, the seed is the guaranteed fallback.
 
-**Dashboard:** http://localhost:3000/dashboard · seeded owner `onosocobo124@gmail.com` / `ChangeMe!2026` (change `ADMIN_PASSWORD` in `.env` before deploying).
+**Dashboard:** http://localhost:3000/dashboard · sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from your `.env`. After changing `ADMIN_PASSWORD`, run `npm run admin:password --workspace backend` to update the stored owner. Production refuses to start with the example secrets or the example password.
 
-**Career Lab:** http://localhost:3000/career-lab — press _Load sample JD_, then _Analyze match_.
+**Career Lab:** sign in at http://localhost:3000/dashboard, open the _Career Lab_ tab, press _Load sample JD_, then _Analyze match_.
 
 ### Scripts
 
@@ -75,8 +75,7 @@ Open **http://localhost:3000**. The site renders completely from bundled seed co
 │       ├── app/              routes, API handlers, sitemap/robots/manifest/OG
 │       ├── components/
 │       │   ├── ui/           design-system primitives + hand-drawn SVG charts
-│       │   ├── three/        R3F constellation + permanent control console
-│       │   ├── sections/     the 14 public sections
+│       │   ├── sections/     homepage sections, plus those on /roadmap and the dashboard's GitHub tab
 │       │   ├── dashboard/    owner console (CRUD, messages, reports, traffic)
 │       │   ├── career/       Career Lab
 │       │   ├── blog/         searchable post list
@@ -98,7 +97,6 @@ Open **http://localhost:3000**. The site renders completely from bundled seed co
 │   └── ERD.md                entity relationship documentation
 ├── infrastructure/
 │   ├── docker/               Dockerfiles, compose, nginx
-│   ├── vercel/               vercel.json
 │   └── k8s/                  optional manifests
 ├── docs/                     research, design system, architecture, API, deployment
 ├── scripts/                  CV export, clean
@@ -107,36 +105,34 @@ Open **http://localhost:3000**. The site renders completely from bundled seed co
 
 ---
 
-## The 14 sections
+## Pages
 
-Hero · About · Experience · Skills · Project showcase · Blog · Resume · CV download · Certifications · Personal development roadmap · Open source · GitHub analytics · Career goals · Contact.
+The homepage has seven sections: Hero · About (with awards and certificates) · Experience and education · Selected work · Writing · Skills · Contact.
 
-All are live on `/`, with dedicated routes at `/work`, `/work/[slug]`, `/blog`, `/blog/[slug]`, `/resume`, `/github`, `/career-lab`, `/dashboard`.
+Dedicated routes: `/work`, `/work/[slug]`, `/blog`, `/blog/[slug]`, `/resume`, `/roadmap` (roadmap, career goals, open source), and the owner-only `/dashboard`, which also holds the GitHub analytics and Career Lab tabs (`/github` and `/career-lab` redirect there).
 
 ---
 
 ## Design system
 
-**Concept — an engineering telemetry console.** Phosphor cyan carries the largest fields; amber, violet, magenta, lime and true red are instrument accents. Dark mode is a graphite instrument panel; light mode is warm blueprint paper.
+**Concept — a terrarium.** The homepage descends from the light in the canopy to stone and root, because the part of a system that matters most is below the surface. Photographic plants stand on a shelf of moss at every layer, lean in from both edges and sway when touched. Light is the default.
 
-- **Type:** Space Grotesk (display) · Be Vietnam Pro (body, full Vietnamese diacritics) · JetBrains Mono (telemetry)
+- **Type:** Bricolage Grotesque (display) · Be Vietnam Pro (body, full Vietnamese diacritics) · JetBrains Mono (code and data)
 - **Tokens:** semantic CSS variables (`--bg`, `--surface`, `--overlay`, `--scrim`, `--line`, `--text*`, `--accent`, `--success`, `--warning`, `--danger`, `--info`) swapped by theme
-- **Motion:** expo-out reveals, sticky columns, scroll parallax, hue shift per section — all disabled under `prefers-reduced-motion`
-- **Charts:** hand-drawn SVG (donut, bars, radar, heatmap, sparkline, score ring) — no chart dependency, direct labels, 6–8 separable hues
+- **Motion:** an opening where leaves part, wind and touch on the plants, expo-out reveals — all off under `prefers-reduced-motion`
+- **Charts:** hand-drawn SVG (donut, bars, radar, heatmap, sparkline, score ring) — no chart dependency, direct labels, garden-derived hues
 
 Full specification: [docs/design-system.md](docs/design-system.md).
 
-### The 3D scene
+### The plants
 
-A live service constellation: five clusters (Identity, Realtime, Commerce, Data, Interface), instanced nodes, additive edge geometry, travelling packets, drifting dust, fog, bloom, vignette and optional depth of field. Drag to orbit, wheel to zoom, damped controls, capped device pixel ratio, one rAF loop, baked environment light.
-
-A **permanent control console** exposes 8 sliders (nodes, link density, spin, packet speed, bloom, fog, dust, camera distance), 2 selects (palette, render quality), 4 toggles (wireframe, grid, depth of field, camera drift) and reset / randomize / export-PNG. Without WebGL — or with reduced motion — it degrades to a procedural SVG poster with the same palette.
+Seven CC0 scans from [Poly Haven](https://polyhaven.com), photographed once and shipped as cut-out WebP layers in `frontend/public/garden`: single plants, and wide planted shelves that cover the seam between two sections. Nothing is rendered in 3D in the browser. The breeze is CSS; `frontend/src/lib/garden/sway.ts` bends a plant when a pointer or finger brushes it. `layout.ts` is the planting plan. Project cards, case studies and social cards use the same pictures.
 
 ---
 
 ## Recruiter & ATS behaviour
 
-- First viewport carries role, value statement and two actions (resume, contact). The 3D never blocks the text.
+- First viewport carries role, value statement and two actions (resume, contact). Nothing in the hero waits for JavaScript to be readable.
 - `/resume` is a single-column, real-heading, selectable-text render with a print stylesheet.
 - Four exports: designed PDF, full CV PDF, plain `.txt`, JSON Resume v1.0.0.
 - Eight automated ATS checks (contact in body, standard headings, unambiguous dates, keyword coverage, length, bullets, layout).

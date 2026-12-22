@@ -9,8 +9,6 @@ updates:
     groups:
       next-react:
         patterns: ['next', 'react', 'react-dom', '@types/react*']
-      three:
-        patterns: ['three', '@react-three/*', '@types/three']
       prisma:
         patterns: ['prisma', '@prisma/client']
       radix:

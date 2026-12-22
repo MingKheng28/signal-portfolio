@@ -22,6 +22,7 @@ import { Field, Input, Textarea } from '@/components/ui/input';
 import { clientApi } from '@/lib/data';
 import { useLocale } from '@/lib/i18n';
 import { useDebounced, useSavedViews } from './shell';
+import { deleteWithUndo } from '@/lib/undo';
 import { cn, slugify } from '@/lib/utils';
 
 type Row = Record<string, any>;
@@ -189,7 +190,6 @@ export const RESOURCES: ResourceConfig[] = [
         kind: 'select',
         options: ['DRAFT', 'REVIEW', 'PUBLISHED', 'ARCHIVED'],
       },
-      { key: 'readingMinutes', label: 'Reading minutes', kind: 'number' },
       { key: 'publishedAt', label: 'Published at', kind: 'date' },
     ],
   },
@@ -329,7 +329,14 @@ function emptyDraft(config: ResourceConfig): Row {
   const draft: Row = {};
   for (const field of config.fields) {
     draft[field.key] =
-      field.kind === 'list' ? [] : field.kind === 'boolean' ? false : field.kind === 'number' ? 0 : '';
+      field.kind === 'list'
+        ? []
+        : field.kind === 'boolean'
+          ? false
+          : field.kind === 'number'
+            ? 0
+            : // The API rejects an empty choice, so a new record starts on the first one.
+              (field.kind === 'select' && field.options?.[0]) || '';
   }
   return draft;
 }
@@ -350,7 +357,7 @@ function Cell({ row, column }: { row: Row; column: ResourceConfig['columns'][num
             style={{ width: `${Number(value) || 0}%` }}
           />
         </span>
-        <span className="font-mono text-[11px] text-[var(--text-dim)] tabular-nums">
+        <span className="font-mono text-[12.5px] text-[var(--text-dim)] tabular-nums">
           {Number(value) || 0}%
         </span>
       </span>
@@ -358,12 +365,12 @@ function Cell({ row, column }: { row: Row; column: ResourceConfig['columns'][num
   }
   if (column.kind === 'date')
     return (
-      <span className="font-mono text-[11.5px] text-[var(--text-dim)]">
+      <span className="font-mono text-[12.5px] text-[var(--text-dim)]">
         {value ? String(value).slice(0, 10) : '—'}
       </span>
     );
   if (column.kind === 'number')
-    return <span className="font-mono text-[12px] text-[var(--text-dim)] tabular-nums">{value ?? 0}</span>;
+    return <span className="font-mono text-[12.5px] text-[var(--text-dim)] tabular-nums">{value ?? 0}</span>;
   return (
     <span className="block max-w-[280px] truncate text-[13px] text-[var(--text-muted)]">
       {String(value ?? '—')}
@@ -448,14 +455,20 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
         toast.success(`${resource.label}: created`);
       } else if (drawer) {
         const id = drawer.id;
-        const optimistic = { ...drawer, ...payload };
+        // Only what changed: the API refuses the nulls an untouched record carries.
+        const changes = Object.fromEntries(
+          Object.entries(payload).filter(
+            ([key, value]) => JSON.stringify(value) !== JSON.stringify(drawer[key]),
+          ),
+        );
+        const optimistic = { ...drawer, ...changes };
         setRows((prev) => prev.map((row) => (row.id === id ? optimistic : row)));
         setDrawer(null);
         try {
           const updated = await clientApi<Row>(`/admin/${resource.key}/${id}`, {
             method: 'PATCH',
             token,
-            body: JSON.stringify(payload),
+            body: JSON.stringify(changes),
           });
           setRows((prev) => prev.map((row) => (row.id === id ? updated : row)));
           toast.success(t('dashboard.saved'));
@@ -469,29 +482,19 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
     }
   }
 
-  async function remove(ids: string[]) {
-    const snapshot = rows;
+  function remove(ids: string[]) {
+    const removed = rows.filter((row) => ids.includes(row.id));
     setRows((prev) => prev.filter((row) => !ids.includes(row.id)));
     setSelected([]);
     setDrawer(null);
-    try {
-      await Promise.all(
-        ids.map((id) => clientApi(`/admin/${resource.key}/${id}`, { method: 'DELETE', token })),
-      );
-      toast(t('dashboard.deleted'), {
-        description: `${ids.length} record(s) removed`,
-        action: {
-          label: t('dashboard.undo'),
-          onClick: async () => {
-            setRows(snapshot);
-            toast.message('Restored locally — re-save to persist.');
-          },
-        },
-      });
-    } catch (err) {
-      setRows(snapshot);
-      toast.error(err instanceof Error ? err.message : 'Delete failed — restored');
-    }
+    deleteWithUndo({
+      message: t('dashboard.deleted'),
+      description: `${ids.length} record(s) removed`,
+      undoLabel: t('dashboard.undo'),
+      restore: () => setRows((prev) => [...prev, ...removed]),
+      commit: () =>
+        Promise.all(ids.map((id) => clientApi(`/admin/${resource.key}/${id}`, { method: 'DELETE', token }))),
+    });
   }
 
   async function reorder(fromId: string, toId: string) {
@@ -592,9 +595,9 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-3 flex flex-wrap items-center gap-3 rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3.5 py-2.5"
+          className="mt-3 flex flex-wrap items-center gap-3 rounded-[var(--radius-leaf)] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3.5 py-2.5"
         >
-          <span className="font-mono text-[11.5px] text-[var(--text-muted)]">{selected.length} selected</span>
+          <span className="text-[13px] text-[var(--text-muted)]">{selected.length} selected</span>
           <Button size="sm" variant="danger" onClick={() => remove(selected)}>
             <Trash2 className="h-3.5 w-3.5" />
             Delete selected
@@ -608,7 +611,7 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
       <Card className="mt-3 overflow-hidden">
         {error ? (
           <CardBody>
-            <p className="text-[13px] leading-relaxed text-[var(--color-forge-400)]">{error}</p>
+            <p className="text-[13px] leading-relaxed text-[var(--warning-ink)]">{error}</p>
             <p className="mt-2 text-[12.5px] text-[var(--text-dim)]">{t('dashboard.seedNotice')}</p>
             <Button size="sm" variant="outline" className="mt-3" onClick={load}>
               Retry
@@ -618,7 +621,7 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
           <div className="max-h-[62vh] overflow-auto">
             <table className="w-full border-collapse text-left">
               <thead className="sticky top-0 z-10 bg-[var(--surface-2)]">
-                <tr className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-faint)] uppercase">
+                <tr className="text-[12.5px] text-[var(--text-faint)]">
                   <th className="w-9 px-3 py-2.5">
                     <button
                       type="button"
@@ -648,7 +651,7 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
                   <tr>
                     <td
                       colSpan={resource.columns.length + 3}
-                      className="px-4 py-10 text-center font-mono text-[12px] text-[var(--text-faint)]"
+                      className="px-4 py-10 text-center text-[13px] text-[var(--text-dim)]"
                     >
                       {t('common.loading')}
                     </td>
@@ -657,7 +660,7 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
                   <tr>
                     <td
                       colSpan={resource.columns.length + 3}
-                      className="px-4 py-10 text-center font-mono text-[12px] text-[var(--text-faint)]"
+                      className="px-4 py-10 text-center text-[13px] text-[var(--text-dim)]"
                     >
                       {t('dashboard.empty')}
                     </td>
@@ -705,7 +708,7 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
                             <button
                               type="button"
                               onClick={() => openEdit(row)}
-                              className="text-left font-display text-[13.5px] font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                              className="text-left font-display text-[13.5px] text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                             >
                               {String(row[resource.titleField] ?? '—')}
                             </button>
@@ -744,8 +747,8 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
         )}
       </Card>
 
-      <p className="mt-2.5 font-mono text-[10.5px] text-[var(--text-faint)]">
-        {visible.length} of {rows.length} records · drag rows to reorder · click a title for the detail drawer
+      <p className="mt-2.5 text-[12.5px] text-[var(--text-dim)]">
+        {visible.length} of {rows.length} records. Drag rows to reorder; click a title to edit.
       </p>
 
       <Dialog
@@ -758,8 +761,8 @@ export function ContentManager({ resource, token }: { resource: ResourceConfig; 
         }}
         title={
           creating
-            ? `${t('dashboard.new')} — ${resource.label}`
-            : `${t('dashboard.edit')} — ${String(drawer?.[resource.titleField] ?? '')}`
+            ? `${t('dashboard.new')}: ${resource.label}`
+            : `${t('dashboard.edit')}: ${String(drawer?.[resource.titleField] ?? '')}`
         }
         description={
           creating

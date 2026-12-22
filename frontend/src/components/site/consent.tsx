@@ -45,10 +45,10 @@ export function ConsentBanner() {
           transition={{ type: 'spring', stiffness: 260, damping: 28 }}
           role="dialog"
           aria-label={t('consent.title')}
-          className="no-print fixed bottom-4 left-1/2 z-[70] w-[min(94vw,620px)] -translate-x-1/2 rounded-[12px] border border-[var(--line-strong)] bg-[var(--overlay)] p-4 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          className="no-print fixed bottom-4 left-1/2 z-[70] w-[min(94vw,620px)] -translate-x-1/2 rounded-[12px] border border-[var(--line-strong)] bg-[var(--overlay)] p-4 shadow-[var(--shadow-xl)] backdrop-blur-xl"
         >
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] border border-[var(--line)] bg-[var(--surface)] text-[var(--color-forge-400)]">
+            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[7px] border border-[var(--line)] bg-[var(--surface)] text-[var(--petal-ink)]">
               <Cookie className="h-4 w-4" />
             </span>
             <div className="flex-1">

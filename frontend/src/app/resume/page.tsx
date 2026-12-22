@@ -1,22 +1,21 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft, Download, FileJson, FileText } from 'lucide-react';
+import { Check, Download, FileJson, FileText, X } from 'lucide-react';
 import { ResumeDocument } from '@/components/sections/resume';
 import { Button } from '@/components/ui/button';
 import { PrintButton } from '@/components/ui/print-button';
-import { Badge } from '@/components/ui/card';
-import { Reveal } from '@/components/ui/section';
+import { BackLink, PageHeader } from '@/components/site/page-header';
 import { getContent } from '@/lib/data';
-import { jsonLd, profilePageSchema } from '@/lib/seo';
+import { T } from '@/lib/i18n';
+import { jsonLd, pageMeta, profilePageSchema } from '@/lib/seo';
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Resume — ATS-friendly CV',
   description:
-    'Single-column, selectable-text resume with PDF, plain-text and JSON Resume exports. Built for applicant tracking systems and for humans.',
-  alternates: { canonical: '/resume' },
-};
+    'Single-column, selectable-text resume with PDF, plain-text and JSON Resume exports. Built for applicant tracking systems and for people.',
+  path: '/resume',
+});
 
 export default async function ResumePage() {
   const content = await getContent();
@@ -26,79 +25,70 @@ export default async function ResumePage() {
   return (
     <div className="pt-[104px]">
       {jsonLd(profilePageSchema(content.profile))}
-      <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-10">
-        <Link
-          href="/"
-          className="no-print inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.1em] text-[var(--text-dim)] uppercase transition-colors hover:text-[var(--accent)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Home
-        </Link>
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <BackLink />
 
-        <Reveal>
-          <header className="no-print mt-6 flex flex-wrap items-end justify-between gap-5 border-b border-[var(--line)] pb-7">
-            <div className="max-w-xl">
-              <span className="mono-label !text-[var(--color-forge-400)]">
-                06 — Recruiter-ready in one click
-              </span>
-              <h1 className="mt-3 font-display text-[clamp(2rem,4.6vw,3rem)] leading-[1.04] font-bold tracking-[-0.035em]">
-                Resume
-              </h1>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--text-dim)]">
-                One content model, four exports. The document below is the ATS-safe render: single column,
-                standard headings, selectable text, no layout tables and no meaning carried by icons.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <Badge tone="success">
-                  {passed}/{checks.length} ATS checks pass
-                </Badge>
-                <Badge tone="signal">{content.resume.targetRole}</Badge>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild size="sm">
-                <a href="/api/resume/pdf?variant=resume" download>
-                  <Download className="h-3.5 w-3.5" />
-                  Resume PDF
-                </a>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <a href="/api/resume/pdf?variant=cv" download>
-                  <Download className="h-3.5 w-3.5" />
-                  Full CV PDF
-                </a>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <a href="/api/resume/txt" download>
-                  <FileText className="h-3.5 w-3.5" />
-                  ATS .txt
-                </a>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <a href="/api/resume/json" download>
-                  <FileJson className="h-3.5 w-3.5" />
-                  JSON Resume
-                </a>
-              </Button>
-              <PrintButton />
-            </div>
-          </header>
-        </Reveal>
+        <PageHeader
+          className="no-print mt-6 border-b border-[var(--sage)] pb-8"
+          kicker="section.resumeKicker"
+          title="section.resume"
+          intro="resume.intro"
+        >
+          <div className="flex max-w-[26rem] flex-wrap gap-2 lg:justify-end">
+            <Button asChild size="sm">
+              <a href="/api/resume/pdf?variant=resume" download>
+                <Download className="h-3.5 w-3.5" />
+                <T k="resume.pdf" />
+              </a>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <a href="/api/resume/pdf?variant=cv" download>
+                <Download className="h-3.5 w-3.5" />
+                <T k="resume.cvPdf" />
+              </a>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <a href="/api/resume/txt" download>
+                <FileText className="h-3.5 w-3.5" />
+                <T k="resume.txt" />
+              </a>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <a href="/api/resume/json" download>
+                <FileJson className="h-3.5 w-3.5" />
+                <T k="resume.json" />
+              </a>
+            </Button>
+            <PrintButton />
+          </div>
+        </PageHeader>
 
         <div className="mt-8 pb-20">
-          <div className="no-print mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {checks.map((check) => (
-              <div
-                key={check.label}
-                className="flex items-center gap-2 rounded-[8px] border border-[var(--line)] bg-[var(--surface)] px-3 py-2"
-              >
-                <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${check.pass ? 'bg-[var(--color-verify-400)]' : 'bg-[var(--color-alert-400)]'}`}
-                />
-                <span className="truncate text-[12px] text-[var(--text-dim)]">{check.label}</span>
-              </div>
-            ))}
-          </div>
+          <section className="no-print mb-8" aria-labelledby="ats-checks">
+            <h2 id="ats-checks" className="font-display text-[20px]">
+              <T k="resume.checksPass" vars={{ passed, total: checks.length }} />
+            </h2>
+            <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-4" lang="en">
+              {checks.map((check) => (
+                <li key={check.label} className="flex items-start gap-2 text-[13px] text-[var(--text-dim)]">
+                  {check.pass ? (
+                    <Check
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--success-ink)]"
+                      role="img"
+                      aria-label="Pass"
+                    />
+                  ) : (
+                    <X
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--danger-ink)]"
+                      role="img"
+                      aria-label="Fail"
+                    />
+                  )}
+                  {check.label}
+                </li>
+              ))}
+            </ul>
+          </section>
           <ResumeDocument content={content} />
         </div>
       </div>

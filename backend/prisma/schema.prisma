@@ -1,4 +1,4 @@
-// SIGNAL — data model
+// Portfolio — data model
 // PostgreSQL 16 · Prisma 6
 // Docs: docs/database-schema.md · ERD: database/ERD.md
 
@@ -626,13 +626,19 @@ model SiteSetting {
 }
 
 model MediaAsset {
-  id        String   @id @default(cuid())
-  filename  String
-  url       String
-  mimeType  String
-  sizeBytes Int
-  alt       String?
-  width     Int?
-  height    Int?
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  filename   String
+  /// Object key in the storage driver (local folder or S3 bucket).
+  storageKey String   @unique
+  /// "local" | "s3" — where the object was written.
+  driver     String   @default("local")
+  url        String
+  mimeType   String
+  sizeBytes  Int
+  alt        String?
+  width      Int?
+  height     Int?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
 }

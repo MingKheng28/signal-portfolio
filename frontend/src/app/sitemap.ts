@@ -12,8 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/work`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE}/resume`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE}/github`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${SITE}/career-lab`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ];
 
   const projects: MetadataRoute.Sitemap = content.projects.map((project) => ({

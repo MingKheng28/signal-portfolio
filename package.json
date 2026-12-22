@@ -2,7 +2,7 @@
   "name": "signal-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "SIGNAL — a production-grade personal portfolio, ATS resume engine and GitHub career-intelligence platform for software engineers.",
+  "description": "A production-grade personal portfolio, ATS resume engine and GitHub career-intelligence platform for software engineers.",
   "license": "MIT",
   "author": "MingKheng28",
   "engines": {

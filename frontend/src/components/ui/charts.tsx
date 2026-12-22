@@ -2,100 +2,125 @@
 
 import { useId, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 
 /** Charts are hand-drawn SVG: no chart dependency, full palette control, direct labels. */
 
-export function DonutChart({
+/**
+ * Slot per language, so a language keeps its colour whatever else is on the
+ * chart. Order follows --chart-1..6, where neighbours are checked to stay apart
+ * for colour-blind readers. Anything past six is grouped as "Other".
+ */
+const LANGUAGE_SLOT: Record<string, number> = {
+  HTML: 1,
+  TypeScript: 2,
+  Java: 3,
+  'C#': 4,
+  JavaScript: 5,
+  Shell: 6,
+};
+
+export function languageColor(name: string | null | undefined): string {
+  const slot = name ? LANGUAGE_SLOT[name] : undefined;
+  return slot ? `var(--chart-${slot})` : 'var(--chart-other)';
+}
+
+/** Second channel beside hue: even slots are hatched. */
+const isHatched = (name: string) => (LANGUAGE_SLOT[name] ?? 1) % 2 === 0;
+
+function Hatch({ id }: { id: string }) {
+  return (
+    <pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1.6" height="5" fill="var(--surface)" opacity="0.6" />
+    </pattern>
+  );
+}
+
+export function LanguageSwatch({ name }: { name: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0" aria-hidden="true">
+      <defs>
+        <Hatch id={id} />
+      </defs>
+      <rect width="12" height="12" rx="3" fill={languageColor(name)} />
+      {isHatched(name) ? <rect width="12" height="12" rx="3" fill={`url(#${id})`} /> : null}
+    </svg>
+  );
+}
+
+/** Language shares. The list beside the ring carries every name and value. */
+export function LanguageDonut({
   data,
-  size = 190,
-  thickness = 22,
+  label,
+  otherLabel,
   centerLabel,
-  centerValue,
 }: {
-  data: { name: string; value: number; color: string }[];
-  size?: number;
-  thickness?: number;
-  centerLabel?: string;
-  centerValue?: string;
+  data: { name: string; value: number }[];
+  label: string;
+  otherLabel: string;
+  centerLabel: string;
 }) {
   const id = useId();
-  const total = data.reduce((a, b) => a + b.value, 0) || 1;
+  const size = 168;
+  const thickness = 24;
+  const named = data.filter((d) => LANGUAGE_SLOT[d.name]);
+  const rest = data.filter((d) => !LANGUAGE_SLOT[d.name]).reduce((sum, d) => sum + d.value, 0);
+  const slices = rest > 0 ? [...named, { name: otherLabel, value: rest }] : named;
+  const total = slices.reduce((sum, d) => sum + d.value, 0) || 1;
   const radius = (size - thickness) / 2;
   const circumference = 2 * Math.PI * radius;
+  const gap = slices.length > 1 ? 2 : 0;
   let offset = 0;
 
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <svg
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         role="img"
-        aria-label="Language distribution"
+        aria-label={label}
+        className="shrink-0"
       >
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--surface-2)"
-          strokeWidth={thickness}
-        />
-        {data.map((slice, i) => {
-          const fraction = slice.value / total;
-          const dash = fraction * circumference;
-          const element = (
-            <motion.circle
-              key={`${id}-${i}`}
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke={slice.color}
-              strokeWidth={thickness}
-              strokeDasharray={`${dash} ${circumference - dash}`}
-              strokeDashoffset={-offset}
-              transform={`rotate(-90 ${size / 2} ${size / 2})`}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              style={{ filter: `drop-shadow(0 0 6px ${slice.color}55)` }}
-            >
+        <defs>
+          <Hatch id={id} />
+        </defs>
+        {slices.map((slice) => {
+          const length = (slice.value / total) * circumference;
+          const ring = {
+            cx: size / 2,
+            cy: size / 2,
+            r: radius,
+            fill: 'none',
+            strokeWidth: thickness,
+            strokeDasharray: `${Math.max(length - gap, 1)} ${circumference}`,
+            strokeDashoffset: -offset,
+            transform: `rotate(-90 ${size / 2} ${size / 2})`,
+          };
+          offset += length;
+          return (
+            <g key={slice.name} className="transition-opacity hover:opacity-80">
               <title>{`${slice.name}: ${slice.value}%`}</title>
-            </motion.circle>
+              <circle {...ring} stroke={languageColor(slice.name)} />
+              {isHatched(slice.name) ? <circle {...ring} stroke={`url(#${id})`} /> : null}
+            </g>
           );
-          offset += dash;
-          return element;
         })}
-        {centerValue ? (
-          <>
-            <text
-              x="50%"
-              y="47%"
-              textAnchor="middle"
-              className="fill-[var(--text)] font-display text-[22px] font-bold"
-            >
-              {centerValue}
-            </text>
-            <text
-              x="50%"
-              y="60%"
-              textAnchor="middle"
-              className="fill-[var(--text-faint)] font-mono text-[8.5px] tracking-[0.14em] uppercase"
-            >
-              {centerLabel}
-            </text>
-          </>
-        ) : null}
+        <text x="50%" y="50%" textAnchor="middle" className="fill-[var(--text)] font-mono text-[24px]">
+          {data.length}
+        </text>
+        <text x="50%" y="61%" textAnchor="middle" className="fill-[var(--text-dim)] text-[12px]">
+          {centerLabel}
+        </text>
       </svg>
-      <ul className="flex-1 space-y-1.5">
-        {data.map((slice) => (
-          <li key={slice.name} className="flex items-center gap-2 text-[12.5px]">
-            <span className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: slice.color }} />
+      <ul className="min-w-[130px] flex-1 space-y-1.5">
+        {slices.map((slice) => (
+          <li key={slice.name} className="flex items-center gap-2 text-[13px]">
+            <LanguageSwatch name={slice.name} />
             <span className="flex-1 truncate text-[var(--text-muted)]">{slice.name}</span>
-            <span className="font-mono text-[var(--text-dim)] tabular-nums">{slice.value}%</span>
+            <span className="font-mono text-[12.5px] text-[var(--text-dim)] tabular-nums">
+              {slice.value}%
+            </span>
           </li>
         ))}
       </ul>
@@ -103,42 +128,33 @@ export function DonutChart({
   );
 }
 
+/** One series, so one hue. Values are always printed, never hover-only. */
 export function BarChart({
   data,
   max = 100,
-  unit = '',
   height = 168,
 }: {
-  data: { name: string; value: number; color: string; hint?: string }[];
+  data: { name: string; value: number; hint?: string }[];
   max?: number;
-  unit?: string;
   height?: number;
 }) {
   return (
     <div className="flex items-end gap-2" style={{ height }}>
       {data.map((bar, i) => (
-        <div key={bar.name} className="group flex h-full flex-1 flex-col items-center justify-end gap-2">
-          <span className="font-mono text-[10.5px] text-[var(--text-dim)] tabular-nums opacity-0 transition-opacity group-hover:opacity-100">
-            {bar.value}
-            {unit}
-          </span>
+        <div
+          key={bar.hint ?? bar.name}
+          title={`${bar.hint ?? bar.name}: ${bar.value}`}
+          className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5"
+        >
+          <span className="font-mono text-[12px] text-[var(--text-dim)] tabular-nums">{bar.value}</span>
           <motion.div
-            className="relative w-full rounded-t-[4px]"
-            style={{
-              background: `linear-gradient(180deg, ${bar.color}, color-mix(in srgb, ${bar.color} 32%, transparent))`,
-              boxShadow: `0 0 18px -6px ${bar.color}`,
-            }}
+            className="w-full max-w-10 rounded-t-[4px] bg-[var(--chart-1)] transition-opacity group-hover:opacity-80"
             initial={{ height: 0 }}
             whileInView={{ height: `${(bar.value / max) * 100}%` }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="absolute inset-x-0 top-0 h-px bg-white/40" />
-          </motion.div>
-          <span
-            className="w-full truncate text-center font-mono text-[9.5px] tracking-[0.06em] text-[var(--text-faint)] uppercase"
-            title={bar.hint ?? bar.name}
-          >
+          />
+          <span className="w-full truncate text-center font-mono text-[11px] text-[var(--text-dim)]">
             {bar.name}
           </span>
         </div>
@@ -147,15 +163,26 @@ export function BarChart({
   );
 }
 
+/** Breaks a long axis label into two lines at the space nearest its middle. */
+function wrapLabel(label: string) {
+  if (label.length < 13 || !label.includes(' ')) return [label];
+  const spaces = [...label.matchAll(/ /g)].map((m) => m.index);
+  const middle = label.length / 2;
+  const at = spaces.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a));
+  return [label.slice(0, at), label.slice(at + 1)];
+}
+
 export function RadarChart({
   data,
+  label,
   size = 240,
 }: {
-  data: { name: string; value: number; color?: string }[];
+  data: { name: string; value: number }[];
+  label: string;
   size?: number;
 }) {
   const center = size / 2;
-  const radius = size / 2 - 34;
+  const radius = size / 2 - 40;
   const points = useMemo(() => {
     return data.map((d, i) => {
       const angle = (i / data.length) * Math.PI * 2 - Math.PI / 2;
@@ -175,12 +202,11 @@ export function RadarChart({
 
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
+      /* Wider than tall: the side labels need the room. */
+      viewBox={`-50 0 ${size + 100} ${size}`}
       role="img"
-      aria-label="Specialization radar"
-      className="mx-auto"
+      aria-label={label}
+      className="mx-auto h-auto w-full max-w-[380px]"
     >
       {rings.map((ring) => (
         <polygon
@@ -212,18 +238,18 @@ export function RadarChart({
       })}
       <motion.polygon
         points={path}
-        fill="color-mix(in srgb, var(--color-signal-400) 22%, transparent)"
-        stroke="var(--color-signal-400)"
+        fill="color-mix(in srgb, var(--sage) 35%, transparent)"
+        stroke="var(--accent)"
         strokeWidth="1.6"
         initial={{ opacity: 0, scale: 0.85 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        style={{ transformOrigin: 'center', filter: 'drop-shadow(0 0 10px var(--glow))' }}
+        style={{ transformOrigin: 'center' }}
       />
       {points.map((p, i) => (
         <g key={i}>
-          <circle cx={p.x} cy={p.y} r="3" fill={data[i]?.color ?? 'var(--color-signal-300)'} />
+          <circle cx={p.x} cy={p.y} r="3" fill="var(--accent)" />
           <text
             x={center + Math.cos(p.angle) * (radius + 18)}
             y={center + Math.sin(p.angle) * (radius + 18)}
@@ -231,9 +257,17 @@ export function RadarChart({
               Math.abs(Math.cos(p.angle)) < 0.3 ? 'middle' : Math.cos(p.angle) > 0 ? 'start' : 'end'
             }
             dominantBaseline="middle"
-            className="fill-[var(--text-dim)] font-mono text-[8.5px] tracking-[0.06em] uppercase"
+            className="fill-[var(--text-dim)] text-[12px]"
           >
-            {p.label.length > 16 ? `${p.label.slice(0, 15)}…` : p.label}
+            {wrapLabel(p.label).map((line, n, lines) => (
+              <tspan
+                key={line}
+                x={center + Math.cos(p.angle) * (radius + 18)}
+                dy={n === 0 ? `${(1 - lines.length) * 0.6}em` : '1.2em'}
+              >
+                {line}
+              </tspan>
+            ))}
           </text>
         </g>
       ))}
@@ -241,7 +275,15 @@ export function RadarChart({
   );
 }
 
-export function ActivityHeatmap({ days }: { days: { date: string; count: number; level: number }[] }) {
+export function ActivityHeatmap({
+  days,
+  less,
+  more,
+}: {
+  days: { date: string; count: number; level: number }[];
+  less: string;
+  more: string;
+}) {
   const weeks = useMemo(() => {
     const out: { date: string; count: number; level: number }[][] = [];
     for (let i = 0; i < days.length; i += 7) out.push(days.slice(i, i + 7));
@@ -250,10 +292,10 @@ export function ActivityHeatmap({ days }: { days: { date: string; count: number;
 
   const colors = [
     'var(--surface-2)',
-    'color-mix(in srgb, var(--color-signal-500) 32%, transparent)',
-    'color-mix(in srgb, var(--color-signal-400) 55%, transparent)',
-    'var(--color-signal-400)',
-    'var(--color-verify-400)',
+    'color-mix(in srgb, var(--accent) 25%, var(--surface))',
+    'color-mix(in srgb, var(--accent) 50%, var(--surface))',
+    'color-mix(in srgb, var(--accent) 75%, var(--surface))',
+    'var(--accent)',
   ];
 
   return (
@@ -264,7 +306,7 @@ export function ActivityHeatmap({ days }: { days: { date: string; count: number;
             {week.map((day) => (
               <span
                 key={day.date}
-                title={`${day.date}: ${day.count} events`}
+                title={`${day.date}: ${day.count}`}
                 className="h-[11px] w-[11px] rounded-[2px] ring-1 ring-[var(--line)] transition-transform ring-inset hover:scale-125"
                 style={{ background: colors[day.level] ?? colors[0] }}
               />
@@ -272,8 +314,8 @@ export function ActivityHeatmap({ days }: { days: { date: string; count: number;
           </div>
         ))}
       </div>
-      <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px] text-[var(--text-faint)]">
-        <span>less</span>
+      <div className="mt-2.5 flex items-center gap-2 text-[12px] text-[var(--text-dim)]">
+        <span>{less}</span>
         {colors.map((color, i) => (
           <span
             key={i}
@@ -281,7 +323,7 @@ export function ActivityHeatmap({ days }: { days: { date: string; count: number;
             style={{ background: color }}
           />
         ))}
-        <span>more</span>
+        <span>{more}</span>
       </div>
     </div>
   );
@@ -289,14 +331,15 @@ export function ActivityHeatmap({ days }: { days: { date: string; count: number;
 
 export function Sparkline({
   values,
-  color = 'var(--color-signal-400)',
+  label,
+  color = 'var(--accent)',
   height = 44,
 }: {
   values: number[];
+  label: string;
   color?: string;
   height?: number;
 }) {
-  const id = useId();
   const max = Math.max(...values, 1);
   const width = 100;
   const points = values.map(
@@ -309,20 +352,14 @@ export function Sparkline({
       className="w-full"
       style={{ height }}
       role="img"
-      aria-label="Trend"
+      aria-label={label}
     >
-      <defs>
-        <linearGradient id={`spark-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.35" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <polygon points={`0,${height} ${points.join(' ')} ${width},${height}`} fill={`url(#spark-${id})`} />
+      <polygon points={`0,${height} ${points.join(' ')} ${width},${height}`} fill={color} opacity="0.1" />
       <polyline
         points={points.join(' ')}
         fill="none"
         stroke={color}
-        strokeWidth="1.4"
+        strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       />
     </svg>
@@ -334,12 +371,12 @@ export function ScoreRing({ score, label, size = 132 }: { score: number; label: 
   const circumference = 2 * Math.PI * radius;
   const tone =
     score >= 80
-      ? 'var(--color-verify-400)'
+      ? 'var(--success-ink)'
       : score >= 65
-        ? 'var(--color-signal-400)'
+        ? 'var(--accent)'
         : score >= 45
-          ? 'var(--color-forge-400)'
-          : 'var(--color-alert-400)';
+          ? 'var(--warning-ink)'
+          : 'var(--danger-ink)';
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
@@ -363,19 +400,16 @@ export function ScoreRing({ score, label, size = 132 }: { score: number; label: 
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: circumference - (score / 100) * circumference }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          style={{ filter: `drop-shadow(0 0 8px ${tone})` }}
         />
       </svg>
       <div className="absolute inset-0 grid place-content-center text-center">
         <span
-          className={cn('font-display text-[30px] leading-none font-bold tabular-nums')}
+          className={'font-mono text-[30px] leading-none font-medium tabular-nums'}
           style={{ color: tone }}
         >
           {score}
         </span>
-        <span className="mt-1 font-mono text-[9px] tracking-[0.14em] text-[var(--text-faint)] uppercase">
-          {label}
-        </span>
+        <span className="mt-1.5 max-w-[84px] text-[12px] leading-tight text-[var(--text-dim)]">{label}</span>
       </div>
     </div>
   );

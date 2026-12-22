@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { asyncHandler, created, ok, parse, routeParam } from '../lib/http.js';
 import { badRequest, notFound } from '../lib/errors.js';
 import { readContent, contentSource } from '../services/content.service.js';
-import { toJsonResume, toPlainText, toPdfBuffer } from '../services/resume.service.js';
+import { toJsonResume, toPlainText, toPdfBuffer, withoutMarks } from '../services/resume.service.js';
 import { deliverContact } from '../services/mail.service.js';
 import { prisma, databaseHealthyCached } from '../lib/prisma.js';
 import { env } from '../config/env.js';
@@ -100,7 +100,7 @@ publicRouter.get(
       .type('application/pdf')
       .setHeader(
         'Content-Disposition',
-        `attachment; filename="${content.profile.fullName.replace(/\s+/g, '-')}-${variant}.pdf"`,
+        `attachment; filename="${withoutMarks(content.profile.fullName).replace(/\s+/g, '-')}-${variant}.pdf"`,
       )
       .send(buffer);
   }),
@@ -192,7 +192,7 @@ const eventSchema = z.object({
   device: z.string().max(40).optional(),
   browser: z.string().max(40).optional(),
   duration: z.number().int().min(0).max(86_400).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 publicRouter.post(
@@ -221,7 +221,7 @@ publicRouter.get(
   '/meta',
   asyncHandler(async (_req, res) => {
     ok(res, {
-      name: 'SIGNAL API',
+      name: 'Portfolio API',
       version: '1.0.0',
       contentSource: await contentSource(),
       features: {

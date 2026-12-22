@@ -1,170 +1,103 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Ledge } from '@/components/garden/plant';
 import { Section, Reveal } from '@/components/ui/section';
-import { RadarChart } from '@/components/ui/charts';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/controls';
-import { useLocale } from '@/lib/i18n';
+import { useLocale, type DictKey } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 import type { Skill } from '@/content';
 
-const CATEGORY_LABEL: Record<string, string> = {
-  LANGUAGE: 'Languages',
-  BACKEND: 'Backend',
-  FRONTEND: 'Frontend',
-  DATABASE: 'Data',
-  DEVOPS: 'DevOps',
-  TESTING: 'Quality',
-  SECURITY: 'Security',
-  ARCHITECTURE: 'Architecture',
-  TOOLING: 'Tooling',
-  SOFT: 'Communication',
-};
+/** Surface to bedrock: what people see first, down to what everything stands on. */
+const DEPTH = [
+  'FRONTEND',
+  'BACKEND',
+  'LANGUAGE',
+  'SECURITY',
+  'ARCHITECTURE',
+  'TESTING',
+  'DEVOPS',
+  'TOOLING',
+  'SOFT',
+  'DATABASE',
+];
+const depthOf = (category: string) => (DEPTH.indexOf(category) + DEPTH.length) % DEPTH.length;
 
-const LEVEL_TONE: Record<string, string> = {
-  EXPERT: 'var(--color-verify-400)',
-  ADVANCED: 'var(--color-signal-400)',
-  WORKING: 'var(--color-forge-400)',
-  LEARNING: 'var(--color-data-400)',
-};
+const LEVELS = ['LEARNING', 'WORKING', 'ADVANCED', 'EXPERT'] as const;
+
+/** One to four dots, decorative: the level is always spelled out beside them or for screen readers. */
+function Dots({ level }: { level: Skill['level'] }) {
+  const filled = LEVELS.indexOf(level) + 1;
+  return (
+    <span className="flex gap-[3px]" aria-hidden="true">
+      {LEVELS.map((name, i) => (
+        <span
+          key={name}
+          className={cn(
+            'h-[5px] w-[5px] rounded-full',
+            i < filled ? 'bg-[var(--accent)]' : 'bg-[var(--line-strong)]',
+          )}
+        />
+      ))}
+    </span>
+  );
+}
 
 export function Skills({ skills }: { skills: Skill[] }) {
   const { t } = useLocale();
-  const [category, setCategory] = useState('all');
-
-  const categories = useMemo(() => {
-    const present = [...new Set(skills.map((s) => s.category))];
-    return ['all', ...present];
-  }, [skills]);
-
-  const filtered = useMemo(
-    () =>
-      (category === 'all' ? skills : skills.filter((s) => s.category === category))
-        .slice()
-        .sort((a, b) => b.proficiency - a.proficiency),
-    [skills, category],
-  );
-
-  const radarData = useMemo(() => {
-    const groups = new Map<string, { total: number; count: number }>();
-    for (const skill of skills) {
-      const entry = groups.get(skill.category) ?? { total: 0, count: 0 };
-      entry.total += skill.proficiency;
-      entry.count += 1;
-      groups.set(skill.category, entry);
-    }
-    return [...groups.entries()]
-      .map(([name, { total, count }]) => ({
-        name: CATEGORY_LABEL[name] ?? name,
-        value: Math.round(total / count),
-      }))
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 8);
-  }, [skills]);
+  const categories = [...new Set(skills.map((s) => s.category))].sort((a, b) => depthOf(a) - depthOf(b));
+  // The legend lists only levels that some skill actually claims.
+  const used = LEVELS.filter((level) => skills.some((s) => s.level === level));
 
   return (
     <Section
       id="skills"
+      dense
       kicker={t('section.skillsKicker')}
       title={t('section.skills')}
-      tone="verify"
-      intro="Proficiency is self-assessed and backed by the repositories listed under each skill — not a badge collection."
+      scenery={<Ledge name="stone" />}
       aside={
-        <Tabs value={category} onValueChange={setCategory}>
-          <TabsList>
-            {categories.map((cat) => (
-              <TabsTrigger key={cat} value={cat}>
-                {cat === 'all' ? t('skills.all') : (CATEGORY_LABEL[cat] ?? cat)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {used.map((level) => (
+            <li key={level} className="flex items-center gap-2 text-[12.5px] text-[var(--text-dim)]">
+              <Dots level={level} />
+              {t(`level.${level}` as DictKey)}
+            </li>
+          ))}
+        </ul>
       }
     >
-      <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div>
-          <motion.ul layout className="grid gap-2.5 sm:grid-cols-2">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((skill) => (
-                <motion.li
-                  key={skill.slug}
-                  layout
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="panel group relative overflow-hidden rounded-[10px] px-4 py-3.5"
-                >
-                  <div
-                    className="absolute inset-y-0 left-0 w-[2px] opacity-70 transition-opacity group-hover:opacity-100"
-                    style={{ background: skill.color ?? 'var(--accent)' }}
-                  />
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-[14.5px] font-semibold">{skill.name}</span>
-                    <span
-                      className="font-mono text-[11px] tabular-nums"
-                      style={{ color: LEVEL_TONE[skill.level] }}
-                    >
-                      {skill.proficiency}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-[var(--surface-2)]">
-                    <motion.div
-                      className="h-full rounded-full"
-                      style={{
-                        background: skill.color ?? 'var(--accent)',
-                        boxShadow: `0 0 10px -2px ${skill.color ?? 'var(--accent)'}`,
-                      }}
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.proficiency}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                    />
-                  </div>
-                  <p className="mt-2.5 text-[12.5px] leading-snug text-[var(--text-dim)]">{skill.blurb}</p>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.1em] text-[var(--text-faint)] uppercase">
-                    <span style={{ color: LEVEL_TONE[skill.level] }}>{skill.level}</span>
-                    <span>
-                      {skill.years} {t('skills.years')}
-                    </span>
-                    {skill.evidence.length > 0 ? (
-                      <span className="truncate text-[var(--text-dim)]" title={skill.evidence.join(', ')}>
-                        {t('skills.evidence')}: {skill.evidence.slice(0, 2).join(' · ')}
-                      </span>
-                    ) : null}
-                  </div>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </motion.ul>
-        </div>
-
-        <aside className="lg:sticky lg:top-[96px] lg:self-start">
-          <Reveal delay={0.08}>
-            <div className="panel rounded-[12px] p-5">
-              <h3 className="mono-label">Capability shape</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--text-dim)]">
-                Mean proficiency per discipline. Backend and data lead; platform and observability are the
-                active growth edge.
-              </p>
-              <div className="mt-3">
-                <RadarChart data={radarData} size={264} />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[var(--line)] pt-3">
-                {Object.entries(LEVEL_TONE).map(([level, color]) => (
-                  <span
-                    key={level}
-                    className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-[var(--text-dim)] uppercase"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
-                    {level}
-                  </span>
-                ))}
-              </div>
+      <Reveal>
+        <dl className="overflow-hidden rounded-[28px_28px_28px_6px]">
+          {categories.map((category, i) => (
+            <div
+              key={category}
+              className="grid items-center gap-x-8 gap-y-2.5 px-5 py-4 sm:grid-cols-[170px_minmax(0,1fr)] sm:px-7"
+              style={{
+                // Each stratum is darker than the one above it.
+                background: `color-mix(in srgb, #7fae88 ${Math.round(26 - (22 * i) / categories.length)}%, var(--ground, var(--surface)))`,
+              }}
+            >
+              <dt className="font-display text-[20px] font-semibold">{t(`skill.${category}` as DictKey)}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-1.5">
+                  {skills
+                    .filter((s) => s.category === category)
+                    .sort((a, b) => b.proficiency - a.proficiency)
+                    .map((skill) => (
+                      <li
+                        key={skill.slug}
+                        className="chip border-transparent bg-[rgb(5_14_9/0.38)] text-[13px] text-[var(--text)]"
+                      >
+                        {skill.name}
+                        <Dots level={skill.level} />
+                        <span className="sr-only">{t(`level.${skill.level}` as DictKey)}</span>
+                      </li>
+                    ))}
+                </ul>
+              </dd>
             </div>
-          </Reveal>
-        </aside>
-      </div>
+          ))}
+        </dl>
+      </Reveal>
     </Section>
   );
 }

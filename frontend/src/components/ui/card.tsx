@@ -1,8 +1,26 @@
 import { cn } from '@/lib/utils';
 
+/**
+ * Tone names predate the garden palette and are kept so call sites keep working.
+ * `base` is for borders, tints and fills; `ink` is the AA-safe text colour.
+ */
+const TONES: Record<string, { base: string; ink: string }> = {
+  signal: { base: 'var(--accent)', ink: 'var(--accent)' },
+  flux: { base: 'var(--info)', ink: 'var(--info-ink)' },
+  info: { base: 'var(--info)', ink: 'var(--info-ink)' },
+  pulse: { base: 'var(--petal)', ink: 'var(--petal-ink)' },
+  forge: { base: 'var(--warning)', ink: 'var(--warning-ink)' },
+  warning: { base: 'var(--warning)', ink: 'var(--warning-ink)' },
+  verify: { base: 'var(--success)', ink: 'var(--success-ink)' },
+  success: { base: 'var(--success)', ink: 'var(--success-ink)' },
+  data: { base: 'var(--bark)', ink: 'var(--bark-ink)' },
+  danger: { base: 'var(--danger)', ink: 'var(--danger-ink)' },
+};
+const toneOf = (tone: string) => TONES[tone] ?? TONES.signal!;
+
 export function Card({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('panel rounded-[12px]', className)} {...props}>
+    <div className={cn('panel rounded-[var(--radius-leaf)]', className)} {...props}>
       {children}
     </div>
   );
@@ -25,7 +43,7 @@ export function CardHeader({ className, children, ...props }: React.HTMLAttribut
 export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('font-display text-[15px] font-semibold tracking-tight text-[var(--text)]', className)}
+      className={cn('font-display text-[17px] leading-snug font-medium text-[var(--text)]', className)}
       {...props}
     >
       {children}
@@ -55,35 +73,30 @@ export function CardFooter({ className, children, ...props }: React.HTMLAttribut
 export function Badge({
   className,
   tone = 'neutral',
+  style,
   children,
   ...props
 }: React.HTMLAttributes<HTMLSpanElement> & {
   tone?: 'neutral' | 'signal' | 'success' | 'warning' | 'danger' | 'info' | 'data' | 'pulse' | 'forge';
 }) {
-  const tones: Record<string, string> = {
-    neutral: 'border-[var(--line-strong)] text-[var(--text-dim)] bg-[var(--surface-2)]',
-    signal:
-      'border-[var(--color-signal-500)] text-[var(--color-signal-300)] bg-[color-mix(in_srgb,var(--color-signal-500)_14%,transparent)]',
-    forge:
-      'border-[var(--color-forge-500)] text-[var(--color-forge-400)] bg-[color-mix(in_srgb,var(--color-forge-500)_14%,transparent)]',
-    success:
-      'border-[var(--color-verify-500)] text-[var(--color-verify-400)] bg-[color-mix(in_srgb,var(--color-verify-500)_14%,transparent)]',
-    warning:
-      'border-[var(--color-forge-500)] text-[var(--color-forge-400)] bg-[color-mix(in_srgb,var(--color-forge-500)_14%,transparent)]',
-    danger:
-      'border-[var(--color-alert-500)] text-[var(--color-alert-400)] bg-[color-mix(in_srgb,var(--color-alert-500)_14%,transparent)]',
-    info: 'border-[var(--color-flux-500)] text-[var(--color-flux-400)] bg-[color-mix(in_srgb,var(--color-flux-500)_14%,transparent)]',
-    data: 'border-[var(--color-data-500)] text-[var(--color-data-400)] bg-[color-mix(in_srgb,var(--color-data-500)_14%,transparent)]',
-    pulse:
-      'border-[var(--color-pulse-500)] text-[var(--color-pulse-400)] bg-[color-mix(in_srgb,var(--color-pulse-500)_14%,transparent)]',
-  };
+  const { base, ink } = toneOf(tone);
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] tracking-[0.1em] uppercase',
-        tones[tone],
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium',
+        tone === 'neutral' && 'border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--text-dim)]',
         className,
       )}
+      style={
+        tone === 'neutral'
+          ? style
+          : {
+              color: ink,
+              borderColor: `color-mix(in srgb, ${base} 45%, var(--surface))`,
+              background: `color-mix(in srgb, ${base} 9%, var(--surface))`,
+              ...style,
+            }
+      }
       {...props}
     >
       {children}
@@ -94,21 +107,15 @@ export function Badge({
 export function Progress({
   value,
   tone = 'signal',
+  label,
   className,
 }: {
   value: number;
   tone?: string;
+  /** What is being measured. A progressbar needs a name. */
+  label: string;
   className?: string;
 }) {
-  const colors: Record<string, string> = {
-    signal: 'var(--color-signal-400)',
-    success: 'var(--color-verify-400)',
-    warning: 'var(--color-forge-400)',
-    danger: 'var(--color-alert-400)',
-    data: 'var(--color-data-400)',
-    pulse: 'var(--color-pulse-400)',
-    info: 'var(--color-flux-400)',
-  };
   return (
     <div
       className={cn(
@@ -116,17 +123,14 @@ export function Progress({
         className,
       )}
       role="progressbar"
+      aria-label={label}
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
       <div
         className="h-full rounded-full transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        style={{
-          width: `${Math.max(0, Math.min(100, value))}%`,
-          background: `linear-gradient(90deg, color-mix(in srgb, ${colors[tone] ?? colors.signal} 55%, transparent), ${colors[tone] ?? colors.signal})`,
-          boxShadow: `0 0 12px -2px ${colors[tone] ?? colors.signal}`,
-        }}
+        style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: toneOf(tone).base }}
       />
     </div>
   );
@@ -163,30 +167,19 @@ export function StatTile({
   hint?: string;
   tone?: string;
 }) {
-  const accents: Record<string, string> = {
-    signal: 'var(--color-signal-400)',
-    forge: 'var(--color-forge-400)',
-    data: 'var(--color-data-400)',
-    pulse: 'var(--color-pulse-400)',
-    verify: 'var(--color-verify-400)',
-    flux: 'var(--color-flux-400)',
-  };
   return (
-    <div className="panel group relative overflow-hidden rounded-[10px] px-4 py-3.5 transition-transform duration-300 hover:-translate-y-0.5">
-      <div
-        className="absolute inset-x-0 top-0 h-px opacity-70"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${accents[tone] ?? accents.signal}, transparent)`,
-        }}
-      />
-      <div className="mono-label truncate">{label}</div>
-      <div
-        className="mt-1.5 font-display text-2xl font-bold tabular-nums"
-        style={{ color: accents[tone] ?? accents.signal }}
-      >
+    <div className="panel rounded-[var(--radius-leaf)] px-4 py-3.5">
+      <div className="flex items-center gap-2">
+        <span
+          className="h-1.5 w-1.5 shrink-0 rounded-[50%_50%_50%_0]"
+          style={{ background: toneOf(tone).base }}
+        />
+        <div className="mono-label truncate">{label}</div>
+      </div>
+      <div className="mt-1.5 font-mono text-[22px] leading-tight font-medium text-[var(--text)] tabular-nums">
         {value}
       </div>
-      {hint ? <div className="mt-1 truncate text-[11px] text-[var(--text-faint)]">{hint}</div> : null}
+      {hint ? <div className="mt-1 truncate text-[11.5px] text-[var(--text-faint)]">{hint}</div> : null}
     </div>
   );
 }

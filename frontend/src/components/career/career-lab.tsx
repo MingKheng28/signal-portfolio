@@ -14,7 +14,6 @@ import {
   FileText,
   Gauge,
   Loader2,
-  Radar,
   Save,
   Sparkles,
   Target,
@@ -24,10 +23,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge, Card, CardBody, CardHeader, CardTitle, Progress, StatTile } from '@/components/ui/card';
 import { Field, Input, Textarea } from '@/components/ui/input';
+import { PlantPhoto } from '@/components/ui/botanical';
 import { ScoreRing } from '@/components/ui/charts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/controls';
 import { Reveal } from '@/components/ui/section';
-import { useLocale, SAMPLE_JD } from '@/lib/i18n';
+import { useLocale, SAMPLE_JD, type DictKey } from '@/lib/i18n';
 import { clientApi } from '@/lib/data';
 import type { Content } from '@/content';
 import type { MatchResultPayload } from '@/lib/match-types';
@@ -99,7 +99,8 @@ function offlineEstimate(jd: string, content: Content) {
   } satisfies MatchResultPayload;
 }
 
-export function CareerLab({ content }: { content: Content }) {
+/** Owner-only job match tool, shown as a dashboard tab. */
+export function CareerLab({ content, token }: { content: Content; token: string | null }) {
   const { t } = useLocale();
   const [jd, setJd] = useState('');
   const [company, setCompany] = useState('');
@@ -112,11 +113,12 @@ export function CareerLab({ content }: { content: Content }) {
   const canAnalyze = jd.trim().length >= 40;
 
   async function analyze(save = false) {
-    if (!canAnalyze) return toast.error('Paste at least a few lines of the job description');
+    if (!canAnalyze) return toast.error(t('lab.tooShort'));
     setLoading(true);
     try {
       const data = await clientApi<MatchResultPayload>('/career/match', {
         method: 'POST',
+        token,
         body: JSON.stringify({
           jobDescription: jd,
           company: company || undefined,
@@ -132,7 +134,7 @@ export function CareerLab({ content }: { content: Content }) {
       setResult(offlineEstimate(jd, content));
       setOffline(true);
       setTab('overview');
-      toast.message('API offline — showing a local keyword estimate. Start the API for the full analysis.');
+      toast.message(t('lab.offlineToast'));
     } finally {
       setLoading(false);
     }
@@ -179,25 +181,22 @@ export function CareerLab({ content }: { content: Content }) {
     link.download = `career-match-${(company || 'report').toLowerCase().replace(/\s+/g, '-')}.md`;
     link.click();
     URL.revokeObjectURL(url);
-    toast.success('Report exported as Markdown');
+    toast.success(t('lab.exported'));
   }
 
   const verdictTone = result ? VERDICT_TONE[result.verdict] : 'neutral';
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pt-[104px] pb-20 sm:px-6 lg:px-10">
+    <div className="pt-1">
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-5 border-b border-[var(--line)] pb-7">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2.5">
-              <Radar className="h-4 w-4 text-[var(--color-pulse-400)]" />
-              <span className="mono-label !text-[var(--color-pulse-400)]">
-                Career intelligence · GitHub-aware
-              </span>
+              <span className="section-kicker">{t('lab.kicker')}</span>
             </div>
-            <h1 className="mt-3 font-display text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.03] font-bold tracking-[-0.035em]">
+            <h2 className="mt-2.5 font-display text-[clamp(1.7rem,3.4vw,2.3rem)] leading-[1.04] font-bold">
               {t('lab.title')}
-            </h1>
+            </h2>
             <p className="mt-3.5 text-[15px] leading-relaxed text-[var(--text-dim)]">{t('lab.subtitle')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -236,9 +235,9 @@ export function CareerLab({ content }: { content: Content }) {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-[var(--accent)]" />
-                Job description
+                {t('lab.jd')}
               </CardTitle>
-              <span className="font-mono text-[10.5px] text-[var(--text-faint)]">{jd.length} chars</span>
+              <span className="text-[12.5px] text-[var(--text-dim)]">{t('lab.chars', { n: jd.length })}</span>
             </CardHeader>
             <CardBody className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
@@ -263,10 +262,7 @@ export function CareerLab({ content }: { content: Content }) {
                   )}
                 </Field>
               </div>
-              <Field
-                label="Description"
-                hint="Requirements, stack, seniority and nice-to-haves. Nothing leaves your browser until you press Analyze."
-              >
+              <Field label={t('lab.jd')} hint={t('lab.hint')}>
                 {(props) => (
                   <Textarea
                     {...props}
@@ -274,7 +270,7 @@ export function CareerLab({ content }: { content: Content }) {
                     onChange={(e) => setJd(e.target.value)}
                     rows={16}
                     placeholder={t('lab.placeholder')}
-                    className="min-h-[320px] font-mono text-[12.5px] leading-relaxed"
+                    className="min-h-[320px] text-[14px] leading-relaxed"
                   />
                 )}
               </Field>
@@ -293,26 +289,21 @@ export function CareerLab({ content }: { content: Content }) {
                   onClick={() => analyze(true)}
                   disabled={!canAnalyze || loading}
                   title={t('lab.save')}
+                  aria-label={t('lab.save')}
                 >
                   <Save className="h-4 w-4" />
                 </Button>
               </div>
-              {!canAnalyze ? (
-                <p className="font-mono text-[11px] text-[var(--text-faint)]">{t('lab.empty')}</p>
-              ) : null}
+              {!canAnalyze ? <p className="text-[12.5px] text-[var(--text-dim)]">{t('lab.empty')}</p> : null}
             </CardBody>
           </Card>
 
-          <div className="panel mt-4 rounded-[11px] p-4">
-            <h3 className="mono-label">How the score works</h3>
-            <ul className="mt-2.5 space-y-1.5 text-[12px] leading-relaxed text-[var(--text-dim)]">
-              <li>— Weighted keyword coverage against a curated skill taxonomy (62%).</li>
-              <li>— TF-IDF cosine similarity between the posting and your whole profile corpus (28%).</li>
-              <li>— Seniority fit against your evidenced experience (10%).</li>
-              <li>— Skills marked LEARNING count as gaps, not matches.</li>
-              <li>
-                — Deterministic and reproducible; an LLM only rewrites the narrative when a key is configured.
-              </li>
+          <div className="panel mt-4 rounded-[var(--radius-leaf)] p-4">
+            <h2 className="font-display text-[17px]">{t('lab.how')}</h2>
+            <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[var(--text-dim)]">
+              {(['lab.how1', 'lab.how2', 'lab.how3', 'lab.how4', 'lab.how5'] as const).map((key) => (
+                <li key={key}>{t(key)}</li>
+              ))}
             </ul>
           </div>
         </div>
@@ -323,29 +314,11 @@ export function CareerLab({ content }: { content: Content }) {
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <Card className="grid min-h-[420px] place-items-center">
                   <CardBody className="text-center">
-                    <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--accent)]">
-                      <Target className="h-6 w-6" />
-                    </span>
-                    <h2 className="mt-4 font-display text-lg font-semibold">No analysis yet</h2>
+                    <PlantPhoto name="sorrel-1" className="mx-auto h-[150px] w-full" />
+                    <h2 className="mt-4 font-display text-xl">{t('lab.noResult')}</h2>
                     <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-[var(--text-dim)]">
-                      Paste a job description on the left, or load the sample. You will get a match score, the
-                      gaps that block you, tailored resume bullets, ATS checks and a roadmap generated from
-                      those gaps.
+                      {t('lab.noResultBody')}
                     </p>
-                    <div className="mt-5 flex flex-wrap justify-center gap-2">
-                      {[
-                        'Match score',
-                        'Skill gaps',
-                        'Tailored bullets',
-                        'ATS checks',
-                        'Roadmap',
-                        'Cover letter',
-                      ].map((item) => (
-                        <span key={item} className="chip">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
                   </CardBody>
                 </Card>
               </motion.div>
@@ -358,12 +331,10 @@ export function CareerLab({ content }: { content: Content }) {
                 className="space-y-4"
               >
                 {offline ? (
-                  <div className="flex items-start gap-2.5 rounded-[10px] border border-[var(--color-forge-500)] bg-[color-mix(in_srgb,var(--color-forge-500)_10%,transparent)] px-4 py-3">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-forge-400)]" />
+                  <div className="flex items-start gap-2.5 rounded-[var(--radius-leaf)] border border-[var(--warning)] bg-[color-mix(in_srgb,var(--warning)_10%,transparent)] px-4 py-3">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning-ink)]" />
                     <p className="text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-                      Offline estimate — the API on port 4000 is not reachable. Run{' '}
-                      <code className="font-mono text-[var(--accent)]">npm run dev:api</code> for the full
-                      TF-IDF engine, ATS checks and tailored bullets.
+                      {t('lab.offlineNote')}
                     </p>
                   </div>
                 ) : null}
@@ -373,32 +344,40 @@ export function CareerLab({ content }: { content: Content }) {
                     <ScoreRing score={result.score} label={t('lab.score')} size={140} />
                     <div className="min-w-[200px] flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone={verdictTone}>{result.verdict}</Badge>
+                        <Badge tone={verdictTone}>{t(`lab.verdict.${result.verdict}` as DictKey)}</Badge>
                         <Badge tone="data">{result.seniority}</Badge>
                         <Badge tone="neutral">{result.engine}</Badge>
                       </div>
-                      <h2 className="mt-3 font-display text-xl leading-snug font-semibold">
-                        {company || 'Target role'}
-                        {role ? ` — ${role}` : ''}
+                      <h2 className="mt-3 font-display text-xl leading-snug">
+                        {[role, company].filter(Boolean).join(', ') || t('lab.target')}
                       </h2>
                       <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <div>
                           <div className="flex items-baseline justify-between">
                             <span className="mono-label">{t('lab.coverage')}</span>
-                            <span className="font-mono text-[12px] text-[var(--accent)] tabular-nums">
+                            <span className="font-mono text-[12.5px] text-[var(--accent)] tabular-nums">
                               {Math.round(result.coverage * 100)}%
                             </span>
                           </div>
-                          <Progress value={result.coverage * 100} className="mt-1.5" />
+                          <Progress
+                            value={result.coverage * 100}
+                            label={t('lab.coverage')}
+                            className="mt-1.5"
+                          />
                         </div>
                         <div>
                           <div className="flex items-baseline justify-between">
                             <span className="mono-label">{t('lab.similarity')}</span>
-                            <span className="font-mono text-[12px] text-[var(--color-data-400)] tabular-nums">
+                            <span className="font-mono text-[12.5px] text-[var(--bark-ink)] tabular-nums">
                               {result.similarity.toFixed(3)}
                             </span>
                           </div>
-                          <Progress value={result.similarity * 100} tone="data" className="mt-1.5" />
+                          <Progress
+                            value={result.similarity * 100}
+                            tone="data"
+                            label={t('lab.similarity')}
+                            className="mt-1.5"
+                          />
                         </div>
                       </div>
                     </div>
@@ -419,19 +398,21 @@ export function CareerLab({ content }: { content: Content }) {
                   <StatTile
                     label={t('lab.matched')}
                     value={result.matched.length}
-                    hint="Requirements evidenced"
+                    hint={t('lab.evidenced')}
                     tone="verify"
                   />
                   <StatTile
                     label={t('lab.gaps')}
                     value={result.gaps.length}
-                    hint={`${result.gaps.filter((g) => g.priority === 'critical').length} critical`}
+                    hint={t('lab.critical', {
+                      n: result.gaps.filter((g) => g.priority === 'critical').length,
+                    })}
                     tone="forge"
                   />
                   <StatTile
                     label={t('lab.roadmap')}
                     value={result.roadmap.length}
-                    hint="Generated items"
+                    hint={t('lab.generated')}
                     tone="data"
                   />
                 </div>
@@ -450,34 +431,28 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-[var(--color-verify-400)]" />
+                          <CheckCircle2 className="h-4 w-4 text-[var(--success-ink)]" />
                           {t('lab.matched')}
                         </CardTitle>
                       </CardHeader>
                       <CardBody>
                         {result.matched.length === 0 ? (
-                          <p className="text-[13px] text-[var(--text-dim)]">
-                            No taxonomy terms matched — this posting may be outside your current domain.
-                          </p>
+                          <p className="text-[13px] text-[var(--text-dim)]">{t('lab.noMatched')}</p>
                         ) : (
                           <ul className="grid gap-2 sm:grid-cols-2">
                             {result.matched.map((match) => (
                               <li
                                 key={match.term}
-                                className="rounded-[9px] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
+                                className="rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-display text-[13.5px] font-semibold">
-                                    {match.term}
-                                  </span>
-                                  <span className="font-mono text-[10.5px] text-[var(--text-faint)]">
+                                  <span className="font-display text-[13.5px]">{match.term}</span>
+                                  <span className="font-mono text-[12.5px] text-[var(--text-faint)]">
                                     w {match.weight}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-dim)]">
-                                  {match.evidence.length
-                                    ? match.evidence.join(' · ')
-                                    : 'Present in profile corpus'}
+                                <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-dim)]">
+                                  {match.evidence.length ? match.evidence.join(', ') : t('lab.inProfile')}
                                 </p>
                               </li>
                             ))}
@@ -490,7 +465,7 @@ export function CareerLab({ content }: { content: Content }) {
                       <Card>
                         <CardHeader>
                           <CardTitle className="flex items-center gap-2">
-                            <Sparkles className="h-4 w-4 text-[var(--color-forge-400)]" />
+                            <Sparkles className="h-4 w-4 text-[var(--warning-ink)]" />
                             {t('lab.strengths')}
                           </CardTitle>
                         </CardHeader>
@@ -502,9 +477,7 @@ export function CareerLab({ content }: { content: Content }) {
                                 className="flex flex-wrap items-baseline gap-2 text-[13px]"
                               >
                                 <span className="font-semibold text-[var(--accent)]">{strength.term}</span>
-                                <span className="text-[var(--text-dim)]">
-                                  {strength.evidence.join(' · ')}
-                                </span>
+                                <span className="text-[var(--text-dim)]">{strength.evidence.join(', ')}</span>
                               </li>
                             ))}
                           </ul>
@@ -515,7 +488,7 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <Gauge className="h-4 w-4 text-[var(--color-signal-400)]" />
+                          <Gauge className="h-4 w-4 text-[var(--accent)]" />
                           {t('lab.suggestions')}
                         </CardTitle>
                       </CardHeader>
@@ -526,9 +499,7 @@ export function CareerLab({ content }: { content: Content }) {
                               key={i}
                               className="flex gap-3 text-[13.5px] leading-relaxed text-[var(--text-muted)]"
                             >
-                              <span className="font-mono text-[11px] text-[var(--accent)]">
-                                {String(i + 1).padStart(2, '0')}
-                              </span>
+                              <span className="font-mono text-[12.5px] text-[var(--accent)]">{i + 1}</span>
                               {suggestion}
                             </li>
                           ))}
@@ -541,31 +512,29 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <AlertTriangle className="h-4 w-4 text-[var(--color-forge-400)]" />
+                          <AlertTriangle className="h-4 w-4 text-[var(--warning-ink)]" />
                           {t('lab.gaps')}
                         </CardTitle>
-                        <span className="font-mono text-[10.5px] text-[var(--text-faint)]">
-                          sorted by weight
+                        <span className="font-mono text-[12.5px] text-[var(--text-faint)]">
+                          {t('lab.sorted')}
                         </span>
                       </CardHeader>
                       <CardBody>
                         {result.gaps.length === 0 ? (
-                          <p className="text-[13px] text-[var(--text-dim)]">
-                            No gaps detected against the taxonomy — a strong alignment.
-                          </p>
+                          <p className="text-[13px] text-[var(--text-dim)]">{t('lab.noGaps')}</p>
                         ) : (
                           <ul className="space-y-3">
                             {result.gaps.map((gap) => (
                               <li
                                 key={gap.term}
-                                className="rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] p-4"
+                                className="rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] p-4"
                               >
                                 <div className="flex flex-wrap items-center gap-2">
                                   <Badge tone={PRIORITY_TONE[gap.priority]}>
                                     {t(`lab.priority.${gap.priority}` as 'lab.priority.critical')}
                                   </Badge>
-                                  <span className="font-display text-[15px] font-semibold">{gap.term}</span>
-                                  <span className="ml-auto font-mono text-[11px] text-[var(--text-faint)]">
+                                  <span className="font-display text-[15px]">{gap.term}</span>
+                                  <span className="ml-auto font-mono text-[12.5px] text-[var(--text-faint)]">
                                     ~{gap.estimatedWeeks} {t('lab.weeks')}
                                   </span>
                                 </div>
@@ -578,7 +547,7 @@ export function CareerLab({ content }: { content: Content }) {
                                   href={gap.resource.url}
                                   target="_blank"
                                   rel="noreferrer noopener"
-                                  className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--accent)] hover:opacity-80"
+                                  className="link-underline mt-2.5 inline-flex items-center gap-1.5 text-[13px] text-[var(--accent)]"
                                 >
                                   <BookOpen className="h-3 w-3" />
                                   {gap.resource.label}
@@ -595,22 +564,19 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <FileText className="h-4 w-4 text-[var(--color-data-400)]" />
+                          <FileText className="h-4 w-4 text-[var(--bark-ink)]" />
                           {t('lab.bullets')}
                         </CardTitle>
                       </CardHeader>
                       <CardBody>
                         {result.tailoredBullets.length === 0 ? (
-                          <p className="text-[13px] text-[var(--text-dim)]">
-                            No bullets could be tailored offline. Run the API for keyword-aware rewrites of
-                            your real experience bullets.
-                          </p>
+                          <p className="text-[13px] text-[var(--text-dim)]">{t('lab.noBullets')}</p>
                         ) : (
                           <ul className="space-y-4">
                             {result.tailoredBullets.map((bullet, i) => (
                               <li
                                 key={i}
-                                className="rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] p-4"
+                                className="rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] p-4"
                               >
                                 <p className="text-[12.5px] leading-relaxed text-[var(--text-faint)] line-through decoration-[var(--line-strong)]">
                                   {bullet.original}
@@ -637,30 +603,27 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-[var(--color-verify-400)]" />
+                          <CheckCircle2 className="h-4 w-4 text-[var(--success-ink)]" />
                           {t('lab.ats')}
                         </CardTitle>
                       </CardHeader>
                       <CardBody>
                         {result.atsChecks.length === 0 ? (
-                          <p className="text-[13px] text-[var(--text-dim)]">
-                            ATS checks run server-side against the plain-text resume export. Start the API to
-                            see them.
-                          </p>
+                          <p className="text-[13px] text-[var(--text-dim)]">{t('lab.noAts')}</p>
                         ) : (
                           <ul className="space-y-2.5">
                             {result.atsChecks.map((check) => (
                               <li key={check.label} className="flex items-start gap-2.5">
                                 {check.pass ? (
-                                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-verify-400)]" />
+                                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success-ink)]" />
                                 ) : (
-                                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-alert-400)]" />
+                                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger-ink)]" />
                                 )}
                                 <span>
                                   <span className="block text-[13.5px] font-medium text-[var(--text)]">
                                     {check.label}
                                   </span>
-                                  <span className="mt-0.5 block text-[12px] text-[var(--text-dim)]">
+                                  <span className="mt-0.5 block text-[12.5px] text-[var(--text-dim)]">
                                     {check.detail}
                                   </span>
                                 </span>
@@ -676,27 +639,23 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <Target className="h-4 w-4 text-[var(--color-pulse-400)]" />
+                          <Target className="h-4 w-4 text-[var(--petal-ink)]" />
                           {t('lab.roadmap')}
                         </CardTitle>
                       </CardHeader>
                       <CardBody>
                         {result.roadmap.length === 0 ? (
-                          <p className="text-[13px] text-[var(--text-dim)]">
-                            No roadmap items — nothing to close.
-                          </p>
+                          <p className="text-[13px] text-[var(--text-dim)]">{t('lab.noRoadmap')}</p>
                         ) : (
                           <ol className="space-y-3">
                             {result.roadmap.map((item) => (
                               <li
                                 key={item.title}
-                                className="flex gap-3 rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] p-4"
+                                className="flex gap-3 rounded-[var(--radius-leaf)] border border-[var(--line)] bg-[var(--surface-2)] p-4"
                               >
                                 <Badge tone="data">{item.quarter}</Badge>
                                 <span className="min-w-0">
-                                  <span className="block font-display text-[14px] font-semibold">
-                                    {item.title}
-                                  </span>
+                                  <span className="block font-display text-[14px]">{item.title}</span>
                                   <span className="mt-1 block text-[12.5px] leading-relaxed text-[var(--text-dim)]">
                                     {item.description}
                                   </span>
@@ -705,10 +664,7 @@ export function CareerLab({ content }: { content: Content }) {
                             ))}
                           </ol>
                         )}
-                        <p className="mt-4 font-mono text-[11px] text-[var(--text-faint)]">
-                          Sign in to the dashboard and use “Add gaps to roadmap” to persist these as real
-                          roadmap items.
-                        </p>
+                        <p className="mt-4 text-[12.5px] text-[var(--text-dim)]">{t('lab.roadmapNote')}</p>
                       </CardBody>
                     </Card>
                   </TabsContent>
@@ -717,20 +673,19 @@ export function CareerLab({ content }: { content: Content }) {
                     <Card>
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                          <FileText className="h-4 w-4 text-[var(--color-forge-400)]" />
+                          <FileText className="h-4 w-4 text-[var(--warning-ink)]" />
                           {t('lab.cover')}
                         </CardTitle>
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => {
-                            if (!result.coverLetter)
-                              return toast.message('Cover letters need the API (and optionally an AI key).');
+                            if (!result.coverLetter) return toast.message(t('lab.noCoverToast'));
                             navigator.clipboard.writeText(result.coverLetter);
-                            toast.success('Copied');
+                            toast.success(t('cta.copied'));
                           }}
                         >
-                          Copy
+                          {t('lab.copy')}
                         </Button>
                       </CardHeader>
                       <CardBody>
@@ -740,9 +695,7 @@ export function CareerLab({ content }: { content: Content }) {
                           </pre>
                         ) : (
                           <p className="text-[13px] leading-relaxed text-[var(--text-dim)]">
-                            Set <code className="font-mono text-[var(--accent)]">AI_API_KEY</code> in .env to
-                            generate a tailored cover letter. Without a key the deterministic engine still
-                            produces the score, gaps, bullets and roadmap.
+                            {t('lab.noCover')}
                           </p>
                         )}
                       </CardBody>

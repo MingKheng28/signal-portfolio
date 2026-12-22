@@ -8,6 +8,8 @@ import {
   readingTime,
   seededRandom,
   slugify,
+  withoutMarks,
+  yearRange,
 } from '../src/lib/utils';
 import { seedContent } from '../src/content';
 import { toJsonResume, toPlainText } from '../src/lib/resume-export';
@@ -21,6 +23,17 @@ describe('utils', () => {
   it('formats dates and ranges unambiguously', () => {
     expect(formatDate('2026-05-15')).toBe('May 2026');
     expect(formatDate(null)).toBe('Present');
+  });
+
+  it('gives schooling in years and marks a date still ahead', () => {
+    expect(yearRange('2025-11-24', '2025-11-29')).toBe('2025');
+    expect(yearRange('2018-09-01', '2022-06-01')).toBe('2018 — 2022');
+    expect(yearRange('2022-01-01', '2999-12-31')).toBe('2022 — 2999 (expected)');
+    expect(yearRange('2022-01-01', null)).toBe('2022 — Present');
+  });
+
+  it('writes Vietnamese names in plain Latin letters', () => {
+    expect(withoutMarks('Vy Nguyễn Minh Khang, Đồng Nai')).toBe('Vy Nguyen Minh Khang, Dong Nai');
   });
 
   it('computes durations', () => {
@@ -77,6 +90,11 @@ describe('seed content integrity', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
+  it('sets the given name apart only when it ends the full name', () => {
+    const { fullName, givenName } = seedContent.profile;
+    expect(fullName.endsWith(givenName!)).toBe(true);
+  });
+
   it('provides Vietnamese variants for bilingual profile fields', () => {
     expect(seedContent.profile.summaryVi.length).toBeGreaterThan(50);
     expect(seedContent.profile.longBioVi.length).toBeGreaterThan(50);
@@ -114,6 +132,10 @@ describe('resume exports', () => {
     }
     expect(text).toContain(seedContent.profile.email);
     expect(text).not.toMatch(/\|---/);
+    // Plain Latin letters throughout, and unused skills are not mixed in with the rest.
+    expect(text).not.toMatch(/[\u0300-\u036f\u1ea0-\u1ef9đĐ]/);
+    expect(text).toContain('VY NGUYEN MINH KHANG');
+    expect(text).toMatch(/Familiar with: .*C\+\+/);
     const words = text.split(/\s+/).filter(Boolean).length;
     expect(words).toBeGreaterThan(350);
     expect(words).toBeLessThan(1600);

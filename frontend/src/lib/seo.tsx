@@ -1,13 +1,51 @@
+import type { Metadata } from 'next';
 import type { Profile, Social } from '@/content';
+import { withoutMarks } from '@/lib/utils';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+
+/**
+ * Metadata for a subpage. Next replaces the layout's `openGraph` wholesale, so
+ * every page has to name its own card.
+ */
+export function pageMeta({
+  title,
+  description,
+  path,
+  type = 'website',
+  article,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'website' | 'article';
+  article?: { publishedTime: string; tags: string[] };
+}): Metadata {
+  const image = `/api/og?${new URLSearchParams({ title, subtitle: description })}`;
+  return {
+    title,
+    description,
+    // Every page keeps the feed link: alternates replace the root layout's whole object.
+    alternates: { canonical: path, types: { 'application/rss+xml': '/feed.xml' } },
+    openGraph: {
+      type,
+      title,
+      description,
+      url: path,
+      siteName: 'Vy Nguyễn Minh Khang — Portfolio',
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+      ...article,
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  };
+}
 
 export function personSchema(profile: Profile, socials: Social[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.fullName,
-    alternateName: profile.handle,
+    alternateName: [profile.nickname, withoutMarks(profile.fullName), profile.handle].filter(Boolean),
     jobTitle: profile.role,
     description: profile.summary,
     email: `mailto:${profile.email}`,
@@ -31,7 +69,8 @@ export function personSchema(profile: Profile, socials: Social[]) {
       'Next.js',
     ],
     knowsLanguage: ['vi', 'en'],
-    worksFor: { '@type': 'Organization', name: 'Independent' },
+    worksFor: { '@type': 'Organization', name: 'VietProDev' },
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Dong Nai Technology University' },
   };
 }
 
@@ -39,7 +78,7 @@ export function websiteSchema(profile: Profile) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: `${profile.fullName} — SIGNAL`,
+    name: `${profile.fullName} — Portfolio`,
     url: SITE,
     inLanguage: ['en', 'vi'],
     author: { '@type': 'Person', name: profile.fullName },

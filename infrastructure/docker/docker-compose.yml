@@ -36,10 +36,11 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-signal}:${POSTGRES_PASSWORD:-signal}@db:5432/${POSTGRES_DB:-signal}?schema=public
       DIRECT_DATABASE_URL: postgresql://${POSTGRES_USER:-signal}:${POSTGRES_PASSWORD:-signal}@db:5432/${POSTGRES_DB:-signal}?schema=public
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret-at-least-32-characters-long}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-refresh-secret-at-least-32-characters-long}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET in .env}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?set JWT_REFRESH_SECRET in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@signal.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe!2026}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      ANALYTICS_SALT: ${ANALYTICS_SALT:?set ANALYTICS_SALT in .env}
       GITHUB_USERNAME: ${GITHUB_USERNAME:-MingKheng28}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       AI_API_KEY: ${AI_API_KEY:-}

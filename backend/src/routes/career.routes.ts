@@ -23,6 +23,8 @@ const matchSchema = z.object({
 
 careerRouter.post(
   '/match',
+  // Owner-only: these run the matcher and, when configured, a paid AI model.
+  requireAuth,
   asyncHandler(async (req, res) => {
     const payload = parse(matchSchema, req.body);
     const content = await readContent();
@@ -83,6 +85,8 @@ careerRouter.post(
 
 careerRouter.post(
   '/cover-letter',
+  // Owner-only: these run the matcher and, when configured, a paid AI model.
+  requireAuth,
   asyncHandler(async (req, res) => {
     const payload = parse(matchSchema.pick({ jobDescription: true, company: true, role: true }), req.body);
     const content = await readContent();

@@ -39,6 +39,7 @@ const resume = {
     studyType: e.degree,
     startDate: e.startDate.slice(0, 10),
     endDate: e.endDate ? e.endDate.slice(0, 10) : '',
+    ...(e.grade?.startsWith('GPA') ? { score: e.grade.replace('GPA ', '') } : {}),
     courses: arr(e.highlights),
   })),
   skills: content.skills.map((s) => ({

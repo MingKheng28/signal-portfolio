@@ -2,14 +2,13 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'SIGNAL — Portfolio & Career Intelligence',
-    short_name: 'SIGNAL',
-    description:
-      'Portfolio, ATS-friendly resume and GitHub career intelligence for a fullstack software engineer.',
+    name: 'Vy Nguyễn Minh Khang — Portfolio',
+    short_name: 'Portfolio',
+    description: 'Portfolio and resume of Vy Nguyễn Minh Khang, backend and fullstack developer.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#05080c',
-    theme_color: '#05080c',
+    background_color: '#e9f1ea',
+    theme_color: '#e9f1ea',
     orientation: 'portrait-primary',
     categories: ['portfolio', 'productivity', 'developer tools'],
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],

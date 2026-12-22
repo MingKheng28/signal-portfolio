@@ -202,9 +202,9 @@ githubRouter.get(
 
 githubRouter.get(
   '/analytics',
-  asyncHandler(async (req, res) => {
-    const analytics = await getAnalytics(req.query.refresh === 'true');
-    ok(res, analytics);
+  // Public and cached. Forcing a refetch costs GitHub rate limit, so that is POST /sync (owner only).
+  asyncHandler(async (_req, res) => {
+    ok(res, await getAnalytics(false));
   }),
 );
 

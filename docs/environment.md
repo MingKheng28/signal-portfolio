@@ -9,9 +9,8 @@ Legend: 🔴 required for the API · 🟡 optional, enables a feature · 🟢 pu
 
 | Variable                                                                                 | Default                        | Notes                                                                                       |
 | ---------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
-| 🟢 `NEXT_PUBLIC_SITE_NAME`                                                               | `SIGNAL`                       | Brand wordmark                                                                              |
 | 🟢 `NEXT_PUBLIC_SITE_URL`                                                                | `http://localhost:3000`        | Canonical base for sitemap, robots, OG, JSON-LD. **Set to your real domain in production.** |
-| 🟢 `NEXT_PUBLIC_OWNER_NAME`                                                              | `Ming Kheng`                   | Display name (editable placeholder derived from the GitHub handle)                          |
+| 🟢 `NEXT_PUBLIC_OWNER_NAME`                                                              | `Vy Nguyễn Minh Khang`         | Full name                                                                                   |
 | 🟢 `NEXT_PUBLIC_OWNER_HANDLE`                                                            | `MingKheng28`                  | GitHub handle                                                                               |
 | 🟢 `NEXT_PUBLIC_OWNER_ROLE`                                                              | `Fullstack Software Engineer`  | Headline                                                                                    |
 | 🟢 `NEXT_PUBLIC_OWNER_TAGLINE`                                                           | —                              | One-line value statement                                                                    |
@@ -29,7 +28,6 @@ Legend: 🔴 required for the API · 🟡 optional, enables a feature · 🟢 pu
 | ---------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------ |
 | 🟢 `NEXT_PUBLIC_API_BASE_URL`                  | `http://localhost:4000/api/v1` | Where the browser and RSC fetch content                                              |
 | 🟢 `NEXT_PUBLIC_OFFLINE_MODE`                  | `false`                        | `true` = never call the API; seed only. Useful for Vercel-only deploys and CI builds |
-| 🟢 `NEXT_PUBLIC_ENABLE_3D`                     | `true`                         | `false` = SVG poster instead of WebGL                                                |
 | 🟢 `NEXT_PUBLIC_ENABLE_ANALYTICS`              | `false`                        | Master switch for third-party scripts                                                |
 | 🟢 `NEXT_PUBLIC_ENABLE_CONSENT_BANNER`         | `true`                         | GDPR-style consent gate                                                              |
 | 🟢 `NEXT_PUBLIC_RESUME_PDF_URL` / `CV_PDF_URL` | `/cv/resume.pdf`, `/cv/cv.pdf` | Static export locations                                                              |
@@ -126,20 +124,28 @@ First-party cookieless analytics is always on and needs no configuration.
 
 ## 10. Contact delivery
 
-| Variable                                                 | Default                                    | Notes                                                     |
-| -------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------- |
-| `MAIL_PROVIDER`                                          | `console`                                  | `console` logs the message; `resend` or `smtp` deliver it |
-| 🟡 `RESEND_API_KEY`                                      | blank                                      | Required for `resend`                                     |
-| `MAIL_FROM`                                              | `SIGNAL Portfolio <onboarding@resend.dev>` | Must be a verified sender on Resend                       |
-| `MAIL_TO`                                                | owner email                                | Inbox destination                                         |
-| 🟡 `SMTP_HOST` / `PORT` / `SECURE` / `USER` / `PASSWORD` | blank / 587 / false                        | Required for `smtp`                                       |
-| 🟡 `CONTACT_WEBHOOK_URL`                                 | blank                                      | Slack/Discord/automation webhook, fired alongside email   |
+| Variable                                                 | Default                             | Notes                                                     |
+| -------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------- |
+| `MAIL_PROVIDER`                                          | `console`                           | `console` logs the message; `resend` or `smtp` deliver it |
+| 🟡 `RESEND_API_KEY`                                      | blank                               | Required for `resend`                                     |
+| `MAIL_FROM`                                              | `Portfolio <onboarding@resend.dev>` | Must be a verified sender on Resend                       |
+| `MAIL_TO`                                                | owner email                         | Inbox destination                                         |
+| 🟡 `SMTP_HOST` / `PORT` / `SECURE` / `USER` / `PASSWORD` | blank / 587 / false                 | Required for `smtp`                                       |
+| 🟡 `CONTACT_WEBHOOK_URL`                                 | blank                               | Slack/Discord/automation webhook, fired alongside email   |
 
 ## 11. Storage
 
 `STORAGE_DRIVER` (`local`|`s3`), `UPLOAD_DIR`, `MAX_UPLOAD_MB`, `S3_ENDPOINT`, `S3_REGION`,
-`S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_BASE_URL`.
-Local uploads are the default; the S3 path is provided for media at scale.
+`S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_BASE_URL`, `S3_FORCE_PATH_STYLE`.
+
+Uploads go through **Dashboard → Media** (`POST /api/v1/admin/media`, multipart field `file`).
+Only PNG, JPEG, WebP, GIF, AVIF and PDF are accepted, checked by file signature; SVG is refused.
+Local uploads are the default. With `STORAGE_DRIVER=s3` files go to any S3-compatible bucket.
+For Neon object storage use the branch's storage endpoint as `S3_ENDPOINT`, keep
+`S3_FORCE_PATH_STYLE=true` (virtual-host URLs fail Neon's TLS certificate), and leave
+`S3_PUBLIC_BASE_URL` blank: the bucket is private, so files are streamed by
+`GET /api/v1/files/<key>`. Each `MediaAsset` row records its `driver`, so files uploaded
+before a driver switch keep resolving.
 
 ## 12. SEO / integrations
 

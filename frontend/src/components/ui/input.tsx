@@ -5,7 +5,7 @@ import * as LabelPrimitive from '@radix-ui/react-label';
 import { cn } from '@/lib/utils';
 
 const fieldBase =
-  'w-full rounded-[8px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-200 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_28%,transparent)] disabled:opacity-50';
+  'w-full rounded-[8px] border border-[var(--line-strong)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-200 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_28%,transparent)] disabled:opacity-50';
 
 export const Input = forwardRef<
   HTMLInputElement,
@@ -72,7 +72,7 @@ export function Field({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 flex items-center gap-1 text-[12px] text-[var(--danger)]"
+          className="mt-1.5 flex items-center gap-1 text-[12px] text-[var(--danger-ink)]"
         >
           {error}
         </p>

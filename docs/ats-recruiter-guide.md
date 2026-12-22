@@ -14,26 +14,29 @@ What a recruiter needs, in order:
 5. **Availability** — explicit, current.
 6. **Contact** — one click, always reachable.
 
-How SIGNAL answers each:
+How this site answers each:
 
 | Need         | Implementation                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------- |
-| Who          | `h1` with the name at `clamp(2.9rem,7.4vw,5.4rem)`, left column, never gated by WebGL             |
+| Who          | `h1` with the name across the first screen, in the server HTML                                    |
 | What         | Headline + role line + years of experience + employment-type badges on each role                  |
 | Proof        | 10 case studies with problem → approach → outcome, architecture ladders, repository links         |
 | Match        | Skills carry proficiency **and the repositories that evidence them**; Career Lab scores a real JD |
 | Availability | Live status pill in the hero, `availability` field in the profile model                           |
 | Contact      | Fixed nav resume button, hero contact CTA, `/contact` section, mailto fallback, copy-email button |
 
-The 3D scene is an accent on the right. It never blocks text, never hijacks scroll, and
-degrades to a static poster. A hiring manager on a locked-down laptop still gets the whole page.
+The plants are ordinary images around the text, so they never block reading. The opening
+plays once per session and any key, click or scroll skips it. The page needs no WebGL, and without
+JavaScript it is complete, with the plants standing still.
 
 ## The ATS path
 
 `/resume` and the exports are a **different render of the same data**, optimised for parsers:
 
 - Single column. No layout tables, no text boxes, no multi-column CSS.
-- Standard headings: `SUMMARY`, `SKILLS`, `EXPERIENCE`, `PROJECTS`, `EDUCATION`, `CERTIFICATIONS`, `LANGUAGES`.
+- Standard headings: `SUMMARY`, `SKILLS`, `EXPERIENCE`, `PROJECTS`, `EDUCATION`, `AWARDS AND CERTIFICATIONS`, `LANGUAGES`.
+- The PDF and text exports are written in plain Latin letters ("Vy Nguyen Minh Khang"): the standard PDF fonts have no Vietnamese ones, and older parsers garble them. The site and JSON Resume keep the marks.
+- Skills marked `LEARNING` are listed apart, under "Familiar with".
 - Real, selectable text. Nothing meaningful inside images, canvas or SVG.
 - Contact details in the document body — not in a PDF header/footer, which many parsers drop.
 - Reverse-chronological experience with unambiguous `Mon YYYY – Mon YYYY` dates.

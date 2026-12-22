@@ -1,4 +1,5 @@
 import { loadSeed, type SeedContent } from '../data/seed.js';
+import { readingMinutes } from '../lib/reading.js';
 import { databaseHealthyCached, prisma } from '../lib/prisma.js';
 import { logger } from '../lib/logger.js';
 
@@ -24,6 +25,20 @@ export type Collection =
  * therefore renders identically with or without a database — never an empty shell.
  */
 export async function readContent(): Promise<SeedContent> {
+  return withReadingTime(await readContentRaw());
+}
+
+function withReadingTime(content: SeedContent): SeedContent {
+  return {
+    ...content,
+    posts: (content.posts as { content?: string }[]).map((p) => ({
+      ...p,
+      readingMinutes: readingMinutes(p.content),
+    })),
+  } as SeedContent;
+}
+
+async function readContentRaw(): Promise<SeedContent> {
   const seed = loadSeed();
   if (!(await databaseHealthyCached())) return seed;
 

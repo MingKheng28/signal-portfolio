@@ -1,169 +1,588 @@
 @import 'tailwindcss';
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   SIGNAL design system
-   Concept: an engineering telemetry console. Phosphor cyan carries the largest
-   fields; amber/violet/magenta/lime/red are full-chroma instrument accents.
-   Dark = graphite instrument panel. Light = warm blueprint paper.
+   Portfolio design system — a terrarium
+   Misted glass and daylight at the top, stone and root at the bottom. Ferns
+   supply the accent, wood sorrel the single flower colour.
+
+   Sage, petal and the plain status hues are for rules, fills and marks. Text
+   uses the matching `*-ink` token, which holds WCAG AA on every surface.
    ───────────────────────────────────────────────────────────────────────────── */
 
 @theme {
-  --font-display: var(--font-space-grotesk), 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-be-vietnam), 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-
-  /* Dominant family — phosphor signal */
-  --color-signal-50: #ecfeff;
-  --color-signal-100: #cffafe;
-  --color-signal-200: #a5f3fc;
-  --color-signal-300: #67e8f9;
-  --color-signal-400: #22d3ee;
-  --color-signal-500: #06b6d4;
-  --color-signal-600: #0891b2;
-  --color-signal-700: #0e7490;
-  --color-signal-800: #155e75;
-  --color-signal-900: #164e63;
-
-  /* Instrument accents */
-  --color-flux-400: #60a5fa;
-  --color-flux-500: #3b82f6;
-  --color-flux-600: #2563eb;
-  --color-pulse-400: #f472b6;
-  --color-pulse-500: #ec4899;
-  --color-pulse-600: #db2777;
-  --color-forge-400: #fbbf24;
-  --color-forge-500: #f59e0b;
-  --color-forge-600: #d97706;
-  --color-verify-400: #a3e635;
-  --color-verify-500: #84cc16;
-  --color-verify-600: #65a30d;
-  --color-data-400: #a78bfa;
-  --color-data-500: #8b5cf6;
-  --color-data-600: #7c3aed;
-  --color-alert-400: #f87171;
-  --color-alert-500: #ef4444;
-  --color-alert-600: #dc2626;
-
-  /* Cool graphite neutrals (dark instrument panel) */
-  --color-ink-950: #05080c;
-  --color-ink-900: #0a0f16;
-  --color-ink-850: #0e141c;
-  --color-ink-800: #121a24;
-  --color-ink-700: #1a2430;
-  --color-ink-600: #24303e;
-  --color-ink-500: #33414f;
-  --color-ink-400: #4d5f70;
-  --color-ink-300: #7b8b9c;
-  --color-ink-200: #a8b6c4;
-  --color-ink-100: #d3dce5;
-  --color-ink-50: #eef3f8;
-
-  /* Warm blueprint paper neutrals (light mode) */
-  --color-paper-50: #fbfaf7;
-  --color-paper-100: #f5f2ec;
-  --color-paper-200: #e9e4da;
-  --color-paper-300: #d8d1c4;
-  --color-paper-400: #b3aa99;
-  --color-paper-500: #8a8172;
-  --color-paper-600: #5f584c;
-  --color-paper-700: #403b33;
-  --color-paper-800: #26231e;
-  --color-paper-900: #17150f;
 
   --radius-xs: 3px;
   --radius-sm: 5px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 18px;
+  /* One corner stays pinched, like a leaf at its stem. */
+  --radius-leaf: 16px 16px 16px 4px;
 
-  --shadow-instrument: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 18px 50px -20px rgb(0 0 0 / 0.75);
-  --shadow-lift: 0 24px 60px -28px rgb(6 182 212 / 0.35);
+  /* Green-tinted, never black. */
+  --shadow-instrument: 0 1px 2px rgb(18 48 31 / 0.05), 0 16px 36px -26px rgb(18 48 31 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(18 48 31 / 0.06), 0 24px 48px -26px rgb(18 48 31 / 0.38);
+  --shadow-lg: 0 12px 28px -12px rgb(18 48 31 / 0.26);
+  --shadow-xl: 0 22px 44px -18px rgb(18 48 31 / 0.32);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
-
-  --animate-drift: drift 26s linear infinite;
-  --animate-sweep: sweep 7s var(--ease-in-out-quart) infinite;
-  --animate-blip: blip 2.4s ease-in-out infinite;
-  --animate-marquee: marquee 42s linear infinite;
-  --animate-grain: grain 8s steps(10) infinite;
 }
 
-@keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
-}
-@keyframes sweep {
-  0%, 100% { opacity: 0.15; transform: translateX(-30%); }
-  50% { opacity: 0.5; transform: translateX(30%); }
-}
-@keyframes blip {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
-  50% { opacity: 0.55; box-shadow: 0 0 0 6px transparent; }
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  30% { transform: translate(3%, -15%); }
-  50% { transform: translate(12%, 9%); }
-  70% { transform: translate(9%, 4%); }
-  90% { transform: translate(-1%, 7%); }
+/* For the largest text: it must be painted from the first frame. */
+@keyframes rise-solid {
+  from {
+    transform: translateY(16px);
+  }
 }
 
-/* ── Semantic surface tokens, swapped by theme ─────────────────────────────── */
+/* ── Semantic tokens: daylight (default) ──────────────────────────────────── */
 :root {
-  --bg: var(--color-ink-950);
-  --bg-elevated: var(--color-ink-900);
-  --surface: var(--color-ink-850);
-  --surface-2: var(--color-ink-800);
-  --overlay: rgb(10 15 22 / 0.86);
-  --scrim: rgb(5 8 12 / 0.72);
-  --line: var(--color-ink-700);
-  --line-strong: var(--color-ink-600);
-  --text: var(--color-ink-50);
-  --text-muted: var(--color-ink-200);
-  --text-dim: var(--color-ink-300);
-  --text-faint: var(--color-ink-400);
-  --accent: var(--color-signal-400);
-  --accent-strong: var(--color-signal-300);
-  --accent-ink: var(--color-ink-950);
-  --success: var(--color-verify-400);
-  --warning: var(--color-forge-400);
-  --danger: var(--color-alert-400);
-  --info: var(--color-flux-400);
-  --grid-line: rgb(34 211 238 / 0.07);
-  --glow: rgb(34 211 238 / 0.22);
+  --bg: #e3ece5;
+  --bg-elevated: #d7e3da;
+  --surface: #f5f9f5;
+  --surface-2: #dbe6dd;
+  --overlay: rgb(245 249 245 / 0.95);
+  --scrim: rgb(11 24 17 / 0.45);
+  --line: #c3d2c6;
+  --line-strong: #a3b8a8;
+  --text: #12301f;
+  --text-muted: #2f4b3a;
+  --text-dim: #425a4a;
+  --text-faint: #435b4b;
+  --accent: #2b6538;
+  --accent-strong: #235230;
+  --accent-ink: #f5f9f5;
+
+  --sage: #8fae96;
+  --petal: #c65d93;
+  --bark: #7d6a50;
+  --success: #4a7c59;
+  --warning: #c9922f;
+  --danger: #b4483c;
+  --info: #4d7384;
+
+  --sage-ink: #3f5a47;
+  --petal-ink: #8f2f62;
+  --bark-ink: #5c4b36;
+  --success-ink: #2a5b38;
+  --warning-ink: #6d4808;
+  --danger-ink: #92322a;
+  --info-ink: #365463;
+
+  /* Categorical chart hues, in fixed order. Checked for colour-blind separation
+     between neighbours; marigold and moss are under 3:1, so charts always print
+     the label and value beside the mark. */
+  --chart-1: #1d6839;
+  --chart-2: #c99c54;
+  --chart-3: #2b6ea1;
+  --chart-4: #ae6446;
+  --chart-5: #93a95c;
+  --chart-6: #7f3a5d;
+  --chart-other: #8b9488;
+  /* The same deep green in both themes. */
+  --code-bg: #0f2017;
+  --code-text: #eef5ee;
+
+  /* Behind plant renders. */
+  --plate: #cfdfd2;
+  /* System layers, surface to data. */
+  --depth-top: #9cc3a3;
+  --depth-bottom: #12301f;
+
+  --glow: rgb(47 107 60 / 0.25);
+  color-scheme: light;
+}
+
+/* ── Below the canopy ─────────────────────────────────────────────────────────
+   One set of tokens for dark mode, for `.deep-field` and for the homepage
+   sections that sit out of the light, so anything placed inside adapts
+   without its own variants. */
+html.dark,
+.deep-field,
+.descent :is(#experience, #work, #blog, #skills, #contact) {
+  --bg: #101f16;
+  --bg-elevated: #15281c;
+  --surface: #192e21;
+  --surface-2: #213a2a;
+  --overlay: rgb(25 46 33 / 0.95);
+  --scrim: rgb(5 12 8 / 0.7);
+  --line: #2d4937;
+  --line-strong: #446450;
+  --text: #edf5ed;
+  --text-muted: #c4d6c8;
+  --text-dim: #b1c6b6;
+  --text-faint: #abc0b0;
+  --accent: #9fd0a6;
+  --accent-strong: #bfe3c3;
+  --accent-ink: #0b1811;
+
+  --sage: #64856b;
+  --petal: #e08bb5;
+  --bark: #a38c6c;
+  --success: #7fb38c;
+  --warning: #e0b45f;
+  --danger: #db8175;
+  --info: #93b4c4;
+
+  --sage-ink: #a9c7af;
+  --petal-ink: #efa9c9;
+  --bark-ink: #cdb897;
+  --success-ink: #9bd0a8;
+  --warning-ink: #e6bd6c;
+  --danger-ink: #f3b3a9;
+  --info-ink: #a3c4d4;
+
+  --chart-1: #3e8655;
+  --chart-2: #bf934a;
+  --chart-3: #4486bb;
+  --chart-4: #b0664a;
+  --chart-5: #92a75a;
+  --chart-6: #a0587c;
+  --chart-other: #7c887b;
+
+  --plate: #35593f;
+  --depth-top: #9cc3a3;
+  --depth-bottom: #24402f;
+
+  --glow: rgb(4 10 6 / 0.5);
   color-scheme: dark;
 }
+.deep-field,
+.descent :is(#experience, #work, #blog, #skills, #contact) {
+  --bg: var(--ground);
+  --bg-elevated: color-mix(in srgb, #dff0dc 4%, var(--ground));
+  --surface: color-mix(in srgb, #dff0dc 6%, var(--ground));
+  --surface-2: color-mix(in srgb, #dff0dc 10%, var(--ground));
+  color: var(--text);
+}
+.deep-field {
+  --ground: var(--deep-ground, #09140e);
+}
 
-html.light {
-  --bg: var(--color-paper-50);
-  --bg-elevated: var(--color-paper-100);
-  --surface: #ffffff;
-  --surface-2: var(--color-paper-100);
-  --overlay: rgb(251 250 247 / 0.9);
-  --scrim: rgb(23 21 15 / 0.45);
-  --line: var(--color-paper-200);
-  --line-strong: var(--color-paper-300);
-  --text: var(--color-paper-900);
-  --text-muted: var(--color-paper-700);
-  --text-dim: var(--color-paper-600);
-  --text-faint: var(--color-paper-500);
-  --accent: var(--color-signal-700);
-  --accent-strong: var(--color-signal-800);
-  --accent-ink: #ffffff;
-  --success: var(--color-verify-600);
-  --warning: var(--color-forge-600);
-  --danger: var(--color-alert-600);
-  --info: var(--color-flux-600);
-  --grid-line: rgb(14 116 144 / 0.09);
-  --glow: rgb(14 116 144 / 0.16);
-  color-scheme: light;
+/* ── The descent ──────────────────────────────────────────────────────────────
+   The homepage is one jar seen from the mouth to the floor. Each section is a
+   layer with its own --ground, and a planted shelf covers every seam. */
+.descent {
+  --page-width: 1080px;
+  --ledge: max(100vw, 1000px);
+  --ledge-height: calc(var(--ledge) / 3);
+  --gutter: max(0px, calc((100vw - var(--page-width)) / 2));
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.descent > section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ground);
+}
+.descent > section:not(#hero) {
+  padding-bottom: calc(var(--ledge-height) * 0.36);
+}
+.descent > section:not(#hero, #about) {
+  padding-top: calc(var(--ledge-height) * 0.28);
+}
+.descent #about {
+  --ground: #d3e3d5;
+  padding-top: calc(var(--ledge-height) * 0.1);
+}
+.descent #experience {
+  --ground: #19392a;
+}
+.descent #work {
+  --ground: #153021;
+}
+.descent #blog {
+  --ground: #11291c;
+}
+.descent #skills {
+  --ground: #0e2218;
+}
+.descent #contact {
+  --ground: #0b1a12;
+}
+/* No shelf between these two, and the jar's floor below the last one. */
+.descent > section#skills {
+  padding-bottom: 1rem;
+}
+.descent > section#contact {
+  padding-top: 1rem;
+  padding-bottom: calc(var(--ledge-height) * 0.86);
+}
+html.dark .descent #about {
+  --ground: #15291d;
+}
+html.dark .descent #experience {
+  --ground: #12241a;
+}
+html.dark .descent #work {
+  --ground: #0f1f16;
+}
+html.dark .descent #blog {
+  --ground: #0d1b13;
+}
+html.dark .descent #skills {
+  --ground: #0b1710;
+}
+html.dark .descent #contact {
+  --ground: #09140e;
+}
+
+/* ── Plants ───────────────────────────────────────────────────────────────────
+   Three nested boxes per plant: where it stands, the breeze (here), and the
+   bend from a visitor's hand (lib/garden/sway.ts, on the image). */
+.plant {
+  position: absolute;
+  transform-origin: 50% 95%;
+  pointer-events: none;
+  user-select: none;
+}
+.plant-breeze {
+  display: block;
+  transform-origin: inherit;
+}
+.plant img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform-origin: 50% 95%;
+}
+.plant-above,
+.plant-above img {
+  transform-origin: 50% 52%;
+}
+[data-live='true'] .plant-breeze {
+  animation: breeze var(--breeze, 6s) ease-in-out var(--offset, 0s) infinite alternate;
+}
+@keyframes breeze {
+  from {
+    transform: rotate(-1.1deg) skewX(0.6deg);
+  }
+  to {
+    transform: rotate(1.3deg) skewX(-0.7deg);
+  }
+}
+
+.ledge {
+  --u: calc(var(--ledge) * 0.011);
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ledge-height) * -0.56);
+  z-index: 0;
+  height: var(--ledge-height);
+  overflow-x: clip;
+  pointer-events: none;
+}
+.ledge-floor {
+  top: auto;
+  bottom: calc(var(--ledge-height) * -0.1);
+}
+.ledge-shelf,
+.hero-ledge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--ledge);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Less light the further down a plant stands. Light belongs on the picture, never on a
+   box around it: the picture is painted once and then only moved by the breeze. */
+#experience .plant img {
+  filter: brightness(0.86);
+}
+#work .plant img {
+  filter: brightness(0.8);
+}
+:is(#blog, #skills, #contact) .plant img {
+  filter: brightness(0.74);
+}
+.garden-wall {
+  display: none;
+  position: absolute;
+  inset: calc(var(--ledge-height) * 0.3) 0 calc(var(--ledge-height) * 0.5);
+  overflow-x: clip;
+  pointer-events: none;
+}
+@media (min-width: 1280px) {
+  .garden-wall {
+    display: block;
+  }
+}
+
+/* A project's own little jar: a plant in moss, behind glass. */
+.jar {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 18%, #e6f3dd, #a9c9a9 62%, #7ba381);
+}
+.jar-plant {
+  position: absolute;
+  max-width: none;
+  transform-origin: 50% 96%;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.jar-moss {
+  position: absolute;
+  bottom: -38%;
+  width: auto;
+  max-width: none;
+  height: 118%;
+  filter: brightness(1.25);
+}
+.group:is(:hover, :focus-within) .jar-lead {
+  transform: rotate(-2.2deg) skewX(1.6deg) scale(1.04);
+}
+.group:is(:hover, :focus-within) .jar-plant:not(.jar-lead) {
+  transform: rotate(1.6deg);
+}
+
+/* ── The opening scene ────────────────────────────────────────────────────── */
+.hero {
+  --u: clamp(8.5px, min(1.1vw, 1.95svh), 22px);
+  --ground: #d7e8d6;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(100svh, 620px);
+  padding: 0 1.25rem calc(var(--ledge-height) * 0.3);
+  text-align: center;
+}
+.descent > .hero::before {
+  background:
+    linear-gradient(to top, #d3e3d5 6%, transparent 22%),
+    radial-gradient(75% 62% at 50% 34%, #fbfdf3, #e6f1e0 46%, #bcd6bd 100%);
+}
+.hero-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-clip-front {
+  z-index: 2;
+}
+.hero-near {
+  z-index: 4;
+  overflow: visible;
+  overflow-x: clip;
+}
+.hero-layer {
+  position: absolute;
+  inset: 0;
+}
+.hero-far {
+  inset: -4% -3%;
+}
+.hero-far img {
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* Gone before the moss, whose fringe is see-through. */
+  mask-image: linear-gradient(#000 78%, transparent 90%);
+}
+.hero-middle .plant img {
+  filter: brightness(1.16) saturate(0.72) contrast(0.86);
+}
+.hero-overhang .plant img {
+  filter: brightness(0.82);
+}
+.hero-ledge {
+  z-index: 3;
+  bottom: calc(var(--ledge-height) * -0.17);
+}
+.hero-name {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(68px + 8.5svh);
+  color: #10301d;
+  font-size: clamp(5.4rem, min(15.4vw, 27svh), 17rem);
+  font-stretch: 82%;
+  font-weight: 750;
+  line-height: 0.82;
+  letter-spacing: -0.022em;
+}
+.hero-name-lead {
+  display: block;
+  margin-bottom: 0.18em;
+  font-size: 0.24em;
+  font-stretch: 92%;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.hero-copy {
+  position: relative;
+  z-index: 5;
+  max-width: 31rem;
+  margin-top: clamp(1.5rem, 3.6svh, 2.6rem);
+}
+/* Light falling through the clearing, so a leaf never darkens the text. */
+.hero-copy::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -3.5rem -2.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(243 249 236 / 0.92) 45%, transparent);
+  pointer-events: none;
+}
+html.dark .hero-copy::before {
+  background: radial-gradient(closest-side, rgb(38 76 46 / 0.9) 45%, transparent);
+}
+html.dark .descent > .hero::before {
+  background:
+    linear-gradient(to top, #15291d 6%, transparent 22%),
+    radial-gradient(75% 62% at 50% 34%, #3f6a3f, #21442a 46%, #10240f 100%);
+}
+html.dark .hero-far img {
+  filter: brightness(0.55) saturate(1.15);
+}
+html.dark .hero-middle .plant img {
+  filter: brightness(0.62) saturate(0.8);
+}
+html.dark :is(.hero-clip-front .plant img, .hero-ledge) {
+  filter: brightness(0.74);
+}
+html.dark .hero-name {
+  color: #f1f8ec;
+}
+/* Tablets held upright: taller plants, a wider name. */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    --u: min(1.6vw, 1.25svh);
+  }
+  .hero-name {
+    margin-top: calc(68px + 13svh);
+    font-size: 21.5vw;
+  }
+  /* The shelf is lower here, and the plants follow it. */
+  .hero-layer:not(.hero-far, .hero-overhang) {
+    inset: 5.5rem 0 -5.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    --u: clamp(7px, min(2.05vw, 1svh), 9px);
+  }
+  .hero-name {
+    margin-top: calc(60px + 8svh);
+    font-size: min(35vw, 17.5svh);
+  }
+  .descent > section:not(#hero) {
+    padding-bottom: calc(var(--ledge-height) * 0.56);
+  }
+  .descent > section#skills {
+    padding-bottom: 1rem;
+  }
+  .descent > section#contact {
+    padding-bottom: calc(var(--ledge-height) * 0.98);
+  }
+}
+
+/* ── The leaves that part ─────────────────────────────────────────────────────
+   `data-intro` is set on <html> by a script before first paint, so without
+   scripts the page is simply there. on → lit → parting → gone. */
+.intro,
+.intro-welcome {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+/* Above the navigation while the curtain is shut. */
+html[data-intro] .descent {
+  z-index: 55;
+}
+html[data-intro='on'] .descent {
+  animation: intro-lower 0s 6.6s forwards;
+}
+@keyframes intro-lower {
+  to {
+    z-index: 0;
+  }
+}
+html[data-intro] .intro {
+  display: block;
+  z-index: 60;
+  overflow: hidden;
+  background: #0b1811;
+  transition: background-color 0.9s 0.25s;
+}
+.intro-leaf {
+  position: absolute;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--turn)) scaleX(var(--flip));
+  transition:
+    opacity 0.55s var(--wait),
+    transform 1.1s cubic-bezier(0.66, 0, 0.2, 1) var(--wait);
+  will-change: transform;
+}
+.intro-leaf img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+html:is([data-intro='lit'], [data-intro='parting']) .intro-leaf {
+  opacity: 1;
+}
+html[data-intro='parting'] .intro {
+  background: transparent;
+  pointer-events: none;
+}
+html[data-intro='parting'] .intro-leaf {
+  transform: translate(calc(-50% + var(--out)), -46%) rotate(calc(var(--turn) + var(--swing)))
+    scaleX(var(--flip));
+}
+html[data-intro] .intro-welcome {
+  display: flex;
+  z-index: 62;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: #f5f9f5;
+  text-align: center;
+  background: radial-gradient(closest-side, rgb(6 16 10 / 0.78), rgb(6 16 10 / 0.42) 50%, transparent 88%);
+  transition:
+    opacity 0.4s,
+    transform 0.7s var(--ease-out-expo);
+}
+html[data-intro='parting'] .intro-welcome {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+.intro-skip {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.intro-skip:focus-visible {
+  outline-color: #f5f9f5;
+}
+/* If the script that parts the leaves never runs, lift them anyway. */
+html[data-intro='on'] :is(.intro, .intro-welcome) {
+  animation: intro-failsafe 0.6s 6s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @layer base {
@@ -184,11 +603,19 @@ html.light {
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+  /* Slightly condensed, so long Vietnamese headings hold together. */
+  :is(h1, h2, h3, h4, h5, .font-display) {
+    font-stretch: 88%;
   }
   ::selection {
     background: var(--accent);
@@ -199,46 +626,59 @@ html.light {
     outline-offset: 3px;
     border-radius: 2px;
   }
-  code, kbd, pre, samp {
+  code,
+  kbd,
+  pre,
+  samp {
     font-family: var(--font-mono);
   }
 
-  /* Scrollbars drawn in the artifact's own language */
+  /* Scrollbars: sage thumb on a misted track */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-color: var(--sage) var(--bg-elevated);
   }
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
-  ::-webkit-scrollbar-track {
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
     background: var(--bg-elevated);
-    border-left: 1px solid var(--line);
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--color-signal-700), var(--color-ink-600));
+    background: var(--sage);
     border: 2px solid var(--bg-elevated);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, var(--accent), var(--color-signal-600));
-  }
-  ::-webkit-scrollbar-corner {
-    background: var(--bg-elevated);
+    background: var(--accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
       transition-duration: 0.001ms !important;
+      transition-delay: 0s !important;
+    }
+    /* Scroll entrances are inline styles, so this has to be forceful. */
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
     }
   }
 }
 
 @layer components {
+  /* Page-load entrance, in CSS so it does not wait for JavaScript. */
+  .rise-solid {
+    animation: rise-solid 0.7s var(--ease-out-expo) both;
+  }
   .surface {
     background-color: var(--surface);
     border: 1px solid var(--line);
@@ -248,83 +688,29 @@ html.light {
     border: 1px solid var(--line);
   }
   .panel {
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 42%),
-      var(--surface);
+    background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-instrument);
   }
-  html.light .panel {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.9), var(--surface));
-    box-shadow: 0 1px 2px rgb(23 21 15 / 0.05), 0 18px 40px -28px rgb(23 21 15 / 0.25);
+  html.dark .panel {
+    box-shadow: 0 18px 40px -28px rgb(5 10 6 / 0.8);
   }
   .hairline {
     border-top: 1px solid var(--line);
   }
+  /* Name kept for existing call sites; labels are set in the body face now. */
   .mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 0.78125rem;
+    font-weight: 500;
     color: var(--text-dim);
   }
-  .text-gradient {
-    background: linear-gradient(102deg, var(--color-signal-300) 0%, var(--color-flux-400) 38%, var(--color-data-400) 68%, var(--color-pulse-400) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .section-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--sage-ink);
   }
-  html.light .text-gradient {
-    background: linear-gradient(102deg, var(--color-signal-700) 0%, var(--color-flux-600) 40%, var(--color-data-600) 72%, var(--color-pulse-600) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-  .grid-bg {
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-  .grain::after {
-    content: '';
-    position: absolute;
-    inset: -50%;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: var(--animate-grain);
-  }
-  .aurora {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .aurora::before,
-  .aurora::after {
-    content: '';
-    position: absolute;
-    width: 60vw;
-    height: 60vw;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.28;
-    animation: var(--animate-drift);
-  }
-  .aurora::before {
-    top: -22%;
-    left: -12%;
-    background: radial-gradient(circle at 30% 30%, var(--color-signal-500), transparent 62%);
-  }
-  .aurora::after {
-    bottom: -28%;
-    right: -14%;
-    background: radial-gradient(circle at 60% 40%, var(--color-data-500), transparent 60%);
-    animation-delay: -13s;
-  }
-  html.light .aurora::before,
-  html.light .aurora::after { opacity: 0.16; }
-
   .chip {
     display: inline-flex;
     align-items: center;
@@ -334,9 +720,8 @@ html.light {
     color: var(--text-muted);
     border-radius: 999px;
     padding: 0.2rem 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.04em;
+    font-family: var(--font-sans);
+    font-size: 0.71875rem;
     white-space: nowrap;
   }
   .link-underline {
@@ -346,78 +731,177 @@ html.light {
     background-position: 0 100%;
     transition: background-size 0.35s var(--ease-out-expo);
   }
-  .link-underline:hover { background-size: 100% 1px; }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+  /* A 32px+ tap area around a short text link, without moving its underline. */
+  .hit-target {
+    position: relative;
+  }
+  .hit-target::before {
+    content: '';
+    position: absolute;
+    inset: -7px -4px;
+  }
 
-  .prose-signal {
+  /* Long-form reading: articles and anything rendered from Markdown. */
+  .prose-garden {
     color: var(--text-muted);
-    line-height: 1.75;
-    font-size: 1rem;
+    line-height: 1.8;
+    font-size: 1.0625rem;
+    max-width: 42rem;
+    overflow-wrap: break-word;
   }
-  .prose-signal h2 {
+  .prose-garden :is(h2, h3) {
     color: var(--text);
-    font-size: 1.5rem;
-    margin: 2.25rem 0 0.85rem;
+    line-height: 1.25;
+    scroll-margin-top: 96px;
   }
-  .prose-signal h3 {
+  .prose-garden h2 {
+    font-size: 1.625rem;
+    margin: 2.75rem 0 0.9rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sage);
+  }
+  .prose-garden > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .prose-garden h3 {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.6rem;
+  }
+  .prose-garden p {
+    margin: 0 0 1.15rem;
+  }
+  .prose-garden :is(ul, ol) {
+    margin: 0 0 1.2rem 1.25rem;
+  }
+  .prose-garden li {
+    margin-bottom: 0.4rem;
+  }
+  .prose-garden li::marker {
+    color: var(--sage-ink);
+  }
+  .prose-garden ul {
+    list-style: disc;
+  }
+  .prose-garden ol {
+    list-style: decimal;
+  }
+  .prose-garden strong {
     color: var(--text);
-    font-size: 1.175rem;
-    margin: 1.75rem 0 0.6rem;
+    font-weight: 600;
   }
-  .prose-signal p { margin: 0 0 1.1rem; }
-  .prose-signal ul, .prose-signal ol { margin: 0 0 1.15rem 1.15rem; }
-  .prose-signal li { margin-bottom: 0.4rem; }
-  .prose-signal ul { list-style: disc; }
-  .prose-signal ol { list-style: decimal; }
-  .prose-signal strong { color: var(--text); font-weight: 600; }
-  .prose-signal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .prose-signal code {
+  .prose-garden hr {
+    border-top: 1px solid var(--sage);
+    margin: 2rem 0;
+  }
+  /* A faint line is always there, so links never rely on colour alone. */
+  .prose-garden a {
+    color: var(--petal-ink);
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--sage), var(--sage));
+    background-size:
+      0% 1.5px,
+      100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s var(--ease-out-expo);
+  }
+  .prose-garden a:is(:hover, :focus-visible) {
+    background-size:
+      100% 1.5px,
+      100% 1px;
+  }
+  .prose-garden code {
     background: var(--surface-2);
     border: 1px solid var(--line);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
     font-size: 0.85em;
-    color: var(--color-signal-300);
+    color: var(--accent-strong);
   }
-  html.light .prose-signal code { color: var(--color-signal-700); }
-  .prose-signal pre {
-    background: var(--color-ink-950);
+  .prose-garden pre {
+    background: var(--code-bg);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1rem 1.1rem;
+    border-radius: var(--radius-leaf);
+    padding: 1.1rem 1.25rem;
     overflow-x: auto;
-    margin: 0 0 1.35rem;
-    font-size: 0.82rem;
-    line-height: 1.65;
+    margin: 0 0 1.4rem;
+    font-size: 0.84rem;
+    line-height: 1.7;
   }
-  html.light .prose-signal pre { background: var(--color-paper-900); }
-  .prose-signal pre code {
+  .prose-garden pre code {
     background: none;
     border: 0;
     padding: 0;
-    color: var(--color-ink-100);
+    color: var(--code-text);
     font-size: inherit;
   }
-  .prose-signal blockquote {
-    border-left: 2px solid var(--accent);
+  .prose-garden blockquote {
+    border-left: 2px solid var(--petal);
     padding-left: 1rem;
     color: var(--text-dim);
     font-style: italic;
     margin: 0 0 1.2rem;
   }
+  .prose-garden table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0 0 1.4rem;
+    font-size: 0.925rem;
+  }
+  .prose-garden :is(th, td) {
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 0.9rem 0.5rem 0;
+    text-align: left;
+  }
 }
 
 @utility no-scrollbar {
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Print / ATS: strip chrome, keep selectable single-column text */
 @media print {
-  html { scroll-padding-top: 0; }
-  body { background: #fff !important; color: #000 !important; }
-  .no-print, nav, footer, .aurora, .grain::after { display: none !important; }
-  .panel, .surface, .surface-2 { background: #fff !important; border: 0 !important; box-shadow: none !important; }
-  .print-block { break-inside: avoid; }
-  a { color: #000 !important; text-decoration: none !important; }
-  @page { margin: 14mm; size: A4; }
+  html {
+    scroll-padding-top: 0;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print,
+  nav,
+  footer {
+    display: none !important;
+  }
+  .panel,
+  .surface,
+  .surface-2 {
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  /* Scroll entrances never ran for sections below the fold. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+  @page {
+    margin: 14mm;
+    size: A4;
+  }
 }

@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { readingMinutes } from '../src/lib/reading.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -12,7 +13,7 @@ const date = (v: unknown): Date | null => (v ? new Date(String(v)) : null);
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 
 async function main() {
-  console.log('Seeding SIGNAL…');
+  console.log('Seeding the portfolio…');
 
   const adminEmail = process.env.ADMIN_EMAIL ?? seed.profile.email;
   const adminPassword = process.env.ADMIN_PASSWORD ?? 'ChangeMe!2026';
@@ -29,36 +30,37 @@ async function main() {
   console.log(`  owner: ${owner.email}`);
 
   const p = seed.profile;
+  // Like every other section, the profile follows the seed file each time this runs.
+  const profile = {
+    fullName: p.fullName,
+    headline: p.headline,
+    tagline: p.tagline,
+    summary: p.summary,
+    longBio: p.longBio,
+    role: p.role,
+    yearsOfExp: p.yearsOfExp,
+    location: p.location,
+    timezone: p.timezone,
+    email: p.email,
+    phone: p.phone || null,
+    avatarUrl: p.avatarUrl,
+    resumeUrl: p.resumeUrl,
+    cvUrl: p.cvUrl,
+    availability: p.availability,
+    languages: p.languages,
+    interests: p.interests,
+    values: p.values,
+    funFacts: p.funFacts,
+    nowItems: p.nowItems,
+    githubHandle: p.githubHandle,
+    siteUrl: p.siteUrl,
+    seoTitle: p.seoTitle,
+    seoDescription: p.seoDescription,
+  };
   await prisma.profile.upsert({
     where: { id: 'singleton' },
-    update: {},
-    create: {
-      id: 'singleton',
-      fullName: p.fullName,
-      headline: p.headline,
-      tagline: p.tagline,
-      summary: p.summary,
-      longBio: p.longBio,
-      role: p.role,
-      yearsOfExp: p.yearsOfExp,
-      location: p.location,
-      timezone: p.timezone,
-      email: p.email,
-      phone: p.phone || null,
-      avatarUrl: p.avatarUrl,
-      resumeUrl: p.resumeUrl,
-      cvUrl: p.cvUrl,
-      availability: p.availability,
-      languages: p.languages,
-      interests: p.interests,
-      values: p.values,
-      funFacts: p.funFacts,
-      nowItems: p.nowItems,
-      githubHandle: p.githubHandle,
-      siteUrl: p.siteUrl,
-      seoTitle: p.seoTitle,
-      seoDescription: p.seoDescription,
-    },
+    update: profile,
+    create: { id: 'singleton', ...profile },
   });
 
   await prisma.socialLink.deleteMany();
@@ -134,6 +136,11 @@ async function main() {
     });
   }
 
+  // The portfolio's own entry was renamed; move the old row so it is updated, not duplicated.
+  await prisma.project.updateMany({
+    where: { slug: 'signal-portfolio' },
+    data: { slug: 'personal-portfolio' },
+  });
   for (const pr of seed.projects as any[]) {
     await prisma.project.upsert({
       where: { slug: pr.slug },
@@ -186,7 +193,7 @@ async function main() {
         excerpt: post.excerpt,
         content: post.content,
         tags: post.tags,
-        readingMinutes: post.readingMinutes,
+        readingMinutes: readingMinutes(post.content),
       },
       create: {
         slug: post.slug,
@@ -196,7 +203,7 @@ async function main() {
         category: post.category,
         tags: post.tags,
         status: 'PUBLISHED',
-        readingMinutes: post.readingMinutes,
+        readingMinutes: readingMinutes(post.content),
         authorId: owner.id,
         publishedAt: new Date(post.publishedAt),
         views: Math.floor(Math.random() * 400) + 40,
@@ -505,7 +512,7 @@ You will lead architecture decisions and mentor two engineers.`;
     events: await prisma.analyticsEvent.count(),
   };
   console.log('Seed complete:', counts);
-  console.log(`Sign in at /dashboard with ${adminEmail} / ${adminPassword}`);
+  console.log(`Sign in at /dashboard as ${adminEmail} with ADMIN_PASSWORD from .env`);
 }
 
 main()

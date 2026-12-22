@@ -3,11 +3,11 @@
 PostgreSQL 16 with Prisma 6. The authoritative schema lives in
 [`../backend/prisma/schema.prisma`](../backend/prisma/schema.prisma).
 
-| Path | Purpose |
-| --- | --- |
-| `seed/content.json` | Canonical content model — read by the web app, the API fallback and the Prisma seed |
+| Path                       | Purpose                                                                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `seed/content.json`        | Canonical content model — read by the web app, the API fallback and the Prisma seed                                                     |
 | `migrations/0001_init.sql` | Exact SQL generated from the Prisma schema (`prisma migrate diff --from-empty`). Used by the Docker PostgreSQL entrypoint on first boot |
-| `ERD.md` | Entity relationship documentation |
+| `ERD.md`                   | Entity relationship documentation                                                                                                       |
 
 ## Commands
 

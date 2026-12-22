@@ -1,8 +1,13 @@
 import { cache } from 'react';
 import { seedContent, type Content, type GithubData } from '@/content';
+import { withTranslations } from '@/lib/translations';
+import { readingTime } from '@/lib/utils';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:4000/api/v1';
 const OFFLINE = process.env.NEXT_PUBLIC_OFFLINE_MODE === 'true';
+
+/** False when the web app is deployed without the API: nothing may call it, visitors' browsers included. */
+export const API_ENABLED = !OFFLINE;
 
 async function apiGet<T>(path: string, timeoutMs = 2500): Promise<T | null> {
   if (OFFLINE) return null;
@@ -27,17 +32,49 @@ async function apiGet<T>(path: string, timeoutMs = 2500): Promise<T | null> {
 export const getContent = cache(async (): Promise<Content> => {
   const remote = await apiGet<Content>('/content');
   const base = remote
-    ? { ...seedContent, ...remote, profile: { ...seedContent.profile, ...remote.profile } }
+    ? {
+        ...seedContent,
+        ...remote,
+        profile: { ...seedContent.profile, ...remote.profile },
+        experience: withTranslations(remote.experience ?? [], seedContent.experience, 'company', [
+          'role',
+          'summary',
+          'highlights',
+        ]),
+        education: withTranslations(remote.education ?? [], seedContent.education, 'institution', [
+          'institution',
+          'degree',
+          'field',
+          'grade',
+        ]),
+        certifications: withTranslations(remote.certifications ?? [], seedContent.certifications, 'name', [
+          'name',
+          'issuer',
+        ]),
+        projects: withTranslations(remote.projects ?? [], seedContent.projects, 'slug', ['tagline']),
+      }
     : seedContent;
 
   const { sanityEnabled, fetchSanityContent } = await import('@/lib/cms/sanity');
   if (sanityEnabled) {
     const editorial = await fetchSanityContent();
     if (editorial)
-      return { ...base, ...editorial, profile: { ...base.profile, ...(editorial.profile ?? {}) } } as Content;
+      return finalize({
+        ...base,
+        ...editorial,
+        profile: { ...base.profile, ...(editorial.profile ?? {}) },
+      } as Content);
   }
-  return base;
+  return finalize(base);
 });
+
+/** Values derived from others, whatever the source: reading time always follows the body. */
+function finalize(content: Content): Content {
+  return {
+    ...content,
+    posts: content.posts.map((post) => ({ ...post, readingMinutes: readingTime(post.content) })),
+  };
+}
 
 export const getProject = cache(async (slug: string) => {
   const content = await getContent();
@@ -74,16 +111,41 @@ export const getGithubAnalytics = cache(async (): Promise<GithubAnalytics> => {
 export const API_BASE_URL = API_BASE;
 
 /** Browser-side client used by the dashboard and the career lab. */
+/**
+ * Set by the dashboard session: trades the refresh cookie for a new access token,
+ * or resolves null (and signs out) when the session cannot be renewed.
+ */
+let refreshAccessToken: (() => Promise<string | null>) | null = null;
+export function setAccessTokenRefresher(fn: (() => Promise<string | null>) | null) {
+  refreshAccessToken = fn;
+}
+
 export async function clientApi<T>(path: string, init?: RequestInit & { token?: string | null }): Promise<T> {
-  const headers = new Headers(init?.headers);
-  headers.set('Content-Type', 'application/json');
-  if (init?.token) headers.set('Authorization', `Bearer ${init.token}`);
-  const res = await fetch(`${API_BASE}${path}`, { ...init, headers, credentials: 'include' });
+  if (!API_ENABLED) throw new Error('The API is not connected in this deployment.');
+  const send = (token: string | null | undefined) => {
+    const headers = new Headers(init?.headers);
+    // A FormData body needs the browser to set its own multipart boundary.
+    if (!(init?.body instanceof FormData)) headers.set('Content-Type', 'application/json');
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    return fetch(`${API_BASE}${path}`, { ...init, headers, credentials: 'include' });
+  };
+  let res = await send(init?.token);
+  // Access tokens live 15 minutes: renew once and retry instead of failing the call.
+  if (res.status === 401 && init?.token && refreshAccessToken) {
+    const fresh = await refreshAccessToken();
+    if (fresh) res = await send(fresh);
+  }
+  // Deletes answer 204 with no body.
+  if (res.status === 204) return undefined as T;
   const json = await res
     .json()
     .catch(() => ({ success: false, error: { message: 'Invalid server response' } }));
   if (!res.ok || json.success === false) {
-    throw new Error(json.error?.message ?? `Request failed (${res.status})`);
+    const fields = Object.entries((json.error?.details ?? {}) as Record<string, string[]>)
+      .map(([field, issues]) => `${field}: ${issues}`)
+      .join('; ');
+    const message = json.error?.message ?? `Request failed (${res.status})`;
+    throw new Error(fields ? `${message} (${fields})` : message);
   }
   return json.data as T;
 }

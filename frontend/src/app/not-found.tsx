@@ -1,37 +1,28 @@
 import Link from 'next/link';
-import { Compass, Home, Radar } from 'lucide-react';
+import { PlantPhoto } from '@/components/ui/botanical';
 import { Button } from '@/components/ui/button';
+import { T } from '@/lib/i18n';
 
 export default function NotFound() {
   return (
-    <div className="relative grid min-h-[80dvh] place-items-center overflow-hidden px-4 pt-[68px]">
-      <div className="aurora" />
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] opacity-60" />
-      <div className="relative text-center">
-        <span className="mono-label !text-[var(--color-alert-400)]">404 · route not found</span>
-        <h1 className="text-gradient mt-4 font-display text-[clamp(4rem,16vw,9rem)] leading-none font-bold tracking-[-0.06em]">
-          404
+    <div className="grid min-h-[80dvh] place-items-center px-4 pt-[100px] pb-16">
+      <div className="text-center">
+        <PlantPhoto name="fern-2" priority className="mx-auto h-[190px] w-full max-w-[340px]" />
+        <h1 className="mt-6 font-display text-[clamp(2rem,6vw,3.25rem)] leading-[1.15]">
+          <T k="notFound.title" />
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-[var(--text-dim)]">
-          This endpoint does not exist. The signal you were looking for is somewhere else — try the map below.
+        <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed text-[var(--text-dim)]">
+          <T k="notFound.body" />
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <Button asChild size="lg">
             <Link href="/">
-              <Home className="h-4 w-4" />
-              Back home
+              <T k="notFound.home" />
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/work">
-              <Compass className="h-4 w-4" />
-              Browse work
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="ghost">
-            <Link href="/career-lab">
-              <Radar className="h-4 w-4" />
-              Career Lab
+              <T k="cta.work" />
             </Link>
           </Button>
         </div>

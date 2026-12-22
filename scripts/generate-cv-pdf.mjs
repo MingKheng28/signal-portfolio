@@ -4,7 +4,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const content = JSON.parse(readFileSync(path.join(root, 'database/seed/content.json'), 'utf8'));
+// The standard PDF fonts have no Vietnamese letters, so this export is set in plain Latin ones.
+const withoutMarks = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D');
+const content = JSON.parse(withoutMarks(readFileSync(path.join(root, 'database/seed/content.json'), 'utf8')));
 const outDir = path.join(root, 'frontend/public/cv');
 mkdirSync(outDir, { recursive: true });
 
@@ -16,6 +23,21 @@ const monthYear = (v) => {
     ? String(v)
     : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
+
+const yearRange = (start, end) => {
+  const from = new Date(start).getUTCFullYear();
+  if (!end) return `${from} – Present`;
+  const to = new Date(end).getUTCFullYear();
+  const years = from === to ? `${from}` : `${from} – ${to}`;
+  return new Date(end).getTime() > Date.now() ? `${years} (expected)` : years;
+};
+const familiarWith = (skills) =>
+  skills
+    .filter((s) => s.level === 'LEARNING')
+    .map((s) => s.name)
+    .join(', ');
+const certificateLine = (c) =>
+  `${[c.name, c.issuer].filter(Boolean).join(' — ')} (${new Date(c.issuedAt).getUTCFullYear()})`;
 
 function build(variant) {
   return new Promise((resolve, reject) => {
@@ -71,6 +93,7 @@ function build(variant) {
     heading('Core Skills');
     const grouped = new Map();
     for (const s of content.skills) {
+      if (s.level === 'LEARNING') continue;
       const list = grouped.get(s.category) ?? [];
       list.push(s.name);
       grouped.set(s.category, list);
@@ -78,6 +101,11 @@ function build(variant) {
     for (const [category, names] of grouped) {
       doc.font('Helvetica-Bold').fontSize(9.5).text(`${category}: `, { continued: true });
       doc.font('Helvetica').text(names.join(', '), { lineGap: 1.5 });
+    }
+    const familiar = familiarWith(content.skills);
+    if (familiar) {
+      doc.font('Helvetica-Bold').fontSize(9.5).text('Familiar with: ', { continued: true });
+      doc.font('Helvetica').text(familiar, { lineGap: 1.5 });
     }
 
     heading('Experience');
@@ -93,11 +121,12 @@ function build(variant) {
       doc.moveDown(0.25);
       for (const h of arr(e.highlights)) bullet(h);
       doc.moveDown(0.2);
-      doc
-        .font('Helvetica-Oblique')
-        .fontSize(8.5)
-        .fillColor(muted)
-        .text(`Stack: ${arr(e.stack).join(', ')}`);
+      if (arr(e.stack).length)
+        doc
+          .font('Helvetica-Oblique')
+          .fontSize(8.5)
+          .fillColor(muted)
+          .text(`Stack: ${arr(e.stack).join(', ')}`);
       doc.moveDown(0.5);
     }
 
@@ -122,17 +151,13 @@ function build(variant) {
         .font('Helvetica')
         .fontSize(9)
         .fillColor(muted)
-        .text(`${e.field}  |  ${monthYear(e.startDate)} – ${e.endDate ? monthYear(e.endDate) : 'Present'}`);
+        .text([e.field, yearRange(e.startDate, e.endDate), e.grade].filter(Boolean).join('  |  '));
       doc.moveDown(0.35);
     }
 
-    heading('Certifications');
+    heading('Awards and Certifications');
     for (const c of content.certifications)
-      doc
-        .font('Helvetica')
-        .fontSize(9.5)
-        .fillColor(ink)
-        .text(`${c.name} — ${c.issuer} (${monthYear(c.issuedAt)})`);
+      doc.font('Helvetica').fontSize(9.5).fillColor(ink).text(certificateLine(c));
 
     if (variant === 'cv') {
       heading('Personal Development Roadmap');

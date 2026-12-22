@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { forbidden, unauthorized } from '../lib/errors.js';
 import { verifyAccessToken, verifyClerkToken, type SessionClaims } from '../lib/tokens.js';
+import { env } from '../config/env.js';
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -40,6 +41,8 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     req.auth = await verifyAccessToken(token);
     return next();
   } catch {
+    // Expired or signed with a rotated secret: say so, so the client knows to refresh.
+    if (!env.clerkEnabled) return next(unauthorized('Session expired. Sign in again.'));
     try {
       req.auth = await verifyClerkToken(token);
       return next();

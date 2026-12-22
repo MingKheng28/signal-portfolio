@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ArrowLeft, ArrowUpRight, Clock, ListTree } from 'lucide-react';
-import { Badge } from '@/components/ui/card';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Reveal } from '@/components/ui/section';
+import { BackLink } from '@/components/site/page-header';
 import { getContent, getPost } from '@/lib/data';
-import { articleSchema, breadcrumbSchema, jsonLd } from '@/lib/seo';
-import { formatDate, slugify } from '@/lib/utils';
+import { LDate, T } from '@/lib/i18n';
+import { articleSchema, breadcrumbSchema, jsonLd, pageMeta } from '@/lib/seo';
+import { slugify } from '@/lib/utils';
 
 export const revalidate = 300;
 
@@ -22,19 +22,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: 'Article not found' };
-  return {
+  return pageMeta({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      tags: post.tags,
-    },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt },
-  };
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    article: { publishedTime: post.publishedAt, tags: post.tags },
+  });
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -49,7 +43,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const related = content.posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
-    <div className="pt-[104px]">
+    <div className="mx-auto max-w-[1120px] px-4 pt-[100px] pb-20 sm:px-6">
       {jsonLd(articleSchema(post, content.profile))}
       {jsonLd(
         breadcrumbSchema([
@@ -59,44 +53,39 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         ]),
       )}
 
-      <article className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-10">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.1em] text-[var(--text-dim)] uppercase transition-colors hover:text-[var(--accent)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All writing
-        </Link>
+      <article>
+        <BackLink href="/blog" k="blog.back" />
 
-        <Reveal>
-          <header className="mt-6 border-b border-[var(--line)] pb-8">
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] tracking-[0.14em] uppercase">
-              <Badge tone="pulse">{post.category}</Badge>
-              <span className="text-[var(--text-faint)]">{formatDate(post.publishedAt)}</span>
-              <span className="flex items-center gap-1 text-[var(--text-faint)]">
-                <Clock className="h-3 w-3" />
-                {post.readingMinutes} min read
-              </span>
-            </div>
-            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4.8vw,3.2rem)] leading-[1.06] font-bold tracking-[-0.035em]">
+        <header className="rise-solid mt-6 border-b border-[var(--sage)] pb-8">
+          <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[13px] text-[var(--text-dim)]">
+            <span className="text-[var(--sage-ink)]">{post.category}</span>
+            <time dateTime={post.publishedAt} className="font-mono text-[12.5px]">
+              <LDate value={post.publishedAt} />
+            </time>
+            <span>
+              <span className="font-mono text-[12.5px]">{post.readingMinutes}</span> <T k="blog.min" />
+            </span>
+          </p>
+          <div lang="en">
+            <h1 className="mt-3 max-w-[46rem] font-display text-[clamp(2rem,4.6vw,3.1rem)] leading-[1.06] font-bold">
               {post.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-4 max-w-[42rem] text-[16.5px] leading-relaxed text-[var(--text-muted)]">
               {post.excerpt}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {post.tags.map((tag) => (
-                <span key={tag} className="chip">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </header>
-        </Reveal>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {post.tags.map((tag) => (
+              <span key={tag} className="chip">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </header>
 
-        <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
-          <Reveal delay={0.05}>
-            <div className="prose-signal max-w-none">
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
+          <div className="min-w-0">
+            <div className="prose-garden" lang="en">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
@@ -104,6 +93,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     const text = String(children);
                     return <h2 id={slugify(text)}>{children}</h2>;
                   },
+                  // Long code lines scroll, so the block must be reachable by keyboard.
+                  pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
                   a: ({ href, children }) => (
                     <a
                       href={href}
@@ -119,44 +110,32 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </ReactMarkdown>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6">
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line-strong)] bg-[var(--surface-2)] font-display text-[13px] font-bold text-[var(--accent)]">
-                  {content.profile.fullName
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')
-                    .slice(0, 2)}
-                </span>
-                <span>
-                  <span className="block text-[13.5px] font-medium">{content.profile.fullName}</span>
-                  <span className="block font-mono text-[11px] text-[var(--text-faint)]">
-                    {content.profile.role}
-                  </span>
-                </span>
-              </div>
+            <div className="mt-12 flex max-w-[42rem] flex-wrap items-center justify-between gap-4 border-t border-[var(--sage)] pt-6">
+              <span>
+                <span className="block text-[14.5px] font-medium">{content.profile.fullName}</span>
+                <span className="block text-[13px] text-[var(--text-dim)]">{content.profile.role}</span>
+              </span>
               <Button asChild variant="outline" size="sm">
                 <Link href="/#contact">
-                  Discuss this
+                  <T k="blog.discuss" />
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
             </div>
-          </Reveal>
+          </div>
 
-          <aside className="hidden lg:sticky lg:top-[96px] lg:block lg:self-start">
+          <aside className="space-y-8 lg:sticky lg:top-[96px] lg:self-start">
             {headings.length > 0 ? (
-              <nav aria-label="Table of contents" className="panel rounded-[11px] p-4">
-                <h2 className="mono-label flex items-center gap-1.5">
-                  <ListTree className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  On this page
+              <nav aria-labelledby="toc" className="hidden lg:block">
+                <h2 id="toc" className="font-display text-[17px]">
+                  <T k="blog.toc" />
                 </h2>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 space-y-2.5 border-l border-[var(--sage)] pl-4" lang="en">
                   {headings.map((heading) => (
                     <li key={heading.id}>
                       <a
                         href={`#${heading.id}`}
-                        className="link-underline block text-[12.5px] leading-snug text-[var(--text-dim)] hover:text-[var(--accent)]"
+                        className="text-[13px] leading-snug text-[var(--text-dim)] transition-colors hover:text-[var(--accent)]"
                       >
                         {heading.text}
                       </a>
@@ -167,19 +146,21 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             ) : null}
 
             {related.length > 0 ? (
-              <div className="panel mt-4 rounded-[11px] p-4">
-                <h2 className="mono-label">Keep reading</h2>
-                <ul className="mt-3 space-y-3">
+              <div>
+                <h2 className="font-display text-[17px]">
+                  <T k="blog.keepReading" />
+                </h2>
+                <ul className="mt-3 space-y-3.5">
                   {related.map((item) => (
                     <li key={item.slug}>
                       <Link
                         href={`/blog/${item.slug}`}
-                        className="block text-[13px] leading-snug font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                        className="text-[13.5px] leading-snug text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
                       >
                         {item.title}
                       </Link>
-                      <span className="mt-1 block font-mono text-[10.5px] text-[var(--text-faint)]">
-                        {item.readingMinutes} min · {item.category}
+                      <span className="mt-1 block text-[12.5px] text-[var(--text-dim)]">
+                        <span className="font-mono">{item.readingMinutes}</span> <T k="blog.min" />
                       </span>
                     </li>
                   ))}
@@ -189,7 +170,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </aside>
         </div>
       </article>
-      <div className="h-20" />
     </div>
   );
 }

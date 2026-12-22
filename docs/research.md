@@ -50,7 +50,7 @@ Researched 2026-12-12 via the GitHub search API, sorted by stars. Every figure b
 | --- | --- | --- | --- |
 | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | **88,070** | 16,026 | Open-source AI job-search agent: scans job boards, **scores each job 1–5 against your CV before you apply**, tailors an ATS-friendly resume and cover letter, interview prep, application tracker. Runs locally in AI CLIs. This is almost certainly the project remembered from the video. |
 
-The mechanism described in the request — *follow the GitHub account, understand the specialisation and the owner, research companies and trends, then improve the odds when applying* — is exactly `career-ops` + `Resume-Matcher` + `masterPortfolio` combined. SIGNAL implements that loop as a first-class product surface rather than a CLI script.
+The mechanism described in the request — *follow the GitHub account, understand the specialisation and the owner, research companies and trends, then improve the odds when applying* — is exactly `career-ops` + `Resume-Matcher` + `masterPortfolio` combined. This site implements that loop as a first-class product surface rather than a CLI script.
 
 ---
 
@@ -79,7 +79,7 @@ The mechanism described in the request — *follow the GitHub account, understan
 
 Observed patterns: dark navy/charcoal + one neon accent dominates the 3D category; warm paper + ink dominates the resume category. Both are usually single-accent and flat.
 
-SIGNAL derives its palette from the subject — telemetry and instrumentation:
+This site derives its palette from the subject — telemetry and instrumentation:
 - **Phosphor cyan** (`#22D3EE` → `#0E7490`) as the dominant family, carrying the largest fields.
 - Full-chroma instrument accents: electric blue `#3B82F6`, hot magenta `#EC4899`, amber `#F59E0B`, acid lime `#84CC16`, true red `#EF4444`, violet `#8B5CF6`.
 - Semantic tones mapped to those hues: success = lime, warning = amber, danger = red, information = blue.
@@ -90,29 +90,29 @@ SIGNAL derives its palette from the subject — telemetry and instrumentation:
 
 Common choices: Inter/Poppins everywhere, mono for accents. Vietnamese diacritics are frequently broken by subsetted fonts.
 
-SIGNAL: **Space Grotesk** (display, technical geometry), **Be Vietnam Pro** (body — designed for Vietnamese, full diacritic coverage), **JetBrains Mono** (telemetry, labels, data). All loaded with `latin`, `latin-ext` and `vietnamese` subsets via `next/font/google`, self-hosted at build time. Scale is fluid (`clamp`) with tight display tracking (-0.045em) and relaxed body leading (1.75).
+This site: **Space Grotesk** (display, technical geometry), **Be Vietnam Pro** (body — designed for Vietnamese, full diacritic coverage), **JetBrains Mono** (telemetry, labels, data). All loaded with `latin`, `latin-ext` and `vietnamese` subsets via `next/font/google`, self-hosted at build time. Scale is fluid (`clamp`) with tight display tracking (-0.045em) and relaxed body leading (1.75).
 
 ### Motion design
 
 The 3D category over-animates: everything fades, slides and parallaxes at once. The resume category under-animates: nothing responds.
 
-SIGNAL: expo-out (`cubic-bezier(0.16,1,0.3,1)`) reveals at 0.55–0.75s, staggered ≤0.07s, spring hover lifts, sticky columns, scroll parallax on the hero only, hue shift per section. One rAF loop drives the 3D. `prefers-reduced-motion` disables all of it, including camera drift.
+This site: expo-out (`cubic-bezier(0.16,1,0.3,1)`) reveals at 0.55–0.75s, staggered ≤0.07s, spring hover lifts, sticky columns, scroll parallax on the hero only, hue shift per section. One rAF loop drives the 3D. `prefers-reduced-motion` disables all of it, including camera drift.
 
 ### Accessibility
 
 Audit of the popular templates: missing landmarks, icon-only buttons without labels, focus rings removed, contrast failures on neon-on-dark, canvas with no text alternative.
 
-SIGNAL: skip link, semantic landmarks, `aria-current` on nav, labelled icon buttons, visible focus rings everywhere, AA-contrast text pairs in both themes, `role="img"` + `aria-label` on every chart and the 3D poster, progress bars with ARIA values, form errors wired via `aria-describedby` + `role="alert"`, honeypot instead of CAPTCHA, full keyboard operation of the dashboard.
+This site: skip link, semantic landmarks, `aria-current` on nav, labelled icon buttons, visible focus rings everywhere, AA-contrast text pairs in both themes, `role="img"` + `aria-label` on every chart and the 3D poster, progress bars with ARIA values, form errors wired via `aria-describedby` + `role="alert"`, honeypot instead of CAPTCHA, full keyboard operation of the dashboard.
 
 ### Conversion rate
 
-Recruiter conversion = *see role → see proof → contact*. The templates that convert best put a resume download and a contact route in the first viewport and keep them reachable. SIGNAL does both, plus a one-click ATS `.txt` for the parser path and a Career Lab for the owner's own conversion (application → interview).
+Recruiter conversion = *see role → see proof → contact*. The templates that convert best put a resume download and a contact route in the first viewport and keep them reachable. this site does both, plus a one-click ATS `.txt` for the parser path and a Career Lab for the owner's own conversion (application → interview).
 
 ### Recruiter experience & HR perspective
 
 A recruiter spends ~40 seconds. They need: current role, seniority signal, stack match, evidence, availability, contact. They do not need an intro animation.
 
-SIGNAL's first viewport answers all six. Availability is a live pill. Experience is reverse-chronological with dates and duration. Skills are self-assessed **with repository evidence attached**, which is more credible than a percentage alone. Testimonials and open-source contributions are present but not loud.
+This site's first viewport answers all six. Availability is a live pill. Experience is reverse-chronological with dates and duration. Skills are self-assessed **with repository evidence attached**, which is more credible than a percentage alone. Testimonials and open-source contributions are present but not loud.
 
 HR additionally needs: unambiguous dates, standard section names, no graphics carrying meaning, a printable document, and a plain-text version for the ATS. All four are implemented and checked automatically.
 
@@ -129,7 +129,7 @@ Rules extracted from `universal-resume`, `open-resume`'s parser and `Resume-Matc
 7. Provide `.txt` and JSON Resume exports; parsers differ.
 8. 350–1200 words, ≥6 achievement bullets.
 
-SIGNAL encodes these as eight automated checks surfaced on `/resume` and inside every Career Lab report.
+This site encodes these as eight automated checks surfaced on `/resume` and inside every Career Lab report.
 
 ---
 

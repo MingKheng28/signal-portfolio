@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
-    "name": "Ming Kheng",
-    "label": "Fullstack Software Engineer",
+    "name": "Vy Nguyễn Minh Khang",
+    "label": "Backend / Fullstack Developer",
     "email": "onosocobo124@gmail.com",
     "phone": "",
     "url": "http://localhost:3000",
-    "summary": "Backend-leaning fullstack engineer with 3 years building identity, real-time and commerce systems on Node.js/TypeScript, Spring Boot and PostgreSQL. Strengths: transactional correctness, concurrency control, tenant isolation and fail-closed authentication. Ships accessible React/Next.js interfaces and documents every architectural decision.",
+    "summary": "Backend developer with two years at VietProDev, working in Node.js, TypeScript and PostgreSQL, and a final-year Information Technology student with a GPA of 3.86/4.0. Personal projects cover single sign-on, real-time messaging and a Spring Boot commerce core. Won the Promising Award at Web AI Hackathon 2026. Strong spoken English from working beside foreign teachers since 2023.",
     "location": {
       "city": "Biên Hòa, Đồng Nai, Việt Nam",
       "countryCode": "VN"
@@ -26,94 +26,53 @@
   },
   "work": [
     {
-      "name": "VietProDev — Independent Engineering",
-      "position": "Backend / Fullstack Engineer",
-      "url": "https://github.com/MingKheng28",
-      "startDate": "2024-05-01",
+      "name": "VietProDev",
+      "position": "Backend Developer",
+      "url": "",
+      "startDate": "2024-12-01",
       "endDate": "",
-      "summary": "Designing and shipping production-shaped backend systems end to end: identity, real-time messaging and commerce cores, each with its own schema, API contract and admin surface.",
+      "summary": "Backend development on real-world projects. Joined as an intern in December 2024 and became an official member of the team.",
       "highlights": [
-        "Built a centralized SSO service so multiple applications share one secure login, cutting duplicated auth code across projects.",
-        "Delivered a real-time CRM / customer-support backend in Node.js + TypeScript with WebSocket channels for presence, assignment and conversation events.",
-        "Implemented a multi-tenant chat application with tenant-scoped data access and role-based channel permissions.",
-        "Modelled PostgreSQL schemas with explicit constraints, indexes and migration history rather than ad-hoc tables."
+        "Joined as a backend intern and moved up to an official position, working on real-world projects in Node.js, TypeScript, PostgreSQL and Swagger.",
+        "Hold primary responsibility for SIED Internal and Doanh Nhân Trẻ Đồng Nai while supporting other projects.",
+        "Work with mentors and developers to analyze requirements, stabilize API contracts and resolve integration issues.",
+        "Reproduce bugs, verify APIs and check edge cases and regressions as part of everyday delivery."
       ]
     },
     {
-      "name": "E-commerce Core System",
-      "position": "Backend Engineer (Java / Spring Boot)",
-      "url": "https://github.com/MingKheng28/ecommerce-core-system",
-      "startDate": "2025-09-01",
-      "endDate": "2026-05-15",
-      "summary": "Enterprise-style commerce backend where correctness is the feature: transactions, concurrency control and JWT-secured APIs over PostgreSQL.",
+      "name": "VMG English Center",
+      "position": "English Teaching Assistant",
+      "url": "",
+      "startDate": "2023-06-01",
+      "endDate": "",
+      "summary": "Assisting foreign teachers in English classes for children and teenagers.",
       "highlights": [
-        "Built the core with Spring Boot 3 and PostgreSQL, layering controller → service → repository with explicit transaction boundaries.",
-        "Applied concurrency control to inventory and order flows so simultaneous checkouts cannot oversell stock.",
-        "Secured every endpoint with JWT authentication and role-based authorization, failing closed on missing claims.",
-        "Documented the domain model and failure paths so the next engineer can change it safely."
-      ]
-    },
-    {
-      "name": "Enterprise Dashboard Management — Hackathon",
-      "position": "Fullstack Developer (C#)",
-      "url": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON",
-      "startDate": "2026-03-01",
-      "endDate": "2026-08-06",
-      "summary": "Time-boxed team build of an enterprise management dashboard: data modelling, CRUD workflows and reporting views under hackathon pressure.",
-      "highlights": [
-        "Shipped a working management dashboard in C# within the hackathon window, from schema to UI.",
-        "Owned the data layer and the reporting queries that power the dashboard widgets.",
-        "Coordinated scope cuts with the team so the demo path always worked end to end."
-      ]
-    },
-    {
-      "name": "ITS Surabaya — International Workshop",
-      "position": "Workshop Participant / Contributor",
-      "url": "https://github.com/MingKheng28/ITS_Workshop",
-      "startDate": "2025-11-01",
-      "endDate": "2025-12-15",
-      "summary": "Short-term international technical workshop at Institut Teknologi Sepuluh Nopember — cross-border collaboration and hands-on engineering sessions.",
-      "highlights": [
-        "Collaborated with an international cohort on hands-on engineering exercises.",
-        "Published workshop materials and notes as an open repository for reuse."
-      ]
-    },
-    {
-      "name": "Freelance Web Delivery",
-      "position": "Frontend Developer",
-      "url": "https://github.com/MingKheng28/saladify-landing",
-      "startDate": "2025-06-01",
-      "endDate": "2026-12-01",
-      "summary": "Fast, dependency-free marketing sites for small businesses — hand-written HTML/CSS/JS with no build step, tuned for load speed and mobile.",
-      "highlights": [
-        "Delivered the Saladify landing page as static HTML/CSS/JS with zero build tooling and instant deploys.",
-        "Built a Vietnamese driving-license practice site with a question bank and progress tracking.",
-        "Kept every page usable on low-end mobile devices and slow connections."
+        "Assist foreign teachers in English classes for children and teenagers, using spoken English on the job.",
+        "Give individual support to students who struggle, explaining clearly in both English and Vietnamese.",
+        "Coordinate with teachers and staff, building teamwork, responsibility and time management."
       ]
     }
   ],
   "education": [
     {
-      "institution": "Institut Teknologi Sepuluh Nopember (ITS)",
+      "institution": "Dong Nai Technology University",
       "area": "Information Technology",
-      "studyType": "International Short-term Workshop",
-      "startDate": "2025-11-01",
-      "endDate": "2025-12-15",
-      "courses": [
-        "Hands-on engineering sessions with an international cohort",
-        "Published open workshop materials"
-      ]
+      "studyType": "Undergraduate degree, final year",
+      "startDate": "2022-01-01",
+      "endDate": "2027-12-31",
+      "score": "3.86 / 4.0",
+      "courses": []
     },
     {
-      "institution": "Self-directed Engineering Track",
-      "area": "Backend & Distributed Systems",
-      "studyType": "Continuous Professional Development",
-      "startDate": "2024-04-01",
-      "endDate": "",
+      "institution": "Institut Teknologi Sepuluh Nopember (ITS)",
+      "area": "Machine Learning for Assistive Technology",
+      "studyType": "International workshop",
+      "startDate": "2025-11-24",
+      "endDate": "2025-11-29",
       "courses": [
-        "System design, PostgreSQL internals, transaction isolation",
-        "Node.js event loop, WebSocket scaling, auth hardening",
-        "Spring Boot 3, Spring Security, JPA concurrency"
+        "Python basics, linear regression and multilayer perceptrons",
+        "Basic image processing and convolutional neural networks (CNN)",
+        "Pose classification, fall detection and a smart wheelchair exercise"
       ]
     }
   ],
@@ -166,7 +125,7 @@
       "level": "ADVANCED",
       "keywords": [
         "DATABASE",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -174,7 +133,7 @@
       "level": "ADVANCED",
       "keywords": [
         "FRONTEND",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -182,12 +141,12 @@
       "level": "ADVANCED",
       "keywords": [
         "FRONTEND",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
       "name": "C#",
-      "level": "WORKING",
+      "level": "LEARNING",
       "keywords": [
         "LANGUAGE",
         "enterprise-dashboard-management_HACKATHON"
@@ -215,15 +174,7 @@
       "level": "ADVANCED",
       "keywords": [
         "FRONTEND",
-        "signal-portfolio"
-      ]
-    },
-    {
-      "name": "Three.js / R3F",
-      "level": "WORKING",
-      "keywords": [
-        "FRONTEND",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -231,7 +182,7 @@
       "level": "WORKING",
       "keywords": [
         "DEVOPS",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -239,7 +190,7 @@
       "level": "WORKING",
       "keywords": [
         "DEVOPS",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -247,7 +198,7 @@
       "level": "WORKING",
       "keywords": [
         "TESTING",
-        "signal-portfolio"
+        "personal-portfolio"
       ]
     },
     {
@@ -296,39 +247,53 @@
       "keywords": [
         "DEVOPS"
       ]
+    },
+    {
+      "name": "Express.js",
+      "level": "ADVANCED",
+      "keywords": [
+        "BACKEND",
+        "personal-portfolio"
+      ]
+    },
+    {
+      "name": "Swagger / OpenAPI",
+      "level": "WORKING",
+      "keywords": [
+        "TOOLING"
+      ]
+    },
+    {
+      "name": "Postman",
+      "level": "WORKING",
+      "keywords": [
+        "TOOLING"
+      ]
+    },
+    {
+      "name": "Agile / SDLC",
+      "level": "WORKING",
+      "keywords": [
+        "ARCHITECTURE"
+      ]
+    },
+    {
+      "name": "C++",
+      "level": "LEARNING",
+      "keywords": [
+        "LANGUAGE"
+      ]
+    },
+    {
+      "name": "Python",
+      "level": "LEARNING",
+      "keywords": [
+        "LANGUAGE",
+        "ITS_Workshop"
+      ]
     }
   ],
   "projects": [
-    {
-      "name": "SIGNAL — Portfolio & Career Intelligence",
-      "description": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
-      "highlights": [
-        "Server Components fetch content once; the client only hydrates what moves.",
-        "3D hero runs one rAF loop, caps device pixel ratio and degrades to a static poster without WebGL.",
-        "Resume export is ATS-safe: single column, real headings, no text inside images.",
-        "Every mutation in the dashboard is optimistic with undo."
-      ],
-      "keywords": [
-        "Next.js 15",
-        "React 19",
-        "TypeScript",
-        "Tailwind 4",
-        "Framer Motion",
-        "Three.js",
-        "R3F",
-        "Express 5",
-        "Prisma 6",
-        "PostgreSQL",
-        "Docker"
-      ],
-      "startDate": "2026-11-01",
-      "endDate": "",
-      "url": "https://github.com/MingKheng28",
-      "roles": [
-        "Architect, designer and sole engineer"
-      ],
-      "type": "SHIPPED"
-    },
     {
       "name": "SSO VietProDev",
       "description": "One secure login across every application in the ecosystem.",
@@ -426,7 +391,7 @@
     },
     {
       "name": "Enterprise Dashboard Management",
-      "description": "A hackathon-built management dashboard in C# — schema to reporting in one sprint.",
+      "description": "A team-built management dashboard in C# that won the Promising Award at Web AI Hackathon 2026.",
       "highlights": [
         "Scope was cut deliberately so the demo path never broke.",
         "Reporting queries were separated from CRUD writes.",
@@ -532,49 +497,99 @@
         "Prototype engineer"
       ],
       "type": "CONCEPT"
+    },
+    {
+      "name": "WordPress Online Store",
+      "description": "An online store built on open-source WordPress as a university project, graded 9 out of 10.",
+      "highlights": [
+        "Graded 9 out of 10 as a university project."
+      ],
+      "keywords": [
+        "WordPress"
+      ],
+      "startDate": "",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Student developer"
+      ],
+      "type": "SHIPPED"
+    },
+    {
+      "name": "Personal Portfolio",
+      "description": "A portfolio that reads your GitHub, scores your resume against a job description, and tells you what to learn next.",
+      "highlights": [
+        "Server Components fetch content once; the client only hydrates what moves.",
+        "The garden is plain images and CSS: no WebGL, and it stands still for visitors who prefer reduced motion.",
+        "Resume export is ATS-safe: single column, real headings, no text inside images.",
+        "Every mutation in the dashboard is optimistic with undo."
+      ],
+      "keywords": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Tailwind 4",
+        "Framer Motion",
+        "Express 5",
+        "Prisma 6",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "startDate": "2026-11-01",
+      "endDate": "",
+      "url": "https://github.com/MingKheng28",
+      "roles": [
+        "Architect, designer and sole engineer"
+      ],
+      "type": "SHIPPED"
     }
   ],
   "certificates": [
     {
-      "name": "International IT Workshop — Certificate of Participation",
-      "issuer": "Institut Teknologi Sepuluh Nopember (ITS)",
-      "date": "2025-12-15",
-      "url": "https://github.com/MingKheng28/ITS_Workshop"
-    },
-    {
-      "name": "Hackathon Finalist — Enterprise Dashboard Management",
-      "issuer": "Hackathon Organizing Committee",
-      "date": "2026-08-06",
-      "url": "https://github.com/MingKheng28/enterprise-dashboard-management_HACKATHON"
-    },
-    {
-      "name": "PostgreSQL Associate — self-study track (in progress)",
-      "issuer": "Self-directed",
-      "date": "2026-09-01",
+      "name": "Promising Award, Web AI Hackathon 2026",
+      "issuer": "FPT Polytechnic Đồng Nai",
+      "date": "2026-01-01",
       "url": ""
     },
     {
-      "name": "AWS Certified Cloud Practitioner — planned Q2 2027",
-      "issuer": "Amazon Web Services",
-      "date": "2027-04-01",
+      "name": "Workshop on Machine Learning for Assistive Technology",
+      "issuer": "Institut Teknologi Sepuluh Nopember (ITS), Indonesia",
+      "date": "2025-11-29",
+      "url": ""
+    },
+    {
+      "name": "Participant, 10th IT Talent Search Contest 2025",
+      "issuer": "Ho Chi Minh City Computer Association and HUTECH University",
+      "date": "2026-01-05",
+      "url": ""
+    },
+    {
+      "name": "Participant, HDBank Hackathon 2025",
+      "issuer": "HUTECH University, Faculty of Information Technology",
+      "date": "2025-09-25",
+      "url": ""
+    },
+    {
+      "name": "Certificate of English, B1 level",
+      "issuer": "",
+      "date": "2025-09-01",
       "url": ""
     }
   ],
   "languages": [
     "Vietnamese — Native",
-    "English — Professional working"
+    "English — Strong spoken, B1 certificate"
   ],
   "interests": [
     "Distributed systems",
     "Real-time infrastructure",
     "Identity & access",
     "Developer experience",
-    "3D on the web",
     "Technical writing"
   ],
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema",
     "version": "v1.0.0",
-    "lastModified": "2026-12-12T16:07:49.478Z"
+    "lastModified": "2026-12-18T23:56:27.272Z"
   }
 }
