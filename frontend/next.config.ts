@@ -18,10 +18,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  env: {
-    // Inlined at build time, so without Clerk the middleware compiles to a pass-through.
-    CLERK_ENABLED: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? 'true' : '',
-  },
+  // Without a Clerk key, middleware.clerk.ts is not a Next file and pages are served with no middleware.
+  pageExtensions: [
+    ...(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? ['clerk.ts'] : []),
+    'tsx',
+    'ts',
+    'jsx',
+    'js',
+  ],
   compress: true,
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
   outputFileTracingRoot: path.join(process.cwd(), '..'),

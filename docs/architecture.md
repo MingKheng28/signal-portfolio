@@ -108,8 +108,8 @@ The refresh token travels as an httpOnly, sameSite=lax cookie (secure in product
 
 **Clerk (optional).** When `CLERK_SECRET_KEY` is set, the API verifies Clerk session
 JWTs against the instance JWKS via `jose.createRemoteJWKSet`. The web app mounts
-`ClerkProvider` only when a publishable key exists, and `middleware.ts` instantiates
-`clerkMiddleware()` lazily under the same condition — so an unconfigured deployment
+`ClerkProvider` only when a publishable key exists, and `middleware.clerk.ts`
+joins the build under the same condition — so an unconfigured deployment
 never touches Clerk code paths.
 
 `requireAuth` accepts either; `requireRole` guards owner-only mutations. Every admin
