@@ -954,55 +954,64 @@
     {
       "slug": "thibanglaixe",
       "title": "Thi Bằng Lái Xe",
-      "tagline": "Vietnamese driving-license practice with a question bank and progress tracking.",
-      "taglineVi": "Ôn thi bằng lái xe tiếng Việt với ngân hàng câu hỏi và theo dõi tiến độ.",
-      "description": "A practice platform for the Vietnamese driving-license theory exam: question bank, timed mock tests and progress tracking, built as a fast static site.",
-      "problem": "Learners needed offline-friendly practice that remembers where they left off.",
-      "solution": "A structured question set with local progress persistence and mock-exam timing that mirrors the real test.",
-      "impact": "Learners can practise repeatedly and see exactly which categories they still fail.",
-      "role": "Frontend developer — content model and UI",
+      "tagline": "Theory practice, timed mock exams and training-centre management for the Vietnamese A1/A motorcycle licence.",
+      "taglineVi": "Ôn lý thuyết, thi thử có tính giờ và quản lý đào tạo lái xe máy hạng A1/A.",
+      "description": "A group project from 2026: a website for learners, an admin area for the training centre and one REST API behind both. Learners revise 250 questions by topic, sit timed mock exams and review every answer; the centre manages courses, classes, schedules, questions, exams and tuition in one place. The project is finished and no longer developed.",
+      "problem": "Learners need practice that behaves like the real theory test, and the centre needs its courses, classes, exams and tuition in one system.",
+      "solution": "An ASP.NET Core MVC website that calls a separate REST API over HTTP with JWT. The API is split into controllers, services and repositories over SQL Server. Exam answers are saved as they are chosen, and the server keeps the clock and marks the paper.",
+      "impact": "A complete system with 107 API endpoints, a bank of 250 questions and 10 mock exams that follow the 25-question, 19-minute format, including the critical questions that fail a paper on their own.",
+      "role": "Team member, group project",
       "status": "SHIPPED",
       "featured": true,
       "repoUrl": "https://github.com/MingKheng28/thibanglaixe",
       "liveUrl": "",
       "caseStudyUrl": "/work/thibanglaixe",
       "coverImage": "/projects/thibanglaixe.webp",
-      "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
-      "tags": ["Education", "Frontend", "Vietnamese"],
+      "stack": ["ASP.NET Core", "C#", "SQL Server", "Entity Framework Core", "JWT", "Bootstrap 5"],
+      "tags": ["Education", "Fullstack", "C#"],
       "metrics": [
         {
-          "label": "Locale",
-          "value": "vi-VN"
+          "label": "Question bank",
+          "value": "250"
         },
         {
-          "label": "Mode",
-          "value": "Mock exam"
+          "label": "Mock exam",
+          "value": "25 in 19 min"
+        },
+        {
+          "label": "API",
+          "value": "107 endpoints"
         }
       ],
       "highlights": [
-        "Progress persists locally — no account required.",
-        "Mock tests mirror real exam timing and scoring.",
-        "Category-level review shows weak areas first."
+        "Mock exams keep their state: answers save on selection and the paper is submitted when time runs out.",
+        "ZaloPay sandbox payments, with each callback verified by an HMAC-SHA256 signature.",
+        "Password reset stores only a hash of the token, and the token expires.",
+        "Questions answered wrong are collected into their own practice set."
       ],
       "architecture": [
         {
-          "layer": "Content",
-          "detail": "Structured question bank"
+          "layer": "Website",
+          "detail": "ASP.NET Core MVC and Razor, on the Drivin Bootstrap template"
         },
         {
-          "layer": "State",
-          "detail": "Local progress persistence"
+          "layer": "API",
+          "detail": "ASP.NET Core controllers, services, repositories; JWT and FluentValidation"
         },
         {
-          "layer": "UI",
-          "detail": "Practice + mock exam modes"
+          "layer": "Data",
+          "detail": "SQL Server through Entity Framework Core; SQL scripts build the exams"
+        },
+        {
+          "layer": "Services",
+          "detail": "ZaloPay sandbox, Google Gemini chatbot with a built-in fallback"
         }
       ],
-      "startDate": "2025-08-01",
+      "startDate": "2026-03-10",
       "endDate": "2026-08-06",
       "stars": 0,
       "forks": 0,
-      "language": "HTML",
+      "language": "C#",
       "order": 8
     },
     {
