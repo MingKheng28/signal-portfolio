@@ -46,3 +46,6 @@ export function createApp() {
 
   return app;
 }
+
+/** Vercel serves this default export; server.ts adds the port and the cron job for long-running hosts. */
+export default createApp();

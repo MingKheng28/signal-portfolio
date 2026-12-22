@@ -1,11 +1,9 @@
 import cron from 'node-cron';
-import { createApp } from './app.js';
+import app from './app.js';
 import { env } from './config/env.js';
 import { logger } from './lib/logger.js';
 import { databaseHealthy, prisma } from './lib/prisma.js';
 import { getAnalytics } from './routes/github.routes.js';
-
-const app = createApp();
 
 const server = app.listen(env.PORT, () => {
   logger.info(`Portfolio API listening on http://localhost:${env.PORT}${env.API_PREFIX}`);
