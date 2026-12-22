@@ -95,20 +95,26 @@ Terminate TLS in front of nginx (Caddy, Traefik, or your load balancer) and set
 
 ---
 
-## 3. API on Vercel (`api.vnminhkhang.cv`)
+## 3. Web and API in one Vercel project (production)
 
-A second Vercel project from the same repository, root directory `backend`, production branch
-`release/product`. Vercel serves the default export of `backend/src/app.ts` as one function;
-`server.ts` (port and cron) is only for long-running hosts.
+https://vnminhkhang.cv runs this way. The root `vercel.json` declares two [services](https://vercel.com/docs/services):
+`/api/v1/*` goes to `backend` (Express), everything else to `frontend` (Next.js). One push to
+`release/product` deploys both, and a rollback reverts both.
 
-- Secrets live in the project's environment variables. Do not set `NODE_ENV` there: Vercel sets it at
-  run time, and setting it for the build would skip the dev dependencies that compile the API.
-- `TRUST_PROXY=true`, `CORS_ORIGINS=https://vnminhkhang.cv`, `STORAGE_DRIVER=s3` (the disk is temporary)
-  and `MAX_UPLOAD_MB=4` (Vercel rejects request bodies over 4.5 MB).
-- The scheduled GitHub sync does not run here. Use _Sync now_ in the dashboard to store a snapshot.
+1. Project settings: **Root Directory** is the repository root, production branch `release/product`.
+2. Web variables: `NEXT_PUBLIC_SITE_URL=https://vnminhkhang.cv`,
+   `NEXT_PUBLIC_API_BASE_URL=https://vnminhkhang.cv/api/v1`, `NEXT_PUBLIC_OFFLINE_MODE=false`.
+3. API variables: `TRUST_PROXY=true`, `CORS_ORIGINS=https://vnminhkhang.cv`, `STORAGE_DRIVER=s3` (the disk is
+   temporary), `MAX_UPLOAD_MB=4` (Vercel rejects request bodies over 4.5 MB), the database, JWT, admin and S3 values.
+   Do not set `NODE_ENV`: Vercel sets it at run time, and setting it for the build would skip dev dependencies.
+
+Good to know:
+
+- Vercel bundles `backend/src/app.ts` (its default export) itself, so the API build command only generates the
+  Prisma client. Do not point it at `dist`: Vercel moves that folder and packages in `backend/node_modules` go missing.
+- `server.ts` (port and cron) is only for long-running hosts, so the scheduled GitHub sync does not run here.
+  Use _Sync now_ in the dashboard.
 - Rate limits are counted per running instance, so they are looser than on a single server.
-- The web project then needs `NEXT_PUBLIC_API_BASE_URL=https://api.vnminhkhang.cv/api/v1` and
-  `NEXT_PUBLIC_OFFLINE_MODE=false`, followed by a redeploy.
 
 ---
 

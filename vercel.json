@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "release/product": true
+    }
+  },
+  "services": {
+    "web": {
+      "root": "frontend/",
+      "framework": "nextjs",
+      "headers": [
+        {
+          "source": "/cv/(.*).pdf",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ]
+        }
+      ]
+    },
+    "api": {
+      "root": "backend/",
+      "framework": "express",
+      "buildCommand": "npm run db:generate"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/v1/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

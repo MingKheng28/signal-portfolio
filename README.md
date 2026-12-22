@@ -168,7 +168,7 @@ Full reference: [docs/environment.md](docs/environment.md) · `.env.example`.
 
 ## Deployment
 
-- **Vercel** — web only, works with no backend (seed fallback). [docs/deployment.md](docs/deployment.md)
+- **Vercel** — web and API in one project (`vercel.json`), or the web alone with the seed fallback. [docs/deployment.md](docs/deployment.md)
 - **Docker** — `npm run docker:up` builds PostgreSQL 16 + API + web, optional nginx profile.
 - **CI/CD** — `.github/workflows/ci.yml` (lint, typecheck, tests, build, live PostgreSQL migrate + seed + API smoke test, Docker build, audit), `release.yml` (GHCR images + GitHub release + optional Vercel deploy), `codeql.yml`.
 
