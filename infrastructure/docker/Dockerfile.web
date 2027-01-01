@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Portfolio web — Next.js 15 standalone output
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
